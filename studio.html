@@ -161,6 +161,8 @@
   .l-type{font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#99773d;text-align:center}
   .l-to{font-size:22px;font-weight:600;text-align:center;margin:6px 0 18px;padding-bottom:14px;border-bottom:1px solid rgba(181,137,66,.3)}
   .l-body{white-space:pre-wrap;font-size:18px;line-height:1.75;color:#2c303b;min-height:120px}
+  .l-body.typing::after{content:"▍";display:inline-block;color:#99773d;animation:caretBlink .8s steps(2,start) infinite}
+  @keyframes caretBlink{to{visibility:hidden}}
   .l-sig-wrap{margin-top:16px;text-align:right}
   #outSig{max-width:170px;height:55px}
   .l-from{margin-top:6px;text-align:right;font-style:italic;font-size:20px;color:#8a6428;font-weight:600}
@@ -321,6 +323,7 @@
     <div class="l-type" id="outType">Warkah Isi Hati</div>
     <div class="l-to" id="outTo">Buat insan yang dimuliakan,</div>
     <div class="l-body" id="outMsg"></div>
+    <button class="mini-link" id="toggleMusicBtn" type="button" aria-pressed="true" style="display:none;margin-top:12px">🔊 Matikan muzik</button>
 
     <div class="l-sig-wrap" id="sigDisplayWrap" style="display:none">
       <svg id="outSig" viewBox="0 0 330 90"></svg>
@@ -343,6 +346,8 @@
 <script>
 const $ = id => document.getElementById(id);
 let currentUrl = "", currentData = {}, sigStrokes = [], timerInterval = null;
+let audioContext = null, musicGain = null, musicInterval = null, typewriterInterval = null;
+let musicEnabled = true;
 
 // --- 1. PENGIRA AKSARA & PILIHAN KATEGORI ---
 $("msg").oninput = () => $("charNum").textContent = $("msg").value.length;
@@ -387,8 +392,82 @@ $("clearSigBtn").onclick = () => {
 };
 
 // --- 3. KESAN BUNYI ASMR & KOTAK MUZIK ---
+function getAudioContext() {
+  if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  return audioContext;
+}
+
+function playMelody(ctx, startAt = ctx.currentTime, destination = ctx.destination, volume = 0.08) {
+  [523.25, 659.25, 783.99, 987.77, 880, 783.99, 659.25, 523.25].forEach((frequency, i) => {
+    const t = startAt + i * 0.38;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.setValueAtTime(frequency, t);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.linearRampToValueAtTime(volume, t + 0.04);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
+    o.connect(g); g.connect(destination); o.start(t); o.stop(t + 1.25);
+  });
+}
+
+function startMusicLoop() {
+  stopMusicLoop();
+  const ctx = getAudioContext();
+  if (ctx.state === "suspended") {
+    ctx.resume().catch(error => console.error("Audio playback could not start:", error));
+  }
+  const gain = ctx.createGain();
+  gain.gain.value = 0.3;
+  gain.connect(ctx.destination);
+  musicGain = gain;
+
+  const firstNote = ctx.currentTime + 1.05;
+  playMelody(ctx, firstNote, gain, 0.055);
+  musicInterval = setInterval(() => playMelody(ctx, ctx.currentTime + 0.05, gain, 0.055), 4200);
+}
+
+function stopMusicLoop() {
+  clearInterval(musicInterval);
+  musicInterval = null;
+  if (musicGain) {
+    const gain = musicGain;
+    gain.gain.cancelScheduledValues(audioContext.currentTime);
+    gain.gain.setTargetAtTime(0, audioContext.currentTime, 0.2);
+    musicGain = null;
+    setTimeout(() => gain.disconnect(), 1000);
+  }
+}
+
+function typeMessage(text) {
+  clearInterval(typewriterInterval);
+  const output = $("outMsg");
+  output.textContent = "";
+  output.setAttribute("aria-label", text);
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    output.textContent = text;
+    output.classList.remove("typing");
+    return;
+  }
+
+  const characters = Array.from(text);
+  let index = 0;
+  output.classList.add("typing");
+  typewriterInterval = setInterval(() => {
+    index++;
+    output.textContent = characters.slice(0, index).join("");
+    if (index >= characters.length) {
+      clearInterval(typewriterInterval);
+      typewriterInterval = null;
+      output.classList.remove("typing");
+    }
+  }, 22);
+}
+
 function playSound(mode = "open") {
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const ctx = getAudioContext();
+  if (ctx.state === "suspended") {
+    ctx.resume().catch(error => console.error("Audio playback could not start:", error));
+  }
   if (mode === "crack") {
     const o = ctx.createOscillator(), g = ctx.createGain();
     o.type = "triangle"; o.frequency.setValueAtTime(160, ctx.currentTime);
@@ -403,17 +482,7 @@ function playSound(mode = "open") {
     const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
     f.type = "lowpass"; f.frequency.value = 600; g.gain.value = 0.35;
     src.buffer = buf; src.connect(f); f.connect(g); g.connect(ctx.destination); src.start();
-  } else {
-    [523.25, 659.25, 783.99, 987.77, 880, 783.99, 659.25, 523.25].forEach((f, i) => {
-      const t = ctx.currentTime + i * 0.38;
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(f, t);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(0.08, t + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
-      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 1.25);
-    });
-  }
+  } else playMelody(ctx);
 }
 
 // --- 4. PARTIKEL DEBU EMAS & BARA API ---
@@ -442,6 +511,10 @@ function startParticles(mode = "gold") {
 // --- 5. PAPARAN MOD PENERIMA & 4 TEMA KAD ---
 function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   clearInterval(timerInterval);
+  clearInterval(typewriterInterval);
+  typewriterInterval = null;
+  stopMusicLoop();
+  musicEnabled = true;
   $("writerCard").style.display = "none";
   $("readerStage").style.display = "block";
   $("burnedScreen").style.display = "none";
@@ -464,7 +537,13 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   $("peekTitle").textContent = data.t;
   $("outType").textContent = data.t;
   $("outTo").textContent = data.o ? `Buat ${data.o},` : "Buat insan yang dimuliakan,";
-  $("outMsg").textContent = data.m || "Tiada isi warkah.";
+  const letterMessage = data.m || "Tiada isi warkah.";
+  $("outMsg").textContent = "";
+  $("outMsg").classList.remove("typing");
+  $("outMsg").setAttribute("aria-label", letterMessage);
+  $("toggleMusicBtn").style.display = "none";
+  $("toggleMusicBtn").textContent = "🔊 Matikan muzik";
+  $("toggleMusicBtn").setAttribute("aria-pressed", "true");
   $("outFrom").textContent = `— ${data.f || "Nona"}`;
 
   // Tukar Tema Kertas Kad Ikut Kategori
@@ -485,6 +564,11 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
 
   $("burnBtn").style.display = data.t === "Warkah Perpisahan" ? "block" : "none";
   $("burnBtn").onclick = () => {
+    stopMusicLoop();
+    clearInterval(typewriterInterval);
+    typewriterInterval = null;
+    $("outMsg").textContent = letterMessage;
+    $("outMsg").classList.remove("typing");
     playSound("burn");
     startParticles("fire");
     $("letterPaper").classList.add("burning");
@@ -493,6 +577,14 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
       $("letterPaper").style.display = "none";
       $("burnedScreen").style.display = "block";
     }, 2100);
+  };
+
+  $("toggleMusicBtn").onclick = () => {
+    musicEnabled = !musicEnabled;
+    if (musicEnabled) startMusicLoop();
+    else stopMusicLoop();
+    $("toggleMusicBtn").textContent = musicEnabled ? "🔊 Matikan muzik" : "🔇 Hidupkan muzik";
+    $("toggleMusicBtn").setAttribute("aria-pressed", String(musicEnabled));
   };
 
   let isLocked = false;
@@ -550,11 +642,13 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
     if ($("envelopeBox").classList.contains("open")) return;
     $("envelopeBox").classList.add("open");
     playSound("crack");
-    setTimeout(() => playSound("open"), 220);
+    if (musicEnabled) startMusicLoop();
     startParticles("gold");
     setTimeout(() => {
       $("envWrapper").style.display = "none";
       $("letterPaper").style.display = "block";
+      $("toggleMusicBtn").style.display = "inline-block";
+      typeMessage(letterMessage);
     }, 1050);
   }
 
@@ -623,6 +717,9 @@ $("downloadQrBtn").onclick = () => {
 
 $("backBtn").onclick = () => {
   clearInterval(timerInterval);
+  clearInterval(typewriterInterval);
+  typewriterInterval = null;
+  stopMusicLoop();
   $("readerStage").style.display = "none";
   $("writerCard").style.display = "block";
 };
