@@ -727,9 +727,9 @@ $("cookOrderBtn").onclick = () => {
 // --- 7. MUAT TURUN GAMBAR QR RESOLUSI TINGGI (500x500px PNG) ---
 function drawFramedQr(canvas, value, qrSize) {
   const qrPadding = Math.round(qrSize * 0.08);
-  const framePadding = Math.round(qrSize * 0.12);
-  const headerHeight = Math.round(qrSize * 0.2);
-  const footerHeight = Math.round(qrSize * 0.16);
+  const framePadding = Math.round(qrSize * 0.08);
+  const headerHeight = Math.round(qrSize * 0.16);
+  const footerHeight = Math.round(qrSize * 0.12);
   const qrCanvas = document.createElement("canvas");
   new QRious({
     element: qrCanvas,
@@ -765,32 +765,65 @@ function drawFramedQr(canvas, value, qrSize) {
   canvas.width = qrSize + framePadding * 2;
   canvas.height = qrSize + framePadding * 2 + headerHeight + footerHeight;
   const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#fcf9f2";
+  ctx.fillStyle = "#111827";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const roundedRect = (x, y, width, height, radius) => {
+    ctx.beginPath();
+    ctx.roundRect(x, y, width, height, radius);
+  };
+  roundedRect(7, 7, canvas.width - 14, canvas.height - 14, Math.round(qrSize * 0.035));
   ctx.strokeStyle = "#cfa866";
   ctx.lineWidth = Math.max(2, Math.round(qrSize * 0.008));
-  ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
-  ctx.strokeStyle = "rgba(181,137,66,.35)";
-  ctx.lineWidth = Math.max(1, Math.round(qrSize * 0.003));
-  ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+  ctx.stroke();
 
-  ctx.fillStyle = "#99773d";
+  roundedRect(15, 15, canvas.width - 30, canvas.height - 30, Math.round(qrSize * 0.027));
+  ctx.fillStyle = "#fcf9f2";
+  ctx.fill();
+  ctx.strokeStyle = "#cfa866";
+  ctx.lineWidth = Math.max(1, Math.round(qrSize * 0.003));
+  roundedRect(22, 22, canvas.width - 44, canvas.height - 44, Math.round(qrSize * 0.02));
+  ctx.stroke();
+
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `600 ${Math.round(qrSize * 0.065)}px Georgia, serif`;
+  ctx.fillStyle = "#8b6a32";
+  ctx.font = `600 ${Math.round(qrSize * 0.062)}px Georgia, serif`;
   ctx.fillText("NUR NONA", canvas.width / 2, framePadding + headerHeight * 0.38);
-  ctx.font = `600 ${Math.round(qrSize * 0.032)}px Arial, sans-serif`;
-  ctx.fillText("W A R K A H   B E R M E T E R A I", canvas.width / 2, framePadding + headerHeight * 0.76);
+  ctx.font = `600 ${Math.round(qrSize * 0.028)}px Arial, sans-serif`;
+  ctx.fillText("WARKAH BERMETERAI", canvas.width / 2, framePadding + headerHeight * 0.76);
+
+  const dividerY = framePadding + headerHeight;
+  ctx.strokeStyle = "rgba(181,137,66,.55)";
+  ctx.lineWidth = Math.max(1, Math.round(qrSize * 0.002));
+  ctx.beginPath();
+  ctx.moveTo(canvas.width / 2 - qrSize * 0.19, dividerY);
+  ctx.lineTo(canvas.width / 2 + qrSize * 0.19, dividerY);
+  ctx.stroke();
+  ctx.fillStyle = "#cfa866";
+  ctx.beginPath();
+  ctx.moveTo(canvas.width / 2, dividerY - qrSize * 0.012);
+  ctx.lineTo(canvas.width / 2 + qrSize * 0.012, dividerY);
+  ctx.lineTo(canvas.width / 2, dividerY + qrSize * 0.012);
+  ctx.lineTo(canvas.width / 2 - qrSize * 0.012, dividerY);
+  ctx.closePath();
+  ctx.fill();
 
   const qrX = framePadding;
-  const qrY = framePadding + headerHeight;
+  const qrY = dividerY;
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(qrX, qrY, qrSize, qrSize);
   ctx.drawImage(qrCanvas, cropX, cropY, cropSize, cropSize, qrX, qrY, qrSize, qrSize);
 
-  ctx.font = `500 ${Math.round(qrSize * 0.034)}px Arial, sans-serif`;
-  ctx.fillStyle = "#6b624f";
-  ctx.fillText("Imbas untuk membuka warkah", canvas.width / 2, qrY + qrSize + footerHeight * 0.5);
+  const footerY = qrY + qrSize;
+  ctx.strokeStyle = "rgba(181,137,66,.55)";
+  ctx.beginPath();
+  ctx.moveTo(canvas.width / 2 - qrSize * 0.19, footerY);
+  ctx.lineTo(canvas.width / 2 + qrSize * 0.19, footerY);
+  ctx.stroke();
+  ctx.fillStyle = "#8b6a32";
+  ctx.font = `600 ${Math.round(qrSize * 0.03)}px Arial, sans-serif`;
+  ctx.fillText("IMBAS UNTUK MEMBUKA WARKAH", canvas.width / 2, footerY + footerHeight * 0.55);
 }
 
 $("downloadQrBtn").onclick = () => {
