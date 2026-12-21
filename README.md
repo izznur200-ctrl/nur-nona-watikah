@@ -1,6 +1,6 @@
 # Nur Nona — Warkah
 
-Laman statik Nur Nona dengan borang tempahan pelanggan dan studio untuk menjana kod QR warkah.
+Laman statik Nur Nona dengan borang tempahan pelanggan dan studio untuk menjana kod QR warkah berbingkai emas. Setiap kategori warkah turut mempunyai motif visual tersendiri.
 
 ## Terbitkan dengan GitHub Pages
 

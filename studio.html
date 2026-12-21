@@ -64,7 +64,7 @@
   .btn.danger{background:linear-gradient(135deg,#a82e29,#691613);color:#f9ebd2;border:1px solid var(--gold);margin-top:16px}
 
   #qrResult{display:none;text-align:center;margin-top:18px;padding-top:18px;border-top:1px dashed var(--gold-line)}
-  #qrCanvas{background:#fff;padding:10px;border-radius:10px;margin-bottom:10px;border:2px solid var(--gold)}
+  #qrCanvas{width:min(100%,340px);height:auto;margin-bottom:10px}
 
   #readerStage{display:none;width:100%;max-width:410px;z-index:2;text-align:center}
   .envelope{position:relative;width:100%;height:245px;margin:22px auto;cursor:pointer;user-select:none}
@@ -151,6 +151,16 @@
     background:radial-gradient(circle at center,#f5ead6 0%,#e3d0b1 100%);
     border-color:#9e5b34;box-shadow:inset 0 0 28px rgba(120,65,25,.35),0 25px 60px rgba(0,0,0,.7);
   }
+  .theme-motif{position:absolute;top:18px;right:22px;font-size:22px;line-height:1;z-index:1;pointer-events:none}
+  .theme-hati .theme-motif{animation:heartFloat 2.4s ease-in-out infinite}
+  .theme-maaf .theme-motif{animation:featherDrift 3.2s ease-in-out infinite}
+  .theme-hargai .theme-motif{animation:starTwinkle 2s ease-in-out infinite}
+  .theme-pisah .theme-motif{animation:leafSway 2.6s ease-in-out infinite}
+  @keyframes heartFloat{50%{transform:translateY(-5px) scale(1.08)}}
+  @keyframes featherDrift{50%{transform:translateY(-4px) rotate(5deg)}}
+  @keyframes starTwinkle{50%{opacity:.55;transform:scale(.88) rotate(12deg)}}
+  @keyframes leafSway{50%{transform:translateY(4px) rotate(-12deg)}}
+  @media(prefers-reduced-motion:reduce){.theme-motif{animation:none!important}}
   #letterPaper.burning{
     background:#1a1512;color:#ff7b29;border-color:#ff4500;
     box-shadow:0 0 50px rgba(255,69,0,.75);
@@ -315,6 +325,7 @@
   </div>
 
   <div id="letterPaper">
+    <span class="theme-motif" id="themeMotif" aria-hidden="true"></span>
     <div class="paper-seal">
       <svg width="28" height="28" viewBox="0 0 100 100">
         <polygon points="50,12 60,40 88,50 60,60 50,88 40,60 12,50 40,40" fill="none" stroke="#cfa866" stroke-width="3.5"/>
@@ -548,6 +559,12 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   $("toggleMusicBtn").setAttribute("aria-pressed", "true");
   $("orderLink").style.display = isPreview ? "none" : "block";
   $("outFrom").textContent = `— ${data.f || "Nona"}`;
+  $("themeMotif").textContent = {
+    "Warkah Isi Hati": "♡",
+    "Warkah Permohonan Maaf": "🕊",
+    "Warkah Penghargaan": "✧",
+    "Warkah Perpisahan": "🍂"
+  }[data.t] || "✧";
 
   // Tukar Tema Kertas Kad Ikut Kategori
   $("letterPaper").className = "";
@@ -688,7 +705,7 @@ $("createBtn").onclick = () => {
   const code = LZString.compressToEncodedURIComponent(JSON.stringify(currentData));
   currentUrl = `${location.href.split("#")[0]}#w=${code}`;
 
-  new QRious({ element: $("qrCanvas"), value: currentUrl, size: 220, level: "M", foreground: "#161d2e", background: "#ffffff" });
+  drawFramedQr($("qrCanvas"), currentUrl, 220);
   $("qrResult").style.display = "block";
   $("previewSealBtn").onclick = () => openEnvelopeMode(currentData, "", true);
 };
@@ -698,7 +715,7 @@ $("cookOrderBtn").onclick = () => {
   try {
     currentData = JSON.parse(LZString.decompressFromEncodedURIComponent(raw));
     currentUrl = `${location.href.split("#")[0]}#w=${raw}`;
-    new QRious({ element: $("qrCanvas"), value: currentUrl, size: 220, level: "M", foreground: "#161d2e", background: "#ffffff" });
+    drawFramedQr($("qrCanvas"), currentUrl, 220);
     $("qrResult").style.display = "block";
     $("previewSealBtn").onclick = () => openEnvelopeMode(currentData, "", true);
   } catch(e) {
@@ -708,9 +725,56 @@ $("cookOrderBtn").onclick = () => {
 
 
 // --- 7. MUAT TURUN GAMBAR QR RESOLUSI TINGGI (500x500px PNG) ---
+function drawFramedQr(canvas, value, qrSize) {
+  const qrPadding = Math.round(qrSize * 0.08);
+  const framePadding = Math.round(qrSize * 0.12);
+  const headerHeight = Math.round(qrSize * 0.2);
+  const footerHeight = Math.round(qrSize * 0.16);
+  const qrCanvas = document.createElement("canvas");
+  new QRious({
+    element: qrCanvas,
+    value,
+    size: qrSize,
+    padding: qrPadding,
+    level: "M",
+    foreground: "#161d2e",
+    background: "#ffffff"
+  });
+
+  canvas.width = qrSize + framePadding * 2;
+  canvas.height = qrSize + framePadding * 2 + headerHeight + footerHeight;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fcf9f2";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = "#cfa866";
+  ctx.lineWidth = Math.max(2, Math.round(qrSize * 0.008));
+  ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+  ctx.strokeStyle = "rgba(181,137,66,.35)";
+  ctx.lineWidth = Math.max(1, Math.round(qrSize * 0.003));
+  ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+
+  ctx.fillStyle = "#99773d";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `600 ${Math.round(qrSize * 0.065)}px Georgia, serif`;
+  ctx.fillText("NUR NONA", canvas.width / 2, framePadding + headerHeight * 0.38);
+  ctx.font = `600 ${Math.round(qrSize * 0.032)}px Arial, sans-serif`;
+  ctx.fillText("W A R K A H   B E R M E T E R A I", canvas.width / 2, framePadding + headerHeight * 0.76);
+
+  const qrX = framePadding;
+  const qrY = framePadding + headerHeight;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(qrX, qrY, qrSize, qrSize);
+  ctx.drawImage(qrCanvas, qrX, qrY);
+
+  ctx.font = `500 ${Math.round(qrSize * 0.034)}px Arial, sans-serif`;
+  ctx.fillStyle = "#6b624f";
+  ctx.fillText("Imbas untuk membuka warkah", canvas.width / 2, qrY + qrSize + footerHeight * 0.5);
+}
+
 $("downloadQrBtn").onclick = () => {
   const hdCanvas = document.createElement("canvas");
-  new QRious({ element: hdCanvas, value: currentUrl, size: 500, padding: 24, level: "M", foreground: "#161d2e", background: "#ffffff" });
+  drawFramedQr(hdCanvas, currentUrl, 500);
   const link = document.createElement("a");
   const nama = (currentData.o || "Warkah").replace(/[^a-z0-9]/gi, "_");
   link.download = `NurNona_Warkah_${nama}.png`;
