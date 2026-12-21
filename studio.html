@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0d121d">
-<title>Studio Watikah · Nur Nona</title>
+<title>Studio Warkah · Nur Nona</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -178,7 +178,7 @@
       <polygon points="50,12 60,40 88,50 60,60 50,88 40,60 12,50 40,40" fill="none" stroke="#cfa866" stroke-width="2.5"/>
       <circle cx="50" cy="50" r="8" fill="#cfa866"/>
     </svg>
-    <div class="kicker">NUR NONA · STUDIO WATIKAH</div>
+    <div class="kicker">NUR NONA · STUDIO WARKAH</div>
   </div>
   <h1>Titipkan Sampul Rahsia</h1>
   <p class="sub">Isi butiran pelanggan untuk menjana Kod QR eksklusif sedia dicetak atau dihantar.</p>
@@ -239,19 +239,19 @@
 <!-- 2. PENTAS ANIMASI SAMPUL & KERTAS SURAT (PAPARAN PENERIMA) -->
 <div id="readerStage">
   <div id="envWrapper">
-    <div class="kicker">WATIKAH BERMETERAI</div>
+    <div class="kicker">WARKAH BERMETERAI</div>
     <h2 id="envToText" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;margin-top:4px">Untukmu</h2>
 
     <div class="envelope" id="envelopeBox">
       <div class="env-back"></div>
       <div class="env-peek">
-        <div class="l-type" style="margin-top:6px">Nur Nona · Watikah</div>
+        <div class="l-type" style="margin-top:6px">Nur Nona · Warkah</div>
         <div id="peekTitle" style="font-size:19px;font-weight:600;margin-top:6px">Warkah Isi Hati</div>
       </div>
       <div class="env-pocket"></div>
       <div class="env-flap"></div>
 
-      <!-- COP MOHOR RASMI NUR NONA • WATIKAH -->
+      <!-- COP MOHOR RASMI NUR NONA • WARKAH -->
       <div class="env-seal" id="sealIcon">
         <svg width="84" height="84" viewBox="0 0 200 200">
           <defs>
@@ -266,7 +266,7 @@
           <circle cx="100" cy="100" r="70" fill="none" stroke="#cfa866" stroke-width="1.5" stroke-opacity=".5"/>
           <circle cx="100" cy="100" r="65" fill="none" stroke="#f4e3c1" stroke-width="1.5" stroke-dasharray="3 4"/>
           <text font-family="'Plus Jakarta Sans',sans-serif" font-size="11.5" font-weight="600" fill="#f4e3c1" letter-spacing="2.2">
-            <textPath href="#sealArc" startOffset="50%" text-anchor="middle">NUR NONA • WATIKAH</textPath>
+            <textPath href="#sealArc" startOffset="50%" text-anchor="middle">NUR NONA • WARKAH</textPath>
           </text>
           <circle cx="100" cy="100" r="42" fill="none" stroke="#cfa866" stroke-width="2.5"/>
           <circle cx="100" cy="100" r="37" fill="none" stroke="#cfa866" stroke-width="1"/>
@@ -327,7 +327,7 @@
     </div>
 
     <div class="l-from" id="outFrom">— Nona</div>
-    <div class="l-footer">Dimeterai oleh Nur Nona · Watikah</div>
+    <div class="l-footer">Dimeterai oleh Nur Nona · Warkah</div>
 
     <button class="btn danger" id="burnBtn" style="display:none">🔥 Bakar Warkah Ini Selepas Dibaca</button>
   </div>
@@ -460,7 +460,7 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   $("riddleGate").style.display = "none";
   $("timeGate").style.display = "none";
 
-  $("envToText").textContent = data.o ? `Khusus buat ${data.o}` : "Watikah untukmu";
+  $("envToText").textContent = data.o ? `Khusus buat ${data.o}` : "Warkah untukmu";
   $("peekTitle").textContent = data.t;
   $("outType").textContent = data.t;
   $("outTo").textContent = data.o ? `Buat ${data.o},` : "Buat insan yang dimuliakan,";
@@ -569,7 +569,7 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   };
 }
 
-// --- 6. JANA WATIKAH & KOD QR ---
+// --- 6. JANA WARKAH & KOD QR ---
 $("createBtn").onclick = () => {
   const jenis = $("type").value;
   currentData = {
@@ -615,8 +615,8 @@ $("downloadQrBtn").onclick = () => {
   const hdCanvas = document.createElement("canvas");
   new QRious({ element: hdCanvas, value: currentUrl, size: 500, padding: 24, level: "M", foreground: "#161d2e", background: "#ffffff" });
   const link = document.createElement("a");
-  const nama = (currentData.o || "Watikah").replace(/[^a-z0-9]/gi, "_");
-  link.download = `NurNona_Watikah_${nama}.png`;
+  const nama = (currentData.o || "Warkah").replace(/[^a-z0-9]/gi, "_");
+  link.download = `NurNona_Warkah_${nama}.png`;
   link.href = hdCanvas.toDataURL("image/png");
   link.click();
 };

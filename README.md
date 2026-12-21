@@ -1,6 +1,6 @@
-# Nur Nona — Watikah
+# Nur Nona — Warkah
 
-Laman statik Nur Nona dengan borang tempahan pelanggan dan studio untuk menjana kod QR watikah.
+Laman statik Nur Nona dengan borang tempahan pelanggan dan studio untuk menjana kod QR warkah.
 
 ## Terbitkan dengan GitHub Pages
 
@@ -14,4 +14,4 @@ Pelanggan membuat tempahan melalui halaman utama. Studio untuk memasak kod QR te
 
 ## Nota privasi dan keselamatan
 
-Studio tidak mempunyai log masuk dan URL-nya boleh dibuka oleh sesiapa. Nombor WhatsApp disamarkan ringan dalam JavaScript untuk mengurangkan salinan automatik mudah, tetapi masih boleh ditemui dengan memeriksa kod atau pautan yang dibuka. Kandungan watikah dimasukkan ke dalam kod tempahan/QR dan bukan disulitkan; sesiapa yang memiliki kod atau pautan boleh menyahkodnya. Jangan gunakan untuk maklumat sensitif.
+Studio tidak mempunyai log masuk dan URL-nya boleh dibuka oleh sesiapa. Nombor WhatsApp disamarkan ringan dalam JavaScript untuk mengurangkan salinan automatik mudah, tetapi masih boleh ditemui dengan memeriksa kod atau pautan yang dibuka. Kandungan warkah dimasukkan ke dalam kod tempahan/QR dan bukan disulitkan; sesiapa yang memiliki kod atau pautan boleh menyahkodnya. Jangan gunakan untuk maklumat sensitif.
