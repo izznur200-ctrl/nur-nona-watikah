@@ -418,13 +418,13 @@ function startMusicLoop() {
     ctx.resume().catch(error => console.error("Audio playback could not start:", error));
   }
   const gain = ctx.createGain();
-  gain.gain.value = 0.5;
+  gain.gain.value = 0.58;
   gain.connect(ctx.destination);
   musicGain = gain;
 
   const firstNote = ctx.currentTime + 1.05;
-  playMelody(ctx, firstNote, gain, 0.07);
-  musicInterval = setInterval(() => playMelody(ctx, ctx.currentTime + 0.05, gain, 0.07), 4200);
+  playMelody(ctx, firstNote, gain, 0.075);
+  musicInterval = setInterval(() => playMelody(ctx, ctx.currentTime + 0.05, gain, 0.075), 4200);
 }
 
 function stopMusicLoop() {
