@@ -170,24 +170,8 @@
 <body>
 <canvas id="fxCanvas"></canvas>
 
-<!-- 0. PINTU KUNCI ADMIN (PELINDUNG BISNES) -->
-<div class="card" id="adminLock" style="text-align:center">
-  <div class="brand-top" style="justify-content:center">
-    <svg width="28" height="28" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="46" fill="none" stroke="#cfa866" stroke-width="3"/>
-      <polygon points="50,12 60,40 88,50 60,60 50,88 40,60 12,50 40,40" fill="none" stroke="#cfa866" stroke-width="2.5"/>
-      <circle cx="50" cy="50" r="8" fill="#cfa866"/>
-    </svg>
-    <div class="kicker">NUR NONA · WATIKAH</div>
-  </div>
-  <h1>Akses Studio Pemeterai</h1>
-  <p class="sub">Ruang ini dikhaskan untuk pengurusan watikah rasmi Nur Nona. Masukkan kod laluan untuk mula menjana Kod QR.</p>
-  <input type="password" id="adminPin" placeholder="Masukkan Kod Laluan Studio..." style="text-align:center">
-  <button class="btn" id="unlockAdminBtn">✦ Buka Studio</button>
-</div>
-
 <!-- 1. PANEL PENJUAL (NUR NONA) -->
-<div class="card" id="writerCard" style="display:none">
+<div class="card" id="writerCard">
   <div class="brand-top">
     <svg width="26" height="26" viewBox="0 0 100 100">
       <circle cx="50" cy="50" r="46" fill="none" stroke="#cfa866" stroke-width="3"/>
@@ -360,26 +344,6 @@
 const $ = id => document.getElementById(id);
 let currentUrl = "", currentData = {}, sigStrokes = [], timerInterval = null;
 
-// --- 0. KUNCI STUDIO ADMIN (Tukar "nona2026" kepada kod rahsia awak) ---
-const KOD_RAHSIA = "nona2026";
-
-function bukaStudio() {
-  $("adminLock").style.display = "none";
-  $("writerCard").style.display = "block";
-}
-
-if (sessionStorage.getItem("nona_auth") === "1") bukaStudio();
-
-$("unlockAdminBtn").onclick = () => {
-  if ($("adminPin").value.trim() === KOD_RAHSIA) {
-    sessionStorage.setItem("nona_auth", "1");
-    bukaStudio();
-  } else {
-    $("adminPin").value = "";
-    $("adminPin").placeholder = "Kod laluan salah! Cuba lagi...";
-  }
-};
-
 // --- 1. PENGIRA AKSARA & PILIHAN KATEGORI ---
 $("msg").oninput = () => $("charNum").textContent = $("msg").value.length;
 
@@ -478,7 +442,6 @@ function startParticles(mode = "gold") {
 // --- 5. PAPARAN MOD PENERIMA & 4 TEMA KAD ---
 function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   clearInterval(timerInterval);
-  $("adminLock").style.display = "none";
   $("writerCard").style.display = "none";
   $("readerStage").style.display = "block";
   $("burnedScreen").style.display = "none";
