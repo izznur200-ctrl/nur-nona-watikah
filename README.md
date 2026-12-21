@@ -1,6 +1,6 @@
 # Nur Nona — Warkah
 
-Laman statik Nur Nona dengan borang tempahan pelanggan dan studio untuk menjana kod QR warkah berbingkai emas. Setiap kategori warkah turut mempunyai motif visual tersendiri.
+Laman statik Nur Nona dengan borang tempahan pelanggan dan studio untuk menjana kod QR warkah berbingkai emas. Setiap kategori mempunyai motif dan animasi tersendiri: tandatangan beranimasi, mohor yang menerima jawapan teka-teki, kapsul masa dengan ucapan kejutan, serta pilihan menyimpan atau membakar warkah perpisahan.
 
 ## Terbitkan dengan GitHub Pages
 

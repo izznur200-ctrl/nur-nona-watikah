@@ -95,8 +95,9 @@
     </div>
 
     <div id="opt-hargai" style="display:none">
-      <div class="magic-label">⏳ Tetapkan Tarikh & Masa Buka (Pilihan)</div>
-      <input type="datetime-local" id="unlockTime" style="margin-bottom:0">
+      <div class="magic-label">⏳ Kapsul Masa (Pilihan)</div>
+      <input type="datetime-local" id="unlockTime" style="margin-bottom:8px">
+      <input id="unlockNote" maxlength="100" placeholder="Ucapan kejutan bila kapsul dibuka (Pilihan)" style="margin-bottom:0">
     </div>
 
     <div id="opt-pisah" style="display:none">
@@ -171,6 +172,10 @@ $("sendOrderBtn").onclick = () => {
   const jenis = $("type").value;
   const msg = $("msg").value.trim();
   if (!msg) { alert("Sila tulis isi ucapan anda terlebih dahulu."); return; }
+  if (jenis === "Warkah Penghargaan" && $("unlockNote").value.trim() && !$("unlockTime").value) {
+    alert("Tetapkan tarikh dan masa kapsul dibuka untuk menggunakan ucapan kejutan.");
+    return;
+  }
   if (!window.LZString) {
     alert("Komponen borang belum berjaya dimuatkan. Semak sambungan internet dan cuba lagi.");
     return;
@@ -190,6 +195,9 @@ $("sendOrderBtn").onclick = () => {
   }
   if (jenis === "Warkah Penghargaan" && $("unlockTime").value) {
     data.u = $("unlockTime").value;
+  }
+  if (jenis === "Warkah Penghargaan" && $("unlockNote").value.trim()) {
+    data.n = $("unlockNote").value.trim();
   }
 
   const kodTempahan = LZString.compressToEncodedURIComponent(JSON.stringify(data));
