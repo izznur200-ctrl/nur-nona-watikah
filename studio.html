@@ -72,7 +72,7 @@
   .env-peek{
     position:absolute;left:18px;right:18px;bottom:14px;height:210px;background:var(--paper);
     border-radius:6px;padding:20px;color:var(--ink);font-family:'Cormorant Garamond',serif;
-    transition:transform .85s cubic-bezier(.22,1,.36,1);z-index:2;
+    transition:transform 1.5s cubic-bezier(.22,1,.36,1);z-index:2;
     box-shadow:0 4px 15px rgba(0,0,0,.25);
   }
   .env-pocket{position:absolute;inset:0;z-index:3;pointer-events:none}
@@ -89,17 +89,17 @@
     position:absolute;top:0;left:0;right:0;height:138px;
     background:linear-gradient(180deg,#2a3754,#1f2940);
     clip-path:polygon(0 0,100% 0,50% 100%);
-    transform-origin:top;transition:transform .6s ease;z-index:4;
+    transform-origin:top;transition:transform 1.2s ease;z-index:4;
   }
   .env-seal{
     position:absolute;top:92px;left:50%;transform:translateX(-50%);
     width:84px;height:84px;display:grid;place-items:center;
     filter:drop-shadow(0 8px 18px rgba(0,0,0,.75));
-    z-index:5;transition:all .4s;
+    z-index:5;transition:all .8s;
   }
-  .envelope:not(.open) .env-seal{animation:sealPulse 2.4s ease-in-out infinite}
+  .envelope:not(.open) .env-seal{animation:sealPulse 4s ease-in-out infinite}
   @keyframes sealPulse{50%{filter:drop-shadow(0 8px 18px rgba(0,0,0,.75)) drop-shadow(0 0 12px rgba(207,168,102,.7))}}
-  .envelope.cracking .env-seal{animation:sealCrack .55s ease-out forwards}
+  .envelope.cracking .env-seal{animation:sealCrack 1.2s ease-out forwards}
   .envelope.cracking .env-seal::after{
     content:"";position:absolute;inset:14px;pointer-events:none;
     background:linear-gradient(132deg,transparent 46%,#f4e3c1 47%,#f4e3c1 49%,transparent 50%),
@@ -108,9 +108,9 @@
     filter:drop-shadow(0 0 2px #4a0d0b);
   }
   @keyframes sealCrack{35%{transform:translateX(-50%) scale(1.12) rotate(-5deg)}65%{transform:translateX(-50%) scale(1.08) rotate(4deg)}100%{transform:translateX(-50%) scale(.82) rotate(-2deg)}}
-  .envelope-sparkle{position:absolute;z-index:6;pointer-events:none;color:#f4e3c1;font-size:15px;animation:sparkleDrift .75s ease-out forwards}
+  .envelope-sparkle{position:absolute;z-index:6;pointer-events:none;color:#f4e3c1;font-size:15px;animation:sparkleDrift 1.8s ease-out forwards}
   @keyframes sparkleDrift{from{opacity:.95;transform:translate(-50%,-50%) scale(.6) rotate(0)}to{opacity:0;transform:translate(-50%,-130%) scale(1.25) rotate(40deg)}}
-  .seal-fragment{position:absolute;z-index:6;left:50%;top:38%;color:#f4e3c1;font-size:14px;pointer-events:none;animation:fragmentBurst .9s ease-out forwards}
+  .seal-fragment{position:absolute;z-index:6;left:50%;top:38%;color:#f4e3c1;font-size:14px;pointer-events:none;animation:fragmentBurst 1.8s ease-out forwards}
   @keyframes fragmentBurst{to{opacity:0;transform:translate(var(--burst-x),var(--burst-y)) rotate(150deg) scale(.25)}}
   @media(prefers-reduced-motion:reduce){.envelope:not(.open) .env-seal,.envelope-sparkle{animation:none!important}}
   .envelope.locked .env-seal{filter:grayscale(1) brightness(.7) drop-shadow(0 8px 18px rgba(0,0,0,.75))}
@@ -123,7 +123,7 @@
     25%{transform:translateX(calc(-50% - 8px))}
     75%{transform:translateX(calc(-50% + 8px))}
   }
-  .shake{animation:shake .35s ease}
+  .shake{animation:shake .7s ease}
 
   .gate-box{
     background:rgba(16,22,36,.85);border:1px solid var(--gold-line);
@@ -136,8 +136,8 @@
     display:none;background:var(--paper);color:var(--ink);border-radius:12px;
     padding:32px 24px;text-align:left;font-family:'Cormorant Garamond',serif;
     box-shadow:0 25px 60px rgba(0,0,0,.65);border:1.5px solid var(--gold);
-    animation:rise .8s ease forwards;position:relative;overflow:hidden;
-    transition:all 2.2s ease;
+    animation:rise 1.6s ease forwards;position:relative;overflow:hidden;
+    transition:all 3.2s ease;
   }
   #letterPaper::before{content:"";position:absolute;inset:10px;border:1px solid rgba(181,137,66,.3);pointer-events:none;border-radius:8px}
   @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -145,7 +145,7 @@
   /* 4 Tema Latar Belakang Kad Ikut Kategori */
   #letterPaper.theme-hati{
     background:radial-gradient(circle at 50% 0%,#fff6e0 0%,#fcf6e8 65%,#f5ebd6 100%);
-    animation:rise .8s ease forwards, candleFlicker 3.5s infinite alternate;
+    animation:rise 1.6s ease forwards, candleFlicker 6s infinite alternate;
   }
   @keyframes candleFlicker{
     0%{box-shadow:0 20px 55px rgba(207,168,102,.35)}
@@ -161,7 +161,7 @@
   #letterPaper.theme-hargai::after{
     content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(110deg,transparent 30%,rgba(255,223,140,.45) 50%,transparent 70%);
-    background-size:200% 100%;animation:shimmerSweep 3.5s infinite linear;
+    background-size:200% 100%;animation:shimmerSweep 8s infinite linear;
   }
   @keyframes shimmerSweep{0%{background-position:200% 0}100%{background-position:-200% 0}}
   #letterPaper.theme-pisah{
@@ -169,15 +169,15 @@
     border-color:#9e5b34;box-shadow:inset 0 0 28px rgba(120,65,25,.35),0 25px 60px rgba(0,0,0,.7);
   }
   .theme-motif{position:absolute;top:18px;right:22px;font-size:22px;line-height:1;z-index:1;pointer-events:none}
-  .theme-hati .theme-motif{animation:heartFloat 2.4s ease-in-out infinite}
-  .theme-hati.signature-complete .paper-seal{animation:signatureGlow 1.8s ease-in-out 2}
+  .theme-hati .theme-motif{animation:heartFloat 4.5s ease-in-out infinite}
+  .theme-hati.signature-complete .paper-seal{animation:signatureGlow 3s ease-in-out 2}
   @keyframes signatureGlow{50%{box-shadow:0 0 24px rgba(207,168,102,.8);transform:scale(1.08)}}
-  .theme-maaf .theme-motif{animation:featherDrift 3.2s ease-in-out infinite}
-  .theme-hargai .theme-motif{animation:starTwinkle 2s ease-in-out infinite}
-  .theme-pisah .theme-motif{animation:leafSway 2.6s ease-in-out infinite}
-  .capsule-reveal .theme-motif{animation:capsuleBloom 1.5s ease-out 2}
+  .theme-maaf .theme-motif{animation:featherDrift 5s ease-in-out infinite}
+  .theme-hargai .theme-motif{animation:starTwinkle 4s ease-in-out infinite}
+  .theme-pisah .theme-motif{animation:leafSway 4.5s ease-in-out infinite}
+  .capsule-reveal .theme-motif{animation:capsuleBloom 3s ease-out 2}
   .surprise-note{display:none;margin-top:14px;padding:12px 14px;border:1px solid rgba(181,137,66,.4);border-radius:10px;background:rgba(207,168,102,.1);color:#765820;text-align:center;font-size:16px;line-height:1.55}
-  .surprise-note.visible{display:block;animation:noteReveal .8s ease both}
+  .surprise-note.visible{display:block;animation:noteReveal 1.5s ease both}
   @keyframes capsuleBloom{50%{transform:scale(1.65) rotate(25deg);filter:drop-shadow(0 0 14px rgba(207,168,102,.9))}}
   @keyframes noteReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
   @keyframes heartFloat{50%{transform:translateY(-5px) scale(1.08)}}
@@ -203,9 +203,9 @@
   #signaturePen{position:absolute;z-index:2;left:0;top:0;width:26px;height:26px;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(181,137,66,.5))}
   .signature-trail{filter:drop-shadow(0 0 4px rgba(255,195,70,.95))}
   .afterglow{position:absolute;inset:10px;z-index:4;border-radius:8px;opacity:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(255,222,140,.7) 50%,transparent 75%);background-size:230% 100%}
-  .afterglow.active{animation:afterglowSweep 1.25s ease-out both}
+  .afterglow.active{animation:afterglowSweep 2.8s ease-out both}
   @keyframes afterglowSweep{0%{opacity:0;background-position:180% 0}20%{opacity:.9}100%{opacity:0;background-position:-100% 0}}
-  .ember{position:fixed;z-index:10;pointer-events:none;color:#ff9a42;text-shadow:0 0 8px #ff5b24;animation:emberRise 1.3s ease-out forwards}
+  .ember{position:fixed;z-index:10;pointer-events:none;color:#ff9a42;text-shadow:0 0 8px #ff5b24;animation:emberRise 2.8s ease-out forwards}
   @keyframes emberRise{to{opacity:0;transform:translate(var(--ember-x),var(--ember-y)) scale(.2) rotate(80deg)}}
   .l-from{margin-top:6px;text-align:right;font-style:italic;font-size:20px;color:#8a6428;font-weight:600}
   .l-footer{margin-top:20px;padding-top:10px;border-top:1px dashed rgba(181,137,66,.3);text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:9.5px;letter-spacing:.15em;color:#8c92a4;text-transform:uppercase}
@@ -511,7 +511,7 @@ function typeMessage(text) {
       typewriterInterval = null;
       output.classList.remove("typing");
     }
-  }, 38);
+  }, 58);
 }
 
 function playSound(mode = "open") {
@@ -574,7 +574,7 @@ envelopeElement.addEventListener("pointermove", event => {
   sparkle.style.left = `${event.clientX - bounds.left}px`;
   sparkle.style.top = `${event.clientY - bounds.top}px`;
   envelopeElement.append(sparkle);
-  setTimeout(() => sparkle.remove(), 800);
+  setTimeout(() => sparkle.remove(), 1900);
 });
 
 // --- 5. PAPARAN MOD PENERIMA & 4 TEMA KAD ---
@@ -694,9 +694,9 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
     const wrap = $("sigDisplayWrap");
     const svg = $("outSig");
     signaturePaths.forEach(({ polyline, length, index }) => {
-      const duration = Math.min(1400, Math.max(450, length * 2));
+      const duration = Math.min(3200, Math.max(1800, length * 6));
       const delay = pathDelay;
-      pathDelay = delay + duration + 160;
+      pathDelay = delay + duration + 420;
       polyline.animate(
         [{ strokeDashoffset: length }, { strokeDashoffset: 0 }],
         { duration, delay, fill: "forwards", easing: "ease-in-out" }
@@ -708,10 +708,10 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
       if (index === signaturePaths.length - 1) trailAnimation.onfinish = () => pen.style.opacity = "0";
     });
     for (const [index, { polyline, length }] of signaturePaths.entries()) {
-      if (index > 0) await new Promise(resolve => setTimeout(resolve, 160));
+      if (index > 0) await new Promise(resolve => setTimeout(resolve, 420));
       pen.style.opacity = "1";
       const start = performance.now();
-      const duration = Math.min(1400, Math.max(450, length * 2));
+      const duration = Math.min(3200, Math.max(1800, length * 6));
       const bounds = svg.getBoundingClientRect();
       const wrapBounds = wrap.getBoundingClientRect();
       await new Promise(resolve => {
@@ -739,7 +739,7 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
       fragment.style.setProperty("--burst-x", `${Math.round((Math.random() - .5) * 145)}px`);
       fragment.style.setProperty("--burst-y", `${Math.round((Math.random() - .65) * 110)}px`);
       $("envelopeBox").append(fragment);
-      setTimeout(() => fragment.remove(), 1000);
+      setTimeout(() => fragment.remove(), 2000);
     }
   }
 
@@ -755,7 +755,7 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
       ember.style.setProperty("--ember-x", `${Math.round((Math.random() - .5) * 100)}px`);
       ember.style.setProperty("--ember-y", `${Math.round(-45 - Math.random() * 115)}px`);
       document.body.append(ember);
-      setTimeout(() => ember.remove(), 1400);
+      setTimeout(() => ember.remove(), 3000);
     }
   }
 
@@ -795,7 +795,7 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
     setTimeout(() => {
       $("letterPaper").style.display = "none";
       $("burnedScreen").style.display = "block";
-    }, 2100);
+    }, 3300);
   };
 
   $("toggleMusicBtn").onclick = () => {
@@ -829,7 +829,7 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
           : "Mohor menerima kejujuranmu. Tunggu kapsul masa tiba.";
         $("riddleNote").style.display = "block";
         updateGates();
-        if (timeReady) setTimeout(() => triggerOpen(true), 900);
+        if (timeReady) setTimeout(() => triggerOpen(true), 1300);
       } else {
         $("sealIcon").classList.remove("shake");
         void $("sealIcon").offsetWidth;
@@ -867,7 +867,7 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
 
     if (autoOpenWhenReady && !isLocked) {
       $("sealHint").textContent = "Kapsul masa tiba! Sampul akan terbuka...";
-      setTimeout(() => triggerOpen(false, true), 1400);
+      setTimeout(() => triggerOpen(false, true), 1800);
     }
   }
 
@@ -913,9 +913,9 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
         $("afterglow").classList.remove("active");
         void $("afterglow").offsetWidth;
         $("afterglow").classList.add("active");
-        setTimeout(() => $("letterPaper").classList.remove("capsule-reveal"), 3200);
+        setTimeout(() => $("letterPaper").classList.remove("capsule-reveal"), 6200);
       }
-    }, 1050);
+    }, 1650);
   }
 
   $("envelopeBox").onclick = () => {
