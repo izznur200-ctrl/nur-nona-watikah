@@ -99,6 +99,15 @@
   }
   .envelope:not(.open) .env-seal{animation:sealPulse 2.4s ease-in-out infinite}
   @keyframes sealPulse{50%{filter:drop-shadow(0 8px 18px rgba(0,0,0,.75)) drop-shadow(0 0 12px rgba(207,168,102,.7))}}
+  .envelope.cracking .env-seal{animation:sealCrack .55s ease-out forwards}
+  .envelope.cracking .env-seal::after{
+    content:"";position:absolute;inset:14px;pointer-events:none;
+    background:linear-gradient(132deg,transparent 46%,#f4e3c1 47%,#f4e3c1 49%,transparent 50%),
+      linear-gradient(42deg,transparent 54%,#f4e3c1 55%,#f4e3c1 57%,transparent 58%),
+      linear-gradient(95deg,transparent 49%,rgba(244,227,193,.8) 50%,transparent 52%);
+    filter:drop-shadow(0 0 2px #4a0d0b);
+  }
+  @keyframes sealCrack{35%{transform:translateX(-50%) scale(1.12) rotate(-5deg)}65%{transform:translateX(-50%) scale(1.08) rotate(4deg)}100%{transform:translateX(-50%) scale(.82) rotate(-2deg)}}
   .envelope-sparkle{position:absolute;z-index:6;pointer-events:none;color:#f4e3c1;font-size:15px;animation:sparkleDrift .75s ease-out forwards}
   @keyframes sparkleDrift{from{opacity:.95;transform:translate(-50%,-50%) scale(.6) rotate(0)}to{opacity:0;transform:translate(-50%,-130%) scale(1.25) rotate(40deg)}}
   @media(prefers-reduced-motion:reduce){.envelope:not(.open) .env-seal,.envelope-sparkle{animation:none!important}}
@@ -159,14 +168,21 @@
   }
   .theme-motif{position:absolute;top:18px;right:22px;font-size:22px;line-height:1;z-index:1;pointer-events:none}
   .theme-hati .theme-motif{animation:heartFloat 2.4s ease-in-out infinite}
+  .theme-hati.signature-complete .paper-seal{animation:signatureGlow 1.8s ease-in-out 2}
+  @keyframes signatureGlow{50%{box-shadow:0 0 24px rgba(207,168,102,.8);transform:scale(1.08)}}
   .theme-maaf .theme-motif{animation:featherDrift 3.2s ease-in-out infinite}
   .theme-hargai .theme-motif{animation:starTwinkle 2s ease-in-out infinite}
   .theme-pisah .theme-motif{animation:leafSway 2.6s ease-in-out infinite}
+  .capsule-reveal .theme-motif{animation:capsuleBloom 1.5s ease-out 2}
+  .surprise-note{display:none;margin-top:14px;padding:12px 14px;border:1px solid rgba(181,137,66,.4);border-radius:10px;background:rgba(207,168,102,.1);color:#765820;text-align:center;font-size:16px;line-height:1.55}
+  .surprise-note.visible{display:block;animation:noteReveal .8s ease both}
+  @keyframes capsuleBloom{50%{transform:scale(1.65) rotate(25deg);filter:drop-shadow(0 0 14px rgba(207,168,102,.9))}}
+  @keyframes noteReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
   @keyframes heartFloat{50%{transform:translateY(-5px) scale(1.08)}}
   @keyframes featherDrift{50%{transform:translateY(-4px) rotate(5deg)}}
   @keyframes starTwinkle{50%{opacity:.55;transform:scale(.88) rotate(12deg)}}
   @keyframes leafSway{50%{transform:translateY(4px) rotate(-12deg)}}
-  @media(prefers-reduced-motion:reduce){.theme-motif{animation:none!important}}
+  @media(prefers-reduced-motion:reduce){.theme-motif,.paper-seal,.surprise-note{animation:none!important}}
   #letterPaper.burning{
     background:#1a1512;color:#ff7b29;border-color:#ff4500;
     box-shadow:0 0 50px rgba(255,69,0,.75);
@@ -344,6 +360,7 @@
     <div class="l-type" id="outType">Warkah Isi Hati</div>
     <div class="l-to" id="outTo">Buat insan yang dimuliakan,</div>
     <div class="l-body" id="outMsg"></div>
+    <p class="surprise-note" id="surpriseNote"></p>
     <button class="mini-link" id="toggleMusicBtn" type="button" aria-pressed="true" style="display:none;margin-top:12px">🔊 Matikan muzik</button>
     <a class="btn order-link" id="orderLink" href="https://nur-nona-watikah.vercel.app/" target="_blank" rel="noopener noreferrer" style="display:none">💌 Tempah Warkah Anda</a>
 
@@ -561,6 +578,9 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   $("burnedScreen").style.display = "none";
   $("letterPaper").style.display = "none";
   $("letterPaper").classList.remove("burning");
+  $("letterPaper").classList.remove("signature-complete", "capsule-reveal");
+  $("surpriseNote").classList.remove("visible");
+  $("surpriseNote").textContent = "";
   $("backBtn").style.display = isPreview ? "block" : "none";
 
   if (hashKey && localStorage.getItem("burned_" + hashKey)) {
@@ -570,7 +590,7 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   }
 
   $("envWrapper").style.display = "block";
-  $("envelopeBox").classList.remove("open", "locked");
+  $("envelopeBox").classList.remove("open", "locked", "cracking");
   $("envelopeBox").querySelectorAll(".envelope-sparkle").forEach(sparkle => sparkle.remove());
   $("riddleGate").style.display = "none";
   $("gateInput").style.display = "block";
@@ -588,6 +608,7 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   $("outMsg").textContent = "";
   $("outMsg").classList.remove("typing");
   $("outMsg").setAttribute("aria-label", letterMessage);
+  $("surpriseNote").textContent = data.n || "";
   $("toggleMusicBtn").style.display = "none";
   $("toggleMusicBtn").textContent = "🔊 Matikan muzik";
   $("toggleMusicBtn").setAttribute("aria-pressed", "true");
@@ -639,14 +660,23 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   function animateSignature() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       signaturePaths.forEach(({ polyline }) => { polyline.style.strokeDashoffset = "0"; });
+      if (signaturePaths.length && data.t === "Warkah Isi Hati") {
+        $("letterPaper").classList.add("signature-complete");
+      }
       return;
     }
+    let longestAnimation = 0;
     signaturePaths.forEach(({ polyline, length, index }) => {
+      const duration = Math.min(1400, Math.max(450, length * 2));
+      longestAnimation = Math.max(longestAnimation, duration + index * 250);
       polyline.animate(
         [{ strokeDashoffset: length }, { strokeDashoffset: 0 }],
-        { duration: Math.min(1400, Math.max(450, length * 2)), delay: index * 250, fill: "forwards", easing: "ease-in-out" }
+        { duration, delay: index * 250, fill: "forwards", easing: "ease-in-out" }
       );
     });
+    if (signaturePaths.length && data.t === "Warkah Isi Hati") {
+      setTimeout(() => $("letterPaper").classList.add("signature-complete"), longestAnimation);
+    }
   }
 
   $("burnBtn").style.display = data.t === "Warkah Perpisahan" ? "block" : "none";
@@ -710,12 +740,14 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
         riddleSolved = true;
         $("gateInput").style.display = "none";
         $("unlockRiddleBtn").style.display = "none";
+        $("envelopeBox").classList.add("cracking");
+        playSound("crack");
         $("riddleNote").textContent = timeReady
           ? "Mohor menerima kejujuranmu. Sampul akan terbuka..."
           : "Mohor menerima kejujuranmu. Tunggu kapsul masa tiba.";
         $("riddleNote").style.display = "block";
         updateGates();
-        if (timeReady) setTimeout(triggerOpen, 900);
+        if (timeReady) setTimeout(() => triggerOpen(true), 900);
       } else {
         $("sealIcon").classList.remove("shake");
         void $("sealIcon").offsetWidth;
@@ -751,9 +783,9 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
       $("timeGate").style.display = "none";
     }
 
-    if (autoOpenWhenReady && needsRiddle && riddleSolved && !isLocked) {
+    if (autoOpenWhenReady && !isLocked) {
       $("sealHint").textContent = "Kapsul masa tiba! Sampul akan terbuka...";
-      setTimeout(triggerOpen, 900);
+      setTimeout(() => triggerOpen(false, true), 1400);
     }
   }
 
@@ -778,10 +810,13 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   }
   updateGates();
 
-  function triggerOpen() {
+  function triggerOpen(sealAlreadyCracked = false, capsuleReveal = false) {
     if ($("envelopeBox").classList.contains("open")) return;
     $("envelopeBox").classList.add("open");
-    playSound("crack");
+    if (!sealAlreadyCracked) {
+      $("envelopeBox").classList.add("cracking");
+      playSound("crack");
+    }
     if (musicEnabled) startMusicLoop();
     startParticles("gold");
     setTimeout(() => {
@@ -790,6 +825,11 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
       $("toggleMusicBtn").style.display = "inline-block";
       typeMessage(letterMessage);
       animateSignature();
+      if (data.n) $("surpriseNote").classList.add("visible");
+      if (capsuleReveal || (needsTimeGate && timeReady)) {
+        $("letterPaper").classList.add("capsule-reveal");
+        setTimeout(() => $("letterPaper").classList.remove("capsule-reveal"), 3200);
+      }
     }, 1050);
   }
 
