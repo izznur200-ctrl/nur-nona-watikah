@@ -116,6 +116,10 @@
     &nbsp;·&nbsp; Combo 2: <b style="color:var(--gold);font-size:16px">RM9</b><br>
     <span style="font-size:11px;color:var(--muted)">Untuk combo, hantar borang bagi setiap warkah dan kedua-dua kod tempahan melalui WhatsApp. Kod QR dihantar selepas pengesahan bayaran.</span>
   </div>
+  <select id="package" aria-label="Pilih pakej">
+    <option value="1 Warkah - RM5">1 Warkah - RM5</option>
+    <option value="Combo 2 - RM9">Combo 2 - RM9</option>
+  </select>
 
   <button class="btn" id="sendOrderBtn">📲 Hantar Tempahan ke WhatsApp</button>
 </div>
@@ -202,7 +206,11 @@ $("sendOrderBtn").onclick = () => {
   }
 
   const kodTempahan = LZString.compressToEncodedURIComponent(JSON.stringify(data));
-  const teks = `Assalamualaikum Nur Nona! Saya nak tempah Warkah Digital 🕯️✨\n\n• *Jenis:* ${jenis}\n• *Daripada:* ${data.f || "-"}\n• *Untuk:* ${data.o || "-"}\n\n*KOD TEMPAHAN (Jangan ubah):*\n#w=${kodTempahan}\n\n*Harga:* RM5 satu warkah / RM9 untuk Combo 2 (dua kod tempahan).\nSaya akan maklumkan jika mengambil Combo 2 dan hantar resit bayaran sebentar lagi! 🙏`;
+  const pakej = $("package").value;
+  const arahanCombo = pakej.startsWith("Combo 2")
+    ? "\nSaya akan hantar borang sekali lagi untuk kod tempahan warkah kedua."
+    : "";
+  const teks = `Salam Nur Nona, saya ingin menempah sebuah warkah bermeterai. 📜✨\n• *Kod Tempahan:* #w=${kodTempahan}\n• *Jenis Warkah:* ${jenis}\n• *Pakej:* ${pakej}${arahanCombo}\n\nBoleh kongsikan butiran pembayaran untuk pengaktifan Kod QR saya? Terima kasih!`;
   window.open(`https://wa.me/${NO_WASAP}?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
 };
 </script>
