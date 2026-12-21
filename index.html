@@ -42,7 +42,7 @@
     padding:12px;margin-bottom:14px;font-size:12px;color:var(--muted);
   }
   .magic-label{color:var(--gold);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-  #sigPad{
+  #sigPad,#sigPad2{
     width:100%;height:95px;background:#0b0f19;border-radius:8px;
     border:1px solid rgba(207,168,102,.2);cursor:crosshair;touch-action:none;display:block;
   }
@@ -72,6 +72,17 @@
   <h1>Borang Tempahan Warkah</h1>
   <p class="sub">Lengkapkan butiran di bawah untuk menempah Kod QR Warkah Bermeterai anda.</p>
 
+  <div class="price-tag">
+    1 Warkah: <b style="color:var(--gold);font-size:16px">RM5</b>
+    &nbsp;·&nbsp; Combo 2: <b style="color:var(--gold);font-size:16px">RM9</b><br>
+    <span style="font-size:11px;color:var(--muted)">Pilih pakej dahulu. Combo 2 akan sediakan ruang untuk dua warkah berasingan.</span>
+  </div>
+  <select id="package" aria-label="Pilih pakej">
+    <option value="single">1 Warkah - RM5</option>
+    <option value="combo">Combo 2 - RM9</option>
+  </select>
+
+  <h2 id="firstLetterHeading" style="display:none;font-family:'Cormorant Garamond',serif;font-size:23px;color:#fff;margin-bottom:10px">Warkah Pertama</h2>
   <select id="type" aria-label="Jenis warkah">
     <option value="Warkah Isi Hati">💌 Warkah Isi Hati (Tandatangan Emas)</option>
     <option value="Warkah Permohonan Maaf">🕊️ Warkah Permohonan Maaf (Kunci Teka-Teki)</option>
@@ -111,15 +122,42 @@
   <textarea id="msg" maxlength="380" placeholder="Tulis ucapan istimewa anda di sini..."></textarea>
   <div class="char-count"><span id="charNum">0</span> / 380 aksara</div>
 
-  <div class="price-tag">
-    1 Warkah: <b style="color:var(--gold);font-size:16px">RM5</b>
-    &nbsp;·&nbsp; Combo 2: <b style="color:var(--gold);font-size:16px">RM9</b><br>
-    <span style="font-size:11px;color:var(--muted)">Untuk combo, hantar borang bagi setiap warkah dan kedua-dua kod tempahan melalui WhatsApp. Kod QR dihantar selepas pengesahan bayaran.</span>
+  <div id="secondLetter" class="magic-box" style="display:none">
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:23px;color:#fff;margin-bottom:10px">Warkah Kedua</h2>
+    <select id="type2" aria-label="Jenis warkah kedua">
+      <option value="Warkah Isi Hati">💌 Warkah Isi Hati (Tandatangan Emas)</option>
+      <option value="Warkah Permohonan Maaf">🕊️ Warkah Permohonan Maaf (Kunci Teka-Teki)</option>
+      <option value="Warkah Penghargaan">✨ Warkah Penghargaan (Kapsul Masa)</option>
+      <option value="Warkah Perpisahan">🍂 Warkah Perpisahan (Dakwat Terbakar)</option>
+    </select>
+    <div class="magic-box">
+      <div id="opt-hati2">
+        <div class="magic-label">
+          <span>✍️ Lakarkan Tandatangan Anda (Pilihan)</span>
+          <button type="button" class="mini-link" id="clearSigBtn2">Padam</button>
+        </div>
+        <canvas id="sigPad2" width="330" height="95" aria-label="Ruang tandatangan warkah kedua"></canvas>
+      </div>
+      <div id="opt-maaf2" style="display:none">
+        <div class="magic-label">🔐 Kunci Soalan Rahsia (Pilihan)</div>
+        <input id="qText2" placeholder="Soalan (Pilihan)" style="margin-bottom:8px">
+        <input id="qAns2" placeholder="Jawapan tepat (Pilihan)" style="margin-bottom:0">
+      </div>
+      <div id="opt-hargai2" style="display:none">
+        <div class="magic-label">⏳ Kapsul Masa (Pilihan)</div>
+        <input type="datetime-local" id="unlockTime2" style="margin-bottom:8px">
+        <input id="unlockNote2" maxlength="100" placeholder="Ucapan kejutan bila kapsul dibuka (Pilihan)" style="margin-bottom:0">
+      </div>
+      <div id="opt-pisah2" style="display:none">
+        <div class="magic-label">🔥 Mod Warkah Terbakar</div>
+        <p style="line-height:1.45">Penerima boleh memilih untuk membakar warkah selepas membacanya.</p>
+      </div>
+    </div>
+    <input id="from2" placeholder="Daripada (Nama Anda)" autocomplete="name">
+    <input id="to2" placeholder="Untuk Siapa (Nama Penerima)">
+    <textarea id="msg2" maxlength="380" placeholder="Tulis ucapan untuk warkah kedua..." style="margin-bottom:4px"></textarea>
+    <div class="char-count"><span id="charNum2">0</span> / 380 aksara</div>
   </div>
-  <select id="package" aria-label="Pilih pakej">
-    <option value="1 Warkah - RM5">1 Warkah - RM5</option>
-    <option value="Combo 2 - RM9">Combo 2 - RM9</option>
-  </select>
 
   <button class="btn" id="sendOrderBtn">📲 Hantar Tempahan ke WhatsApp</button>
 </div>
@@ -132,85 +170,135 @@ const PHONE_PARTS = [
 ];
 const NO_WASAP = PHONE_PARTS.join("");
 const $ = id => document.getElementById(id);
-let sigStrokes = [];
+const signatureStrokes = { "": [], "2": [] };
 
-$("msg").oninput = () => $("charNum").textContent = $("msg").value.length;
-
-$("type").onchange = () => {
-  const v = $("type").value;
-  $("opt-hati").style.display = v === "Warkah Isi Hati" ? "block" : "none";
-  $("opt-maaf").style.display = v === "Warkah Permohonan Maaf" ? "block" : "none";
-  $("opt-hargai").style.display = v === "Warkah Penghargaan" ? "block" : "none";
-  $("opt-pisah").style.display = v === "Warkah Perpisahan" ? "block" : "none";
-};
-
-const pad = $("sigPad"), pctx = pad.getContext("2d");
-pctx.strokeStyle = "#cfa866"; pctx.lineWidth = 2.5; pctx.lineCap = "round";
-let drawing = false, curStroke = [];
-
-function getPos(e) {
-  const r = pad.getBoundingClientRect();
-  return [Math.round((e.clientX - r.left) * (pad.width / r.width)), Math.round((e.clientY - r.top) * (pad.height / r.height))];
+function setupLetterFields(suffix) {
+  const type = $(`type${suffix}`);
+  type.onchange = () => {
+    const selected = type.value;
+    $("opt-hati" + suffix).style.display = selected === "Warkah Isi Hati" ? "block" : "none";
+    $("opt-maaf" + suffix).style.display = selected === "Warkah Permohonan Maaf" ? "block" : "none";
+    $("opt-hargai" + suffix).style.display = selected === "Warkah Penghargaan" ? "block" : "none";
+    $("opt-pisah" + suffix).style.display = selected === "Warkah Perpisahan" ? "block" : "none";
+  };
+  type.onchange();
+  $(`msg${suffix}`).oninput = () => $(`charNum${suffix}`).textContent = $(`msg${suffix}`).value.length;
 }
-pad.onpointerdown = e => {
-  drawing = true; const [x, y] = getPos(e);
-  curStroke = [[x, y]]; pctx.beginPath(); pctx.moveTo(x, y);
-};
-pad.onpointermove = e => {
-  if (!drawing) return;
-  const [x, y] = getPos(e);
-  if (curStroke.length > 0) {
-    const [lx, ly] = curStroke[curStroke.length - 1];
-    if (Math.hypot(x - lx, y - ly) < 4) return;
+
+function setupSignaturePad(suffix) {
+  const pad = $(`sigPad${suffix}`);
+  const context = pad.getContext("2d");
+  context.strokeStyle = "#cfa866";
+  context.lineWidth = 2.5;
+  context.lineCap = "round";
+  let drawing = false;
+  let currentStroke = [];
+
+  function getPosition(event) {
+    const bounds = pad.getBoundingClientRect();
+    return [
+      Math.round((event.clientX - bounds.left) * (pad.width / bounds.width)),
+      Math.round((event.clientY - bounds.top) * (pad.height / bounds.height))
+    ];
   }
-  curStroke.push([x, y]); pctx.lineTo(x, y); pctx.stroke();
+
+  pad.onpointerdown = event => {
+    drawing = true;
+    const [x, y] = getPosition(event);
+    currentStroke = [[x, y]];
+    context.beginPath();
+    context.moveTo(x, y);
+  };
+  pad.onpointermove = event => {
+    if (!drawing) return;
+    const [x, y] = getPosition(event);
+    const [lastX, lastY] = currentStroke[currentStroke.length - 1];
+    if (Math.hypot(x - lastX, y - lastY) < 4) return;
+    currentStroke.push([x, y]);
+    context.lineTo(x, y);
+    context.stroke();
+  };
+  const finishStroke = () => {
+    if (drawing && currentStroke.length > 1) signatureStrokes[suffix].push(currentStroke);
+    drawing = false;
+  };
+  window.addEventListener("pointerup", finishStroke);
+  window.addEventListener("pointercancel", finishStroke);
+  $(`clearSigBtn${suffix}`).onclick = () => {
+    context.clearRect(0, 0, pad.width, pad.height);
+    signatureStrokes[suffix] = [];
+  };
+}
+
+setupLetterFields("");
+setupLetterFields("2");
+setupSignaturePad("");
+setupSignaturePad("2");
+$("package").onchange = () => {
+  const isCombo = $("package").value === "combo";
+  $("firstLetterHeading").style.display = isCombo ? "block" : "none";
+  $("secondLetter").style.display = isCombo ? "block" : "none";
 };
-window.onpointerup = () => {
-  if (drawing && curStroke.length > 1) sigStrokes.push(curStroke);
-  drawing = false;
-};
-$("clearSigBtn").onclick = () => {
-  pctx.clearRect(0, 0, pad.width, pad.height); sigStrokes = [];
-};
+
+function collectLetter(suffix, number) {
+  const type = $(`type${suffix}`).value;
+  const message = $(`msg${suffix}`).value.trim();
+  if (!message) {
+    alert(`Sila tulis isi ucapan untuk Warkah ${number} terlebih dahulu.`);
+    return null;
+  }
+
+  const question = $(`qText${suffix}`).value.trim();
+  const answer = $(`qAns${suffix}`).value.trim();
+  if (type === "Warkah Permohonan Maaf" && Boolean(question) !== Boolean(answer)) {
+    alert(`Lengkapkan kedua-dua soalan dan jawapan rahsia untuk Warkah ${number}, atau kosongkan kedua-duanya.`);
+    return null;
+  }
+  const unlockTime = $(`unlockTime${suffix}`).value;
+  const surpriseNote = $(`unlockNote${suffix}`).value.trim();
+  if (type === "Warkah Penghargaan" && surpriseNote && !unlockTime) {
+    alert(`Tetapkan tarikh dan masa kapsul dibuka untuk Warkah ${number}.`);
+    return null;
+  }
+
+  const data = {
+    t: type,
+    f: $(`from${suffix}`).value.trim(),
+    o: $(`to${suffix}`).value.trim(),
+    m: message
+  };
+  if (type === "Warkah Isi Hati" && signatureStrokes[suffix].length) data.s = signatureStrokes[suffix];
+  if (type === "Warkah Permohonan Maaf" && question && answer) {
+    data.q = question;
+    data.a = answer;
+  }
+  if (type === "Warkah Penghargaan" && unlockTime) data.u = unlockTime;
+  if (type === "Warkah Penghargaan" && surpriseNote) data.n = surpriseNote;
+  return data;
+}
 
 $("sendOrderBtn").onclick = () => {
-  const jenis = $("type").value;
-  const msg = $("msg").value.trim();
-  if (!msg) { alert("Sila tulis isi ucapan anda terlebih dahulu."); return; }
-  if (jenis === "Warkah Penghargaan" && $("unlockNote").value.trim() && !$("unlockTime").value) {
-    alert("Tetapkan tarikh dan masa kapsul dibuka untuk menggunakan ucapan kejutan.");
-    return;
-  }
   if (!window.LZString) {
     alert("Komponen borang belum berjaya dimuatkan. Semak sambungan internet dan cuba lagi.");
     return;
   }
-
-  const data = {
-    t: jenis,
-    f: $("from").value.trim(),
-    o: $("to").value.trim(),
-    m: msg
-  };
-
-  if (jenis === "Warkah Isi Hati" && sigStrokes.length) data.s = sigStrokes;
-  if (jenis === "Warkah Permohonan Maaf" && $("qText").value.trim() && $("qAns").value.trim()) {
-    data.q = $("qText").value.trim();
-    data.a = $("qAns").value.trim();
-  }
-  if (jenis === "Warkah Penghargaan" && $("unlockTime").value) {
-    data.u = $("unlockTime").value;
-  }
-  if (jenis === "Warkah Penghargaan" && $("unlockNote").value.trim()) {
-    data.n = $("unlockNote").value.trim();
+  const isCombo = $("package").value === "combo";
+  const letters = [collectLetter("", "pertama")];
+  if (!letters[0]) return;
+  if (isCombo) {
+    const secondLetter = collectLetter("2", "kedua");
+    if (!secondLetter) return;
+    letters.push(secondLetter);
   }
 
-  const kodTempahan = LZString.compressToEncodedURIComponent(JSON.stringify(data));
-  const pakej = $("package").value;
-  const arahanCombo = pakej.startsWith("Combo 2")
-    ? "\nSaya akan hantar borang sekali lagi untuk kod tempahan warkah kedua."
-    : "";
-  const teks = `Salam Nur Nona, saya ingin menempah sebuah warkah bermeterai. 📜✨\n• *Kod Tempahan:* #w=${kodTempahan}\n• *Jenis Warkah:* ${jenis}\n• *Pakej:* ${pakej}${arahanCombo}\n\nBoleh kongsikan butiran pembayaran untuk pengaktifan Kod QR saya? Terima kasih!`;
+  const orderLines = letters.map((data, index) => {
+    const number = letters.length > 1 ? ` ${index + 1}` : "";
+    const kod = LZString.compressToEncodedURIComponent(JSON.stringify(data));
+    return `• *Kod Tempahan${number}:* #w=${kod}\n• *Jenis Warkah${number}:* ${data.t}`;
+  }).join("\n");
+  const pakej = isCombo ? "Combo 2 - RM9" : "1 Warkah - RM5";
+  const bilangan = isCombo ? "dua buah warkah bermeterai" : "sebuah warkah bermeterai";
+  const teks = `Salam Nur Nona, saya ingin menempah ${bilangan}. 📜✨\n${orderLines}\n• *Pakej:* ${pakej}\n\nBoleh kongsikan butiran pembayaran untuk pengaktifan Kod QR saya? Terima kasih!`;
   window.open(`https://wa.me/${NO_WASAP}?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
 };
 </script>
