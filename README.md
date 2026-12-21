@@ -1,6 +1,6 @@
 # Nur Nona — Warkah
 
-Laman statik Nur Nona dengan borang tempahan pelanggan dan studio untuk menjana kod QR warkah berbingkai emas. Setiap kategori ada satu momen istimewa: tandatangan dilakar dan bercahaya, mohor retak selepas jawapan teka-teki betul, kapsul masa terbuka sendiri dengan ucapan kejutan, serta pilihan menyimpan atau membakar warkah perpisahan.
+Laman statik Nur Nona dengan borang tempahan pelanggan dan studio untuk menjana kod QR warkah berbingkai emas. Setiap kategori ada momen istimewa dan kesan susulan ringkas: pena bulu melakar tandatangan dengan jejak emas, mohor retak menjadi kilauan selepas jawapan teka-teki betul, kapsul masa membuka surat bersama sapuan cahaya dan ucapan kejutan, serta bara selepas warkah perpisahan dibakar atau disimpan sebagai kenangan.
 
 ## Terbitkan dengan GitHub Pages
 
