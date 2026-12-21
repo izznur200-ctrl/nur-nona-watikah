@@ -740,6 +740,27 @@ function drawFramedQr(canvas, value, qrSize) {
     foreground: "#161d2e",
     background: "#ffffff"
   });
+  const qrContext = qrCanvas.getContext("2d");
+  const pixels = qrContext.getImageData(0, 0, qrCanvas.width, qrCanvas.height).data;
+  let minX = qrCanvas.width, minY = qrCanvas.height, maxX = -1, maxY = -1;
+  for (let y = 0; y < qrCanvas.height; y++) {
+    for (let x = 0; x < qrCanvas.width; x++) {
+      const offset = (y * qrCanvas.width + x) * 4;
+      if (pixels[offset] < 128 && pixels[offset + 1] < 128 && pixels[offset + 2] < 128) {
+        minX = Math.min(minX, x);
+        minY = Math.min(minY, y);
+        maxX = Math.max(maxX, x);
+        maxY = Math.max(maxY, y);
+      }
+    }
+  }
+  if (maxX < minX || maxY < minY) throw new Error("QR code image is empty.");
+  const quietMargin = Math.round(qrSize * 0.08);
+  const cropSize = Math.min(qrCanvas.width, Math.max(maxX - minX + 1, maxY - minY + 1) + quietMargin * 2);
+  const centerX = (minX + maxX + 1) / 2;
+  const centerY = (minY + maxY + 1) / 2;
+  const cropX = Math.max(0, Math.min(qrCanvas.width - cropSize, Math.round(centerX - cropSize / 2)));
+  const cropY = Math.max(0, Math.min(qrCanvas.height - cropSize, Math.round(centerY - cropSize / 2)));
 
   canvas.width = qrSize + framePadding * 2;
   canvas.height = qrSize + framePadding * 2 + headerHeight + footerHeight;
@@ -765,7 +786,7 @@ function drawFramedQr(canvas, value, qrSize) {
   const qrY = framePadding + headerHeight;
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(qrX, qrY, qrSize, qrSize);
-  ctx.drawImage(qrCanvas, qrX, qrY);
+  ctx.drawImage(qrCanvas, cropX, cropY, cropSize, cropSize, qrX, qrY, qrSize, qrSize);
 
   ctx.font = `500 ${Math.round(qrSize * 0.034)}px Arial, sans-serif`;
   ctx.fillStyle = "#6b624f";
