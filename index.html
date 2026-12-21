@@ -112,8 +112,9 @@
   <div class="char-count"><span id="charNum">0</span> / 380 aksara</div>
 
   <div class="price-tag">
-    Jumlah Bayaran: <b style="color:var(--gold);font-size:16px">RM5.00</b><br>
-    <span style="font-size:11px;color:var(--muted)">Kod QR akan dihantar selepas pengesahan bayaran di WhatsApp.</span>
+    1 Warkah: <b style="color:var(--gold);font-size:16px">RM5</b>
+    &nbsp;·&nbsp; Combo 2: <b style="color:var(--gold);font-size:16px">RM9</b><br>
+    <span style="font-size:11px;color:var(--muted)">Untuk combo, hantar borang bagi setiap warkah dan kedua-dua kod tempahan melalui WhatsApp. Kod QR dihantar selepas pengesahan bayaran.</span>
   </div>
 
   <button class="btn" id="sendOrderBtn">📲 Hantar Tempahan ke WhatsApp</button>
@@ -201,7 +202,7 @@ $("sendOrderBtn").onclick = () => {
   }
 
   const kodTempahan = LZString.compressToEncodedURIComponent(JSON.stringify(data));
-  const teks = `Assalamualaikum Nur Nona! Saya nak tempah Warkah Digital (RM5) 🕯️✨\n\n• *Jenis:* ${jenis}\n• *Daripada:* ${data.f || "-"}\n• *Untuk:* ${data.o || "-"}\n\n*KOD TEMPAHAN (Jangan ubah):*\n#w=${kodTempahan}\n\nSaya akan hantar resit bayaran RM5 sebentar lagi! 🙏`;
+  const teks = `Assalamualaikum Nur Nona! Saya nak tempah Warkah Digital 🕯️✨\n\n• *Jenis:* ${jenis}\n• *Daripada:* ${data.f || "-"}\n• *Untuk:* ${data.o || "-"}\n\n*KOD TEMPAHAN (Jangan ubah):*\n#w=${kodTempahan}\n\n*Harga:* RM5 satu warkah / RM9 untuk Combo 2 (dua kod tempahan).\nSaya akan maklumkan jika mengambil Combo 2 dan hantar resit bayaran sebentar lagi! 🙏`;
   window.open(`https://wa.me/${NO_WASAP}?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
 };
 </script>

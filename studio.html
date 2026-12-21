@@ -1044,7 +1044,7 @@ function drawFramedQr(canvas, value, qrSize) {
   ctx.font = `600 ${Math.round(qrSize * 0.062)}px Georgia, serif`;
   ctx.fillText("NUR NONA", canvas.width / 2, framePadding + headerHeight * 0.38);
   ctx.font = `600 ${Math.round(qrSize * 0.028)}px Arial, sans-serif`;
-  ctx.fillText("WARKAH BERMETERAI", canvas.width / 2, framePadding + headerHeight * 0.76);
+  ctx.fillText(currentData.t || "WARKAH BERMETERAI", canvas.width / 2, framePadding + headerHeight * 0.76, qrSize * 0.88);
 
   const dividerY = framePadding + headerHeight;
   ctx.strokeStyle = "rgba(181,137,66,.55)";
