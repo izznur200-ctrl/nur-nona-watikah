@@ -163,6 +163,7 @@
   .l-body{white-space:pre-wrap;font-size:18px;line-height:1.75;color:#2c303b;min-height:120px}
   .l-body.typing::after{content:"▍";display:inline-block;color:#99773d;animation:caretBlink .8s steps(2,start) infinite}
   @keyframes caretBlink{to{visibility:hidden}}
+  .order-link{display:block;text-align:center;text-decoration:none;margin-top:12px}
   .l-sig-wrap{margin-top:16px;text-align:right}
   #outSig{max-width:170px;height:55px}
   .l-from{margin-top:6px;text-align:right;font-style:italic;font-size:20px;color:#8a6428;font-weight:600}
@@ -324,6 +325,7 @@
     <div class="l-to" id="outTo">Buat insan yang dimuliakan,</div>
     <div class="l-body" id="outMsg"></div>
     <button class="mini-link" id="toggleMusicBtn" type="button" aria-pressed="true" style="display:none;margin-top:12px">🔊 Matikan muzik</button>
+    <a class="btn order-link" id="orderLink" href="https://nur-nona-watikah.vercel.app/" target="_blank" rel="noopener noreferrer" style="display:none">💌 Tempah Warkah Anda</a>
 
     <div class="l-sig-wrap" id="sigDisplayWrap" style="display:none">
       <svg id="outSig" viewBox="0 0 330 90"></svg>
@@ -416,13 +418,13 @@ function startMusicLoop() {
     ctx.resume().catch(error => console.error("Audio playback could not start:", error));
   }
   const gain = ctx.createGain();
-  gain.gain.value = 0.3;
+  gain.gain.value = 0.5;
   gain.connect(ctx.destination);
   musicGain = gain;
 
   const firstNote = ctx.currentTime + 1.05;
-  playMelody(ctx, firstNote, gain, 0.055);
-  musicInterval = setInterval(() => playMelody(ctx, ctx.currentTime + 0.05, gain, 0.055), 4200);
+  playMelody(ctx, firstNote, gain, 0.07);
+  musicInterval = setInterval(() => playMelody(ctx, ctx.currentTime + 0.05, gain, 0.07), 4200);
 }
 
 function stopMusicLoop() {
@@ -460,7 +462,7 @@ function typeMessage(text) {
       typewriterInterval = null;
       output.classList.remove("typing");
     }
-  }, 22);
+  }, 38);
 }
 
 function playSound(mode = "open") {
@@ -544,6 +546,7 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   $("toggleMusicBtn").style.display = "none";
   $("toggleMusicBtn").textContent = "🔊 Matikan muzik";
   $("toggleMusicBtn").setAttribute("aria-pressed", "true");
+  $("orderLink").style.display = isPreview ? "none" : "block";
   $("outFrom").textContent = `— ${data.f || "Nona"}`;
 
   // Tukar Tema Kertas Kad Ikut Kategori
