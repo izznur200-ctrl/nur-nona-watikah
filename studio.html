@@ -185,7 +185,6 @@
   @keyframes starTwinkle{50%{opacity:.55;transform:scale(.88) rotate(12deg)}}
   @keyframes leafSway{50%{transform:translateY(4px) rotate(-12deg)}}
   @media(prefers-reduced-motion:reduce){.theme-motif,.paper-seal,.surprise-note,.seal-fragment,.ember,.afterglow,.signature-trail{animation:none!important}}
-  @media(prefers-reduced-motion:reduce){.closing-particle{animation:none!important;display:none}}
   #letterPaper.burning{
     background:#1a1512;color:#ff7b29;border-color:#ff4500;
     box-shadow:0 0 50px rgba(255,69,0,.75);
@@ -206,18 +205,6 @@
   .afterglow{position:absolute;inset:10px;z-index:4;border-radius:8px;opacity:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(255,222,140,.7) 50%,transparent 75%);background-size:230% 100%}
   .afterglow.active{animation:afterglowSweep 2.8s ease-out both}
   @keyframes afterglowSweep{0%{opacity:0;background-position:180% 0}20%{opacity:.9}100%{opacity:0;background-position:-100% 0}}
-  .closing-particle{position:absolute;z-index:5;pointer-events:none;animation-duration:3s;animation-timing-function:ease-out;animation-fill-mode:forwards}
-  #letterPaper.closing .afterglow{animation:afterglowSweep 2.8s ease-out both}
-  .closing-hati .paper-seal{animation:signatureGlow 3s ease-in-out}
-  .closing-hati .closing-particle{color:#bd8a38;animation-name:heartRelease}
-  .closing-maaf .closing-particle{font-size:22px;animation-name:featherRelease}
-  .closing-hargai .theme-motif{animation:capsuleBloom 2.5s ease-out}
-  .closing-hargai .closing-particle{color:#bb8a35;animation-name:starRelease}
-  .closing-pisah .closing-particle{color:#c75c25;text-shadow:0 0 8px #f28a36;animation-name:emberRelease}
-  @keyframes heartRelease{to{opacity:0;transform:translateY(-65px) scale(1.35) rotate(12deg)}}
-  @keyframes featherRelease{to{opacity:0;transform:translateY(75px) rotate(65deg)}}
-  @keyframes starRelease{to{opacity:0;transform:translateY(-48px) scale(.25) rotate(100deg)}}
-  @keyframes emberRelease{to{opacity:0;transform:translateY(-90px) scale(.25) rotate(65deg)}}
   .ember{position:fixed;z-index:10;pointer-events:none;color:#ff9a42;text-shadow:0 0 8px #ff5b24;animation:emberRise 2.8s ease-out forwards}
   @keyframes emberRise{to{opacity:0;transform:translate(var(--ember-x),var(--ember-y)) scale(.2) rotate(80deg)}}
   .l-from{margin-top:6px;text-align:right;font-style:italic;font-size:20px;color:#8a6428;font-weight:600}
@@ -385,7 +372,6 @@
     <div class="l-body" id="outMsg"></div>
     <p class="surprise-note" id="surpriseNote"></p>
     <button class="mini-link" id="toggleMusicBtn" type="button" aria-pressed="true" style="display:none;margin-top:12px">🔊 Matikan muzik</button>
-    <button class="mini-link" id="replayEndingBtn" type="button" style="display:none;margin:8px auto 0">✨ Momen Akhir</button>
     <a class="btn order-link" id="orderLink" href="https://nur-nona-watikah.vercel.app/" target="_blank" rel="noopener noreferrer" style="display:none">💌 Tempah Warkah Anda</a>
 
     <div class="l-sig-wrap" id="sigDisplayWrap" style="display:none">
@@ -412,7 +398,6 @@
 const $ = id => document.getElementById(id);
 let currentUrl = "", currentData = {}, sigStrokes = [], timerInterval = null;
 let audioContext = null, musicGain = null, musicInterval = null, typewriterInterval = null;
-let closingEffectTimeout = null;
 let musicEnabled = true;
 
 // --- 1. PENGIRA AKSARA & PILIHAN KATEGORI ---
@@ -597,7 +582,6 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   clearInterval(timerInterval);
   clearInterval(typewriterInterval);
   typewriterInterval = null;
-  clearTimeout(closingEffectTimeout);
   stopMusicLoop();
   musicEnabled = true;
   $("writerCard").style.display = "none";
@@ -605,8 +589,7 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   $("burnedScreen").style.display = "none";
   $("letterPaper").style.display = "none";
   $("letterPaper").classList.remove("burning");
-  $("letterPaper").classList.remove("signature-complete", "capsule-reveal", "closing", "closing-hati", "closing-maaf", "closing-hargai", "closing-pisah");
-  $("letterPaper").querySelectorAll(".closing-particle").forEach(particle => particle.remove());
+  $("letterPaper").classList.remove("signature-complete", "capsule-reveal");
   $("surpriseNote").classList.remove("visible");
   $("surpriseNote").textContent = "";
   $("afterglow").classList.remove("active");
@@ -640,8 +623,6 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   $("outMsg").setAttribute("aria-label", letterMessage);
   $("surpriseNote").textContent = data.n || "";
   $("toggleMusicBtn").style.display = "none";
-  $("replayEndingBtn").style.display = "none";
-  $("replayEndingBtn").textContent = "✨ Momen Akhir";
   $("toggleMusicBtn").textContent = "🔊 Matikan muzik";
   $("toggleMusicBtn").setAttribute("aria-pressed", "true");
   $("orderLink").style.display = isPreview ? "none" : "block";
@@ -778,47 +759,6 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
     }
   }
 
-  function replayEnding() {
-    clearTimeout(closingEffectTimeout);
-    const paper = $("letterPaper");
-    const effectClass = {
-      "Warkah Isi Hati": "closing-hati",
-      "Warkah Permohonan Maaf": "closing-maaf",
-      "Warkah Penghargaan": "closing-hargai",
-      "Warkah Perpisahan": "closing-pisah"
-    }[data.t] || "closing-hargai";
-    paper.classList.remove("closing", "closing-hati", "closing-maaf", "closing-hargai", "closing-pisah");
-    paper.querySelectorAll(".closing-particle").forEach(particle => particle.remove());
-    $("afterglow").classList.remove("active");
-    void paper.offsetWidth;
-    paper.classList.add("closing", effectClass);
-    $("replayEndingBtn").textContent = "↻ Replay Momen Akhir";
-    $("afterglow").classList.add("active");
-
-    const particleSet = {
-      "Warkah Isi Hati": ["♡", "♡", "✧", "♡", "✧"],
-      "Warkah Permohonan Maaf": ["🪶", "✧", "🪶", "✧", "🪶"],
-      "Warkah Penghargaan": ["✦", "✧", "✦", "✧", "✦"],
-      "Warkah Perpisahan": ["•", "✦", "•", "•", "✦"]
-    }[data.t] || ["✦", "✧", "✦", "✧", "✦"];
-    particleSet.forEach((symbol, index) => {
-      const particle = document.createElement("span");
-      particle.className = "closing-particle";
-      particle.textContent = symbol;
-      particle.setAttribute("aria-hidden", "true");
-      particle.style.left = `${12 + index * 17}%`;
-      particle.style.top = data.t === "Warkah Permohonan Maaf" ? "12%" : "78%";
-      particle.style.animationDelay = `${index * 0.12}s`;
-      paper.append(particle);
-    });
-    closingEffectTimeout = setTimeout(() => {
-      paper.classList.remove("closing", "closing-hati", "closing-maaf", "closing-hargai", "closing-pisah");
-      paper.querySelectorAll(".closing-particle").forEach(particle => particle.remove());
-      $("afterglow").classList.remove("active");
-    }, 3700);
-  }
-
-  $("replayEndingBtn").onclick = replayEnding;
   $("burnBtn").style.display = data.t === "Warkah Perpisahan" ? "block" : "none";
   $("saveLetterBtn").style.display = data.t === "Warkah Perpisahan" ? "block" : "none";
   $("saveLetterBtn").onclick = () => {
@@ -965,7 +905,6 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
       $("envWrapper").style.display = "none";
       $("letterPaper").style.display = "block";
       $("toggleMusicBtn").style.display = "inline-block";
-      $("replayEndingBtn").style.display = "block";
       typeMessage(letterMessage);
       animateSignature();
       if (data.n) $("surpriseNote").classList.add("visible");
