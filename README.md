@@ -1,6 +1,6 @@
 # Nur Nona — Watikah
 
-Laman statik untuk menjana watikah digital Nur Nona dan kod QR untuk pelanggan.
+Laman statik Nur Nona dengan borang tempahan pelanggan dan studio untuk menjana kod QR watikah.
 
 ## Terbitkan dengan GitHub Pages
 
@@ -8,6 +8,10 @@ Dalam repository, buka **Settings → Pages**, pilih **Deploy from a branch**, p
 
 `https://izznur200-ctrl.github.io/nur-nona-watikah/`
 
+Pelanggan membuat tempahan melalui halaman utama. Studio untuk memasak kod QR tersedia di:
+
+`https://izznur200-ctrl.github.io/nur-nona-watikah/studio.html`
+
 ## Nota privasi dan keselamatan
 
-Laman studio boleh dibuka oleh sesiapa yang memiliki URL laman. Kandungan watikah dimasukkan ke dalam pautan/QR, jadi sesiapa yang memiliki pautan itu boleh membaca atau menyahkod kandungannya. Jangan gunakan untuk maklumat sensitif.
+Studio tidak mempunyai log masuk dan URL-nya boleh dibuka oleh sesiapa. Nombor WhatsApp disamarkan ringan dalam JavaScript untuk mengurangkan salinan automatik mudah, tetapi masih boleh ditemui dengan memeriksa kod atau pautan yang dibuka. Kandungan watikah dimasukkan ke dalam kod tempahan/QR dan bukan disulitkan; sesiapa yang memiliki kod atau pautan boleh menyahkodnya. Jangan gunakan untuk maklumat sensitif.

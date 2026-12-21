@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d121d">
+<title>Studio Watikah · Nur Nona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
+<style>
+  :root{
+    --bg:#0d121d;--card:#161d2e;--gold:#cfa866;--gold-line:rgba(207,168,102,.45);
+    --text:#f4f0e8;--muted:#9aa4bc;--paper:#fcf9f2;--ink:#22252e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;display:grid;place-items:center;
+    background:radial-gradient(circle at top,#1c263b 0%,var(--bg) 75%);
+    color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;padding:20px;overflow-x:hidden;
+  }
+  #fxCanvas{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity 1s}
+  #fxCanvas.active{opacity:1}
+
+  .card{
+    position:relative;z-index:2;width:100%;max-width:410px;background:var(--card);
+    border:1.5px solid var(--gold-line);border-radius:18px;padding:28px 24px;
+    box-shadow:0 24px 60px rgba(0,0,0,.6);
+  }
+  .brand-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .kicker{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;line-height:1.15;color:#fff;margin-bottom:8px}
+  .sub{font-size:13px;line-height:1.55;color:var(--muted);margin-bottom:20px}
+
+  select,input,textarea{
+    width:100%;padding:12px 14px;margin-bottom:12px;background:#101624;
+    border:1px solid rgba(207,168,102,.28);border-radius:10px;color:var(--text);
+    font:inherit;font-size:14px;outline:none;
+  }
+  select:focus,input:focus,textarea:focus{border-color:var(--gold)}
+  textarea{min-height:100px;resize:vertical;line-height:1.5;margin-bottom:4px}
+  .char-count{text-align:right;font-size:11px;color:var(--muted);margin-bottom:12px}
+
+  .magic-box{
+    background:#101624;border:1px dashed var(--gold-line);border-radius:10px;
+    padding:12px;margin-bottom:14px;font-size:12px;color:var(--muted);
+  }
+  .magic-label{color:var(--gold);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+  #sigPad{
+    width:100%;height:90px;background:#0b0f19;border-radius:8px;
+    border:1px solid rgba(207,168,102,.2);cursor:crosshair;touch-action:none;display:block;
+  }
+  .mini-link{background:none;border:none;color:var(--gold);font-size:11px;cursor:pointer;text-decoration:underline}
+
+  .btn{
+    width:100%;padding:13px;margin-top:4px;border:none;border-radius:10px;
+    background:linear-gradient(135deg,#d8b473,#b58942);color:#14110b;
+    font-weight:600;font-size:14px;cursor:pointer;transition:transform .15s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:transparent;border:1px solid var(--gold-line);color:var(--gold);margin-top:10px}
+  .btn.danger{background:linear-gradient(135deg,#a82e29,#691613);color:#f9ebd2;border:1px solid var(--gold);margin-top:16px}
+
+  #qrResult{display:none;text-align:center;margin-top:18px;padding-top:18px;border-top:1px dashed var(--gold-line)}
+  #qrCanvas{background:#fff;padding:10px;border-radius:10px;margin-bottom:10px;border:2px solid var(--gold)}
+
+  #readerStage{display:none;width:100%;max-width:410px;z-index:2;text-align:center}
+  .envelope{position:relative;width:100%;height:245px;margin:22px auto;cursor:pointer;user-select:none}
+  .env-back{position:absolute;inset:0;background:#1a2234;border-radius:10px;border:1px solid var(--gold-line);box-shadow:0 20px 50px rgba(0,0,0,.65)}
+  .env-peek{
+    position:absolute;left:18px;right:18px;bottom:14px;height:210px;background:var(--paper);
+    border-radius:6px;padding:20px;color:var(--ink);font-family:'Cormorant Garamond',serif;
+    transition:transform .85s cubic-bezier(.22,1,.36,1);z-index:2;
+    box-shadow:0 4px 15px rgba(0,0,0,.25);
+  }
+  .env-pocket{position:absolute;inset:0;z-index:3;pointer-events:none}
+  .env-pocket::before{
+    content:"";position:absolute;inset:0;border-radius:10px;
+    background:linear-gradient(135deg,#232e47 50%,transparent 50%),linear-gradient(225deg,#232e47 50%,transparent 50%);
+  }
+  .env-pocket::after{
+    content:"";position:absolute;inset:0;border-radius:0 0 10px 10px;
+    background:linear-gradient(to top,#1d263b 52%,transparent 52%);
+    clip-path:polygon(0 100%,50% 48%,100% 100%);border-top:1px solid var(--gold-line);
+  }
+  .env-flap{
+    position:absolute;top:0;left:0;right:0;height:138px;
+    background:linear-gradient(180deg,#2a3754,#1f2940);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top;transition:transform .6s ease;z-index:4;
+  }
+  .env-seal{
+    position:absolute;top:92px;left:50%;transform:translateX(-50%);
+    width:84px;height:84px;display:grid;place-items:center;
+    filter:drop-shadow(0 8px 18px rgba(0,0,0,.75));
+    z-index:5;transition:all .4s;
+  }
+  .envelope.locked .env-seal{filter:grayscale(1) brightness(.7) drop-shadow(0 8px 18px rgba(0,0,0,.75))}
+  .envelope.open .env-seal{opacity:0;transform:translateX(-50%) scale(.5)}
+  .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
+  .envelope.open .env-peek{transform:translateY(-95px)}
+
+  @keyframes shake{
+    0%,100%{transform:translateX(-50%)}
+    25%{transform:translateX(calc(-50% - 8px))}
+    75%{transform:translateX(calc(-50% + 8px))}
+  }
+  .shake{animation:shake .35s ease}
+
+  .gate-box{
+    background:rgba(16,22,36,.85);border:1px solid var(--gold-line);
+    border-radius:12px;padding:16px;margin-top:12px;
+  }
+  .countdown{font-family:'Cormorant Garamond',serif;font-size:24px;color:var(--gold);font-weight:600;margin-top:4px}
+
+  #letterPaper{
+    display:none;background:var(--paper);color:var(--ink);border-radius:12px;
+    padding:32px 24px;text-align:left;font-family:'Cormorant Garamond',serif;
+    box-shadow:0 25px 60px rgba(0,0,0,.65);border:1.5px solid var(--gold);
+    animation:rise .8s ease forwards;position:relative;overflow:hidden;
+    transition:all 2.2s ease;
+  }
+  #letterPaper::before{content:"";position:absolute;inset:10px;border:1px solid rgba(181,137,66,.3);pointer-events:none;border-radius:8px}
+  @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+  /* 4 Tema Latar Belakang Kad Ikut Kategori */
+  #letterPaper.theme-hati{
+    background:radial-gradient(circle at 50% 0%,#fff6e0 0%,#fcf6e8 65%,#f5ebd6 100%);
+    animation:rise .8s ease forwards, candleFlicker 3.5s infinite alternate;
+  }
+  @keyframes candleFlicker{
+    0%{box-shadow:0 20px 55px rgba(207,168,102,.35)}
+    100%{box-shadow:0 25px 70px rgba(255,195,90,.65)}
+  }
+  #letterPaper.theme-maaf{
+    background:linear-gradient(180deg,#f2f5fa 0%,#e6ecf5 100%);
+    border-color:#8fa3c4;
+  }
+  #letterPaper.theme-hargai{
+    background:linear-gradient(135deg,#fcf9f2 0%,#fffdf7 50%,#f7eed7 100%);
+  }
+  #letterPaper.theme-hargai::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(110deg,transparent 30%,rgba(255,223,140,.45) 50%,transparent 70%);
+    background-size:200% 100%;animation:shimmerSweep 3.5s infinite linear;
+  }
+  @keyframes shimmerSweep{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  #letterPaper.theme-pisah{
+    background:radial-gradient(circle at center,#f5ead6 0%,#e3d0b1 100%);
+    border-color:#9e5b34;box-shadow:inset 0 0 28px rgba(120,65,25,.35),0 25px 60px rgba(0,0,0,.7);
+  }
+  #letterPaper.burning{
+    background:#1a1512;color:#ff7b29;border-color:#ff4500;
+    box-shadow:0 0 50px rgba(255,69,0,.75);
+    transform:scale(.94) translateY(-12px);opacity:0;filter:blur(4px);
+  }
+
+  .paper-seal{width:46px;height:46px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:#161d2e;border:1px solid var(--gold)}
+  .l-type{font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#99773d;text-align:center}
+  .l-to{font-size:22px;font-weight:600;text-align:center;margin:6px 0 18px;padding-bottom:14px;border-bottom:1px solid rgba(181,137,66,.3)}
+  .l-body{white-space:pre-wrap;font-size:18px;line-height:1.75;color:#2c303b;min-height:120px}
+  .l-sig-wrap{margin-top:16px;text-align:right}
+  #outSig{max-width:170px;height:55px}
+  .l-from{margin-top:6px;text-align:right;font-style:italic;font-size:20px;color:#8a6428;font-weight:600}
+  .l-footer{margin-top:20px;padding-top:10px;border-top:1px dashed rgba(181,137,66,.3);text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:9.5px;letter-spacing:.15em;color:#8c92a4;text-transform:uppercase}
+</style>
+</head>
+<body>
+<canvas id="fxCanvas"></canvas>
+
+<!-- 1. PANEL PENJUAL (NUR NONA) -->
+<div class="card" id="writerCard">
+  <div class="brand-top">
+    <svg width="26" height="26" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#cfa866" stroke-width="3"/>
+      <polygon points="50,12 60,40 88,50 60,60 50,88 40,60 12,50 40,40" fill="none" stroke="#cfa866" stroke-width="2.5"/>
+      <circle cx="50" cy="50" r="8" fill="#cfa866"/>
+    </svg>
+    <div class="kicker">NUR NONA · STUDIO WATIKAH</div>
+  </div>
+  <h1>Titipkan Sampul Rahsia</h1>
+  <p class="sub">Isi butiran pelanggan untuk menjana Kod QR eksklusif sedia dicetak atau dihantar.</p>
+    <div class="magic-box" style="border-style:solid;background:rgba(207,168,102,.08)">
+    <div class="magic-label"><span>⚡ Tampal Kod Tempahan Pelanggan</span></div>
+    <input id="pasteOrder" placeholder="Tampal kod #w=... dari WhatsApp di sini" style="margin-bottom:8px">
+    <button type="button" class="btn" id="cookOrderBtn" style="padding:10px">🔥 Masak Terus Jadi Kod QR</button>
+  </div>
+
+  <select id="type">
+    <option value="Warkah Isi Hati">💌 Warkah Isi Hati (Tandatangan Emas)</option>
+    <option value="Warkah Permohonan Maaf">🕊️ Warkah Permohonan Maaf (Kunci Teka-Teki)</option>
+    <option value="Warkah Penghargaan">✨ Warkah Penghargaan (Kapsul Masa)</option>
+    <option value="Warkah Perpisahan">🍂 Warkah Perpisahan (Dakwat Terbakar)</option>
+  </select>
+
+  <div class="magic-box" id="magicBox">
+    <div id="opt-hati">
+      <div class="magic-label">
+        <span>✍️ Lakarkan Tandatangan Emas</span>
+        <button type="button" class="mini-link" id="clearSigBtn">Padam</button>
+      </div>
+      <canvas id="sigPad" width="330" height="90"></canvas>
+    </div>
+
+    <div id="opt-maaf" style="display:none">
+      <div class="magic-label">🔐 Kunci Soalan Rahsia (Pilihan)</div>
+      <input id="qText" placeholder="Soalan (Cth: Makanan kegemaran kita?)" style="margin-bottom:8px">
+      <input id="qAns" placeholder="Jawapan tepat (Cth: Mee Rebus)" style="margin-bottom:0">
+    </div>
+
+    <div id="opt-hargai" style="display:none">
+      <div class="magic-label">⏳ Tetapkan Masa Buka (Pilihan)</div>
+      <input type="datetime-local" id="unlockTime" style="margin-bottom:0">
+    </div>
+
+    <div id="opt-pisah" style="display:none">
+      <div class="magic-label">🔥 Mod Warkah Terbakar</div>
+      <p style="line-height:1.45">Penerima boleh menekan butang <b>"Bakar Warkah"</b> selepas membaca—surat akan hangus menjadi abu dan dikunci selamanya.</p>
+    </div>
+  </div>
+
+  <input id="from" placeholder="Daripada (Contoh: Nona)">
+  <input id="to" placeholder="Untuk Siapa (Contoh: Sahabatku)">
+  <textarea id="msg" maxlength="380" placeholder="Tulis ucapan rahsia pelanggan di sini..."></textarea>
+  <div class="char-count"><span id="charNum">0</span> / 380 aksara (Optimum untuk QR tajam)</div>
+
+  <button class="btn" id="createBtn">✦ Meterai Sampul & Jana QR</button>
+
+  <div id="qrResult">
+    <canvas id="qrCanvas"></canvas>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Kod QR siap untuk diimbas oleh penerima!</p>
+    <button class="btn" id="downloadQrBtn">⬇️ Muat Turun Gambar QR (PNG)</button>
+    <button class="btn ghost" id="previewSealBtn">👁️ Uji Animasi Buka Sampul</button>
+  </div>
+</div>
+
+<!-- 2. PENTAS ANIMASI SAMPUL & KERTAS SURAT (PAPARAN PENERIMA) -->
+<div id="readerStage">
+  <div id="envWrapper">
+    <div class="kicker">WATIKAH BERMETERAI</div>
+    <h2 id="envToText" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;margin-top:4px">Untukmu</h2>
+
+    <div class="envelope" id="envelopeBox">
+      <div class="env-back"></div>
+      <div class="env-peek">
+        <div class="l-type" style="margin-top:6px">Nur Nona · Watikah</div>
+        <div id="peekTitle" style="font-size:19px;font-weight:600;margin-top:6px">Warkah Isi Hati</div>
+      </div>
+      <div class="env-pocket"></div>
+      <div class="env-flap"></div>
+
+      <!-- COP MOHOR RASMI NUR NONA • WATIKAH -->
+      <div class="env-seal" id="sealIcon">
+        <svg width="84" height="84" viewBox="0 0 200 200">
+          <defs>
+            <radialGradient id="waxGrad" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#9e2a25"/>
+              <stop offset="70%" stop-color="#6e1714"/>
+              <stop offset="100%" stop-color="#4a0d0b"/>
+            </radialGradient>
+            <path id="sealArc" d="M 38,100 A 62,62 0 1,1 162,100"/>
+          </defs>
+          <path d="M100,12 C122,10 138,24 156,34 C174,44 188,64 186,88 C184,108 192,126 180,146 C168,166 146,174 126,184 C106,194 84,190 64,180 C44,170 24,158 18,136 C12,114 16,92 22,70 C28,48 44,32 64,22 C78,15 88,13 100,12 Z" fill="url(#waxGrad)" stroke="#3d0908" stroke-width="3"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#cfa866" stroke-width="1.5" stroke-opacity=".5"/>
+          <circle cx="100" cy="100" r="65" fill="none" stroke="#f4e3c1" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <text font-family="'Plus Jakarta Sans',sans-serif" font-size="11.5" font-weight="600" fill="#f4e3c1" letter-spacing="2.2">
+            <textPath href="#sealArc" startOffset="50%" text-anchor="middle">NUR NONA • WATIKAH</textPath>
+          </text>
+          <circle cx="100" cy="100" r="42" fill="none" stroke="#cfa866" stroke-width="2.5"/>
+          <circle cx="100" cy="100" r="37" fill="none" stroke="#cfa866" stroke-width="1"/>
+          <g fill="#8c2621" stroke="#cfa866" stroke-width="1.8">
+            <ellipse cx="100" cy="77" rx="8" ry="15"/>
+            <ellipse cx="100" cy="123" rx="8" ry="15"/>
+            <ellipse cx="77" cy="100" rx="15" ry="8"/>
+            <ellipse cx="123" cy="100" rx="15" ry="8"/>
+            <ellipse cx="84" cy="84" rx="8" ry="15" transform="rotate(-45 84 84)"/>
+            <ellipse cx="116" cy="116" rx="8" ry="15" transform="rotate(-45 116 116)"/>
+            <ellipse cx="116" cy="84" rx="8" ry="15" transform="rotate(45 116 84)"/>
+            <ellipse cx="84" cy="116" rx="8" ry="15" transform="rotate(45 84 116)"/>
+          </g>
+          <rect x="74" y="86" width="52" height="28" rx="14" fill="#591210" stroke="#cfa866" stroke-width="2.2"/>
+          <text x="100" y="106" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="18" font-weight="700" fill="#f9ebd2" letter-spacing="1.5">NN</text>
+          <g fill="#f4e3c1">
+            <polygon points="100,44 102,48 106,50 102,52 100,56 98,52 94,50 98,48"/>
+            <polygon points="100,144 102,148 106,150 102,152 100,156 98,152 94,150 98,148"/>
+            <polygon points="50,100 54,102 56,106 58,102 62,100 58,98 56,94 54,98"/>
+            <polygon points="138,100 142,102 144,106 146,102 150,100 146,98 144,94 142,98"/>
+            <polygon points="65,65 68,67 70,70 72,67 75,65 72,63 70,60 68,63"/>
+            <polygon points="125,65 128,67 130,70 132,67 135,65 132,63 130,60 128,63"/>
+            <polygon points="65,135 68,137 70,140 72,137 75,135 72,133 70,130 68,133"/>
+            <polygon points="125,135 128,137 130,140 132,137 135,135 132,133 130,130 128,133"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <p id="sealHint" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)">Tekan mohor untuk membuka</p>
+
+    <div class="gate-box" id="riddleGate" style="display:none">
+      <p style="font-size:12px;color:var(--gold);margin-bottom:6px">🔐 Jawab soalan rahsia untuk memecahkan mohor:</p>
+      <p id="gateQuestion" style="font-size:14px;font-weight:600;margin-bottom:10px"></p>
+      <input id="gateInput" placeholder="Taip jawapan di sini..." style="margin-bottom:8px">
+      <button class="btn" id="unlockRiddleBtn">Buka Mohor</button>
+    </div>
+
+    <div class="gate-box" id="timeGate" style="display:none">
+      <p style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">⏳ Kapsul Masa Terkunci Sehingga</p>
+      <div class="countdown" id="countdownText">00h : 00j : 00m : 00s</div>
+    </div>
+  </div>
+
+  <div id="letterPaper">
+    <div class="paper-seal">
+      <svg width="28" height="28" viewBox="0 0 100 100">
+        <polygon points="50,12 60,40 88,50 60,60 50,88 40,60 12,50 40,40" fill="none" stroke="#cfa866" stroke-width="3.5"/>
+        <circle cx="50" cy="50" r="8" fill="#cfa866"/>
+      </svg>
+    </div>
+    <div class="l-type" id="outType">Warkah Isi Hati</div>
+    <div class="l-to" id="outTo">Buat insan yang dimuliakan,</div>
+    <div class="l-body" id="outMsg"></div>
+
+    <div class="l-sig-wrap" id="sigDisplayWrap" style="display:none">
+      <svg id="outSig" viewBox="0 0 330 90"></svg>
+    </div>
+
+    <div class="l-from" id="outFrom">— Nona</div>
+    <div class="l-footer">Dimeterai oleh Nur Nona · Watikah</div>
+
+    <button class="btn danger" id="burnBtn" style="display:none">🔥 Bakar Warkah Ini Selepas Dibaca</button>
+  </div>
+
+  <div id="burnedScreen" style="display:none;padding:40px 20px">
+    <div style="font-size:42px;margin-bottom:10px">⚱️</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);margin-bottom:8px">Warkah Telah Menjadi Abu</h2>
+    <p style="font-size:13px;color:var(--muted);line-height:1.6">Segala bait kata dalam sampul ini telah musnah dan dikunci selamanya.</p>
+  </div>
+
+  <button class="btn ghost" id="backBtn" style="display:none;margin-top:18px">← Kembali ke Studio</button>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let currentUrl = "", currentData = {}, sigStrokes = [], timerInterval = null;
+
+// --- 1. PENGIRA AKSARA & PILIHAN KATEGORI ---
+$("msg").oninput = () => $("charNum").textContent = $("msg").value.length;
+
+$("type").onchange = () => {
+  const v = $("type").value;
+  $("opt-hati").style.display = v === "Warkah Isi Hati" ? "block" : "none";
+  $("opt-maaf").style.display = v === "Warkah Permohonan Maaf" ? "block" : "none";
+  $("opt-hargai").style.display = v === "Warkah Penghargaan" ? "block" : "none";
+  $("opt-pisah").style.display = v === "Warkah Perpisahan" ? "block" : "none";
+};
+
+// --- 2. PAD TANDATANGAN EMAS ---
+const pad = $("sigPad"), pctx = pad.getContext("2d");
+pctx.strokeStyle = "#cfa866"; pctx.lineWidth = 2.5; pctx.lineCap = "round";
+let drawing = false, curStroke = [];
+
+function getPos(e) {
+  const r = pad.getBoundingClientRect();
+  const t = e.touches ? e.touches[0] : e;
+  return [Math.round((t.clientX - r.left) * (pad.width / r.width)), Math.round((t.clientY - r.top) * (pad.height / r.height))];
+}
+pad.onpointerdown = e => {
+  drawing = true; const [x, y] = getPos(e);
+  curStroke = [[x, y]]; pctx.beginPath(); pctx.moveTo(x, y);
+};
+pad.onpointermove = e => {
+  if (!drawing) return;
+  const [x, y] = getPos(e);
+  if (curStroke.length > 0) {
+    const [lx, ly] = curStroke[curStroke.length - 1];
+    if (Math.hypot(x - lx, y - ly) < 4) return;
+  }
+  curStroke.push([x, y]); pctx.lineTo(x, y); pctx.stroke();
+};
+window.onpointerup = () => {
+  if (drawing && curStroke.length > 1) sigStrokes.push(curStroke);
+  drawing = false;
+};
+$("clearSigBtn").onclick = () => {
+  pctx.clearRect(0, 0, pad.width, pad.height); sigStrokes = [];
+};
+
+// --- 3. KESAN BUNYI ASMR & KOTAK MUZIK ---
+function playSound(mode = "open") {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (mode === "crack") {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o.frequency.setValueAtTime(160, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(45, ctx.currentTime + 0.14);
+    g.gain.setValueAtTime(0.25, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.16);
+  } else if (mode === "burn") {
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 1.5, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.6));
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    f.type = "lowpass"; f.frequency.value = 600; g.gain.value = 0.35;
+    src.buffer = buf; src.connect(f); f.connect(g); g.connect(ctx.destination); src.start();
+  } else {
+    [523.25, 659.25, 783.99, 987.77, 880, 783.99, 659.25, 523.25].forEach((f, i) => {
+      const t = ctx.currentTime + i * 0.38;
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, t);
+      g.gain.setValueAtTime(0.001, t);
+      g.gain.linearRampToValueAtTime(0.08, t + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 1.25);
+    });
+  }
+}
+
+// --- 4. PARTIKEL DEBU EMAS & BARA API ---
+let particleMode = "gold";
+function startParticles(mode = "gold") {
+  particleMode = mode;
+  const c = $("fxCanvas"); c.classList.add("active");
+  const ctx = c.getContext("2d");
+  let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
+  const pts = Array.from({length: 45}, () => ({
+    x: Math.random()*w, y: Math.random()*h, r: Math.random()*2.4+0.8,
+    dx: (Math.random()-0.5)*0.6, dy: -Math.random()*0.9-0.3
+  }));
+  (function loop() {
+    ctx.clearRect(0,0,w,h);
+    pts.forEach(p => {
+      p.x += p.dx; p.y += p.dy * (particleMode === "fire" ? 2.5 : 1);
+      if(p.y < 0) { p.y = h; p.x = Math.random()*w; }
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = particleMode === "fire" ? "rgba(255,95,31,0.75)" : "rgba(207,168,102,0.45)";
+      ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+}
+// --- 5. PAPARAN MOD PENERIMA & 4 TEMA KAD ---
+function openEnvelopeMode(data, hashKey = "", isPreview = false) {
+  clearInterval(timerInterval);
+  $("writerCard").style.display = "none";
+  $("readerStage").style.display = "block";
+  $("burnedScreen").style.display = "none";
+  $("letterPaper").style.display = "none";
+  $("letterPaper").classList.remove("burning");
+  $("backBtn").style.display = isPreview ? "block" : "none";
+
+  if (hashKey && localStorage.getItem("burned_" + hashKey)) {
+    $("envWrapper").style.display = "none";
+    $("burnedScreen").style.display = "block";
+    return;
+  }
+
+  $("envWrapper").style.display = "block";
+  $("envelopeBox").classList.remove("open", "locked");
+  $("riddleGate").style.display = "none";
+  $("timeGate").style.display = "none";
+
+  $("envToText").textContent = data.o ? `Khusus buat ${data.o}` : "Watikah untukmu";
+  $("peekTitle").textContent = data.t;
+  $("outType").textContent = data.t;
+  $("outTo").textContent = data.o ? `Buat ${data.o},` : "Buat insan yang dimuliakan,";
+  $("outMsg").textContent = data.m || "Tiada isi warkah.";
+  $("outFrom").textContent = `— ${data.f || "Nona"}`;
+
+  // Tukar Tema Kertas Kad Ikut Kategori
+  $("letterPaper").className = "";
+  if (data.t === "Warkah Isi Hati") $("letterPaper").classList.add("theme-hati");
+  else if (data.t === "Warkah Permohonan Maaf") $("letterPaper").classList.add("theme-maaf");
+  else if (data.t === "Warkah Penghargaan") $("letterPaper").classList.add("theme-hargai");
+  else if (data.t === "Warkah Perpisahan") $("letterPaper").classList.add("theme-pisah");
+
+  if (data.s && data.s.length) {
+    $("sigDisplayWrap").style.display = "block";
+    $("outSig").innerHTML = data.s.map(st =>
+      `<polyline fill="none" stroke="#99773d" stroke-width="2.5" stroke-linecap="round" points="${st.map(p=>p.join(",")).join(" ")}"/>`
+    ).join("");
+  } else {
+    $("sigDisplayWrap").style.display = "none";
+  }
+
+  $("burnBtn").style.display = data.t === "Warkah Perpisahan" ? "block" : "none";
+  $("burnBtn").onclick = () => {
+    playSound("burn");
+    startParticles("fire");
+    $("letterPaper").classList.add("burning");
+    if (hashKey) localStorage.setItem("burned_" + hashKey, "1");
+    setTimeout(() => {
+      $("letterPaper").style.display = "none";
+      $("burnedScreen").style.display = "block";
+    }, 2100);
+  };
+
+  let isLocked = false;
+
+  if (data.q && data.a) {
+    isLocked = true;
+    $("envelopeBox").classList.add("locked");
+    $("sealHint").textContent = "Mohor Terkunci · Selesaikan Teka-Teki";
+    $("riddleGate").style.display = "block";
+    $("gateQuestion").textContent = data.q;
+    $("unlockRiddleBtn").onclick = () => {
+      if ($("gateInput").value.trim().toLowerCase() === data.a.toLowerCase()) {
+        isLocked = false;
+        $("envelopeBox").classList.remove("locked");
+        $("riddleGate").style.display = "none";
+        $("sealHint").textContent = "Mohor Terbuka! Tekan untuk baca";
+        triggerOpen();
+      } else {
+        $("sealIcon").classList.remove("shake");
+        void $("sealIcon").offsetWidth;
+        $("sealIcon").classList.add("shake");
+        $("gateInput").value = "";
+        $("gateInput").placeholder = "Jawapan salah! Cuba lagi...";
+      }
+    };
+  }
+
+  if (data.u && new Date(data.u).getTime() > Date.now()) {
+    isLocked = true;
+    $("envelopeBox").classList.add("locked");
+    $("sealHint").textContent = "Kapsul Masa Belum Tiba Waktunya";
+    $("timeGate").style.display = "block";
+    const target = new Date(data.u).getTime();
+    const updateClock = () => {
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        clearInterval(timerInterval);
+        isLocked = false;
+        $("envelopeBox").classList.remove("locked");
+        $("timeGate").style.display = "none";
+        $("sealHint").textContent = "Masa Tiba! Tekan Mohor";
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      $("countdownText").textContent = `${d}h : ${h}j : ${m}m : ${s}s`;
+    };
+    updateClock();
+    timerInterval = setInterval(updateClock, 1000);
+  }
+
+  function triggerOpen() {
+    if ($("envelopeBox").classList.contains("open")) return;
+    $("envelopeBox").classList.add("open");
+    playSound("crack");
+    setTimeout(() => playSound("open"), 220);
+    startParticles("gold");
+    setTimeout(() => {
+      $("envWrapper").style.display = "none";
+      $("letterPaper").style.display = "block";
+    }, 1050);
+  }
+
+  $("envelopeBox").onclick = () => {
+    if (isLocked) {
+      $("sealIcon").classList.remove("shake");
+      void $("sealIcon").offsetWidth;
+      $("sealIcon").classList.add("shake");
+      return;
+    }
+    triggerOpen();
+  };
+}
+
+// --- 6. JANA WATIKAH & KOD QR ---
+$("createBtn").onclick = () => {
+  const jenis = $("type").value;
+  currentData = {
+    t: jenis,
+    f: $("from").value.trim(),
+    o: $("to").value.trim(),
+    m: $("msg").value.trim()
+  };
+
+  if (jenis === "Warkah Isi Hati" && sigStrokes.length) currentData.s = sigStrokes;
+  if (jenis === "Warkah Permohonan Maaf" && $("qText").value.trim() && $("qAns").value.trim()) {
+    currentData.q = $("qText").value.trim();
+    currentData.a = $("qAns").value.trim();
+  }
+  if (jenis === "Warkah Penghargaan" && $("unlockTime").value) {
+    currentData.u = $("unlockTime").value;
+  }
+
+  const code = LZString.compressToEncodedURIComponent(JSON.stringify(currentData));
+  currentUrl = `${location.href.split("#")[0]}#w=${code}`;
+
+  new QRious({ element: $("qrCanvas"), value: currentUrl, size: 220, level: "M", foreground: "#161d2e", background: "#ffffff" });
+  $("qrResult").style.display = "block";
+  $("previewSealBtn").onclick = () => openEnvelopeMode(currentData, "", true);
+};
+$("cookOrderBtn").onclick = () => {
+  let raw = $("pasteOrder").value.trim();
+  if (raw.includes("#w=")) raw = raw.split("#w=")[1].split(/\s/)[0];
+  try {
+    currentData = JSON.parse(LZString.decompressFromEncodedURIComponent(raw));
+    currentUrl = `${location.href.split("#")[0]}#w=${raw}`;
+    new QRious({ element: $("qrCanvas"), value: currentUrl, size: 220, level: "M", foreground: "#161d2e", background: "#ffffff" });
+    $("qrResult").style.display = "block";
+    $("previewSealBtn").onclick = () => openEnvelopeMode(currentData, "", true);
+  } catch(e) {
+    alert("Kod tempahan tidak sah. Pastikan salin penuh kod bermula dengan #w=");
+  }
+};
+
+
+// --- 7. MUAT TURUN GAMBAR QR RESOLUSI TINGGI (500x500px PNG) ---
+$("downloadQrBtn").onclick = () => {
+  const hdCanvas = document.createElement("canvas");
+  new QRious({ element: hdCanvas, value: currentUrl, size: 500, padding: 24, level: "M", foreground: "#161d2e", background: "#ffffff" });
+  const link = document.createElement("a");
+  const nama = (currentData.o || "Watikah").replace(/[^a-z0-9]/gi, "_");
+  link.download = `NurNona_Watikah_${nama}.png`;
+  link.href = hdCanvas.toDataURL("image/png");
+  link.click();
+};
+
+$("backBtn").onclick = () => {
+  clearInterval(timerInterval);
+  $("readerStage").style.display = "none";
+  $("writerCard").style.display = "block";
+};
+
+// --- 8. SEMAK PAUTAN QR DARI PELANGGAN ---
+if (location.hash.startsWith("#w=")) {
+  try {
+    const rawHash = location.hash.slice(3);
+    openEnvelopeMode(JSON.parse(LZString.decompressFromEncodedURIComponent(rawHash)), rawHash.slice(0, 24), false);
+  } catch(e) {}
+}
+</script>
+</body>
+</html>
