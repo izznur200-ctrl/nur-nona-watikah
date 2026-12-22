@@ -116,7 +116,14 @@
   .envelope.locked .env-seal{filter:grayscale(1) brightness(.7) drop-shadow(0 8px 18px rgba(0,0,0,.75))}
   .envelope.open .env-seal{opacity:0;transform:translateX(-50%) scale(.5)}
   .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
-  .envelope.open .env-peek{transform:translateY(-95px)}
+  .envelope.seal-open .env-seal{opacity:0;transform:translateX(-50%) scale(.5)}
+  .envelope.seal-open .env-flap{transform:rotateX(145deg)}
+  .envelope.seal-open .env-peek{transform:translateY(-48px);z-index:5;cursor:grab;touch-action:none}
+  .envelope.open .env-peek{transform:translateY(-225px) rotate(-2deg)}
+  #pullLetterBtn{display:none;margin:0 auto 8px}
+  @media(prefers-reduced-motion:reduce){
+    .env-peek,.env-flap,.env-seal{transition-duration:.01ms!important}
+  }
 
   @keyframes shake{
     0%,100%{transform:translateX(-50%)}
@@ -287,7 +294,7 @@
     <div class="kicker">WARKAH BERMETERAI</div>
     <h2 id="envToText" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;margin-top:4px">Untukmu</h2>
 
-    <div class="envelope" id="envelopeBox">
+    <div class="envelope" id="envelopeBox" role="button" tabindex="0" aria-label="Buka mohor warkah">
       <div class="env-back"></div>
       <div class="env-peek">
         <div class="l-type" style="margin-top:6px">Nur Nona · Warkah</div>
@@ -340,6 +347,7 @@
         </svg>
       </div>
     </div>
+    <button class="mini-link" id="pullLetterBtn" type="button">↑ Tarik surat keluar untuk membaca</button>
 
     <p id="sealHint" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)">Tekan mohor untuk membuka</p>
 
@@ -563,7 +571,7 @@ function startParticles(mode = "gold") {
 const envelopeElement = $("envelopeBox");
 let lastEnvelopeSparkle = 0;
 envelopeElement.addEventListener("pointermove", event => {
-  if (envelopeElement.classList.contains("open") || envelopeElement.classList.contains("locked")) return;
+  if (envelopeElement.classList.contains("open") || envelopeElement.classList.contains("seal-open") || envelopeElement.classList.contains("locked")) return;
   const now = performance.now();
   if (now - lastEnvelopeSparkle < 100) return;
   lastEnvelopeSparkle = now;
@@ -604,6 +612,10 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
 
   $("envWrapper").style.display = "block";
   $("envelopeBox").classList.remove("open", "locked", "cracking");
+  $("envelopeBox").classList.remove("seal-open");
+  $("pullLetterBtn").style.display = "none";
+  $("sealHint").style.display = "block";
+  $("sealHint").textContent = "Tekan mohor untuk membuka";
   $("envelopeBox").querySelectorAll(".envelope-sparkle").forEach(sparkle => sparkle.remove());
   $("riddleGate").style.display = "none";
   $("gateInput").style.display = "block";
@@ -821,15 +833,12 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
         riddleSolved = true;
         $("gateInput").style.display = "none";
         $("unlockRiddleBtn").style.display = "none";
-        $("envelopeBox").classList.add("cracking");
-        playSound("crack");
-        burstSealFragments();
         $("riddleNote").textContent = timeReady
-          ? "Mohor menerima kejujuranmu. Sampul akan terbuka..."
+          ? "Mohor menerima kejujuranmu."
           : "Mohor menerima kejujuranmu. Tunggu kapsul masa tiba.";
         $("riddleNote").style.display = "block";
         updateGates();
-        if (timeReady) setTimeout(() => triggerOpen(true), 1300);
+        if (timeReady) stageEnvelopeForPull();
       } else {
         $("sealIcon").classList.remove("shake");
         void $("sealIcon").offsetWidth;
@@ -866,8 +875,8 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
     }
 
     if (autoOpenWhenReady && !isLocked) {
-      $("sealHint").textContent = "Kapsul masa tiba! Sampul akan terbuka...";
-      setTimeout(() => triggerOpen(false, true), 1800);
+      $("sealHint").textContent = "Kapsul masa tiba! Sentuh mohor untuk membuka...";
+      setTimeout(() => stageEnvelopeForPull(), 1800);
     }
   }
 
@@ -892,13 +901,25 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
   }
   updateGates();
 
-  function triggerOpen(sealAlreadyCracked = false, capsuleReveal = false) {
+  function stageEnvelopeForPull() {
+    const envelope = $("envelopeBox");
+    if (envelope.classList.contains("open") || envelope.classList.contains("seal-open")) return;
+    envelope.classList.add("cracking");
+    playSound("crack");
+    burstSealFragments();
+    setTimeout(() => {
+      if (envelope.classList.contains("open")) return;
+      envelope.classList.add("seal-open");
+      $("pullLetterBtn").style.display = "block";
+      $("sealHint").style.display = "none";
+      $("envelopeBox").setAttribute("aria-label", "Tarik surat keluar untuk membaca");
+    }, 950);
+  }
+
+  function triggerOpen(capsuleReveal = false) {
     if ($("envelopeBox").classList.contains("open")) return;
     $("envelopeBox").classList.add("open");
-    if (!sealAlreadyCracked) {
-      $("envelopeBox").classList.add("cracking");
-      playSound("crack");
-    }
+    $("pullLetterBtn").style.display = "none";
     if (musicEnabled) startMusicLoop();
     startParticles("gold");
     setTimeout(() => {
@@ -918,6 +939,24 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
     }, 1650);
   }
 
+  let pullStart = null;
+  const letterPeek = $("envelopeBox").querySelector(".env-peek");
+  letterPeek.onclick = event => {
+    if ($("envelopeBox").classList.contains("seal-open")) event.stopPropagation();
+  };
+  letterPeek.onpointerdown = event => {
+    if (!$("envelopeBox").classList.contains("seal-open")) return;
+    pullStart = { y: event.clientY, id: event.pointerId };
+    if (event.isTrusted) letterPeek.setPointerCapture(event.pointerId);
+  };
+  letterPeek.onpointerup = event => {
+    if (pullStart === null || event.pointerId !== pullStart.id) return;
+    const pulledUp = pullStart.y - event.clientY;
+    pullStart = null;
+    if (pulledUp > 45) triggerOpen(needsTimeGate && timeReady);
+  };
+  letterPeek.onpointercancel = () => pullStart = null;
+  $("pullLetterBtn").onclick = () => triggerOpen(needsTimeGate && timeReady);
   $("envelopeBox").onclick = () => {
     if (isLocked) {
       $("sealIcon").classList.remove("shake");
@@ -925,7 +964,13 @@ function openEnvelopeMode(data, hashKey = "", isPreview = false) {
       $("sealIcon").classList.add("shake");
       return;
     }
-    triggerOpen();
+    if ($("envelopeBox").classList.contains("seal-open")) triggerOpen(needsTimeGate && timeReady);
+    else stageEnvelopeForPull();
+  };
+  $("envelopeBox").onkeydown = event => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    $("envelopeBox").click();
   };
 }
 
