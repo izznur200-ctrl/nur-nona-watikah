@@ -958,7 +958,7 @@ $("createBtn").onclick = () => {
   const code = LZString.compressToEncodedURIComponent(JSON.stringify(currentData));
   currentUrl = `${location.href.split("#")[0]}#w=${code}`;
 
-  drawFramedQr($("qrCanvas"), currentUrl, 220);
+  drawFramedQr($("qrCanvas"), currentUrl, 500);
   $("qrResult").style.display = "block";
   $("previewSealBtn").onclick = () => openEnvelopeMode(currentData, "", true);
 };
@@ -968,7 +968,7 @@ $("cookOrderBtn").onclick = () => {
   try {
     currentData = JSON.parse(LZString.decompressFromEncodedURIComponent(raw));
     currentUrl = `${location.href.split("#")[0]}#w=${raw}`;
-    drawFramedQr($("qrCanvas"), currentUrl, 220);
+    drawFramedQr($("qrCanvas"), currentUrl, 500);
     $("qrResult").style.display = "block";
     $("previewSealBtn").onclick = () => openEnvelopeMode(currentData, "", true);
   } catch(e) {
@@ -977,9 +977,8 @@ $("cookOrderBtn").onclick = () => {
 };
 
 
-// --- 7. MUAT TURUN GAMBAR QR RESOLUSI TINGGI (500x500px PNG) ---
+// --- 7. MUAT TURUN GAMBAR QR RESOLUSI TINGGI (1000x1000px PNG) ---
 function drawFramedQr(canvas, value, qrSize) {
-  const qrPadding = Math.round(qrSize * 0.08);
   const framePadding = Math.round(qrSize * 0.08);
   const headerHeight = Math.round(qrSize * 0.16);
   const footerHeight = Math.round(qrSize * 0.12);
@@ -988,33 +987,11 @@ function drawFramedQr(canvas, value, qrSize) {
     element: qrCanvas,
     value,
     size: qrSize,
-    padding: qrPadding,
+    padding: Math.round(qrSize * 0.08),
     level: "M",
     foreground: "#161d2e",
     background: "#ffffff"
   });
-  const qrContext = qrCanvas.getContext("2d");
-  const pixels = qrContext.getImageData(0, 0, qrCanvas.width, qrCanvas.height).data;
-  let minX = qrCanvas.width, minY = qrCanvas.height, maxX = -1, maxY = -1;
-  for (let y = 0; y < qrCanvas.height; y++) {
-    for (let x = 0; x < qrCanvas.width; x++) {
-      const offset = (y * qrCanvas.width + x) * 4;
-      if (pixels[offset] < 128 && pixels[offset + 1] < 128 && pixels[offset + 2] < 128) {
-        minX = Math.min(minX, x);
-        minY = Math.min(minY, y);
-        maxX = Math.max(maxX, x);
-        maxY = Math.max(maxY, y);
-      }
-    }
-  }
-  if (maxX < minX || maxY < minY) throw new Error("QR code image is empty.");
-  const quietMargin = Math.round(qrSize * 0.08);
-  const cropSize = Math.min(qrCanvas.width, Math.max(maxX - minX + 1, maxY - minY + 1) + quietMargin * 2);
-  const centerX = (minX + maxX + 1) / 2;
-  const centerY = (minY + maxY + 1) / 2;
-  const cropX = Math.max(0, Math.min(qrCanvas.width - cropSize, Math.round(centerX - cropSize / 2)));
-  const cropY = Math.max(0, Math.min(qrCanvas.height - cropSize, Math.round(centerY - cropSize / 2)));
-
   canvas.width = qrSize + framePadding * 2;
   canvas.height = qrSize + framePadding * 2 + headerHeight + footerHeight;
   const ctx = canvas.getContext("2d");
@@ -1066,7 +1043,7 @@ function drawFramedQr(canvas, value, qrSize) {
   const qrY = dividerY;
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(qrX, qrY, qrSize, qrSize);
-  ctx.drawImage(qrCanvas, cropX, cropY, cropSize, cropSize, qrX, qrY, qrSize, qrSize);
+  ctx.drawImage(qrCanvas, qrX, qrY, qrSize, qrSize);
 
   const footerY = qrY + qrSize;
   ctx.strokeStyle = "rgba(181,137,66,.55)";
@@ -1081,7 +1058,7 @@ function drawFramedQr(canvas, value, qrSize) {
 
 $("downloadQrBtn").onclick = () => {
   const hdCanvas = document.createElement("canvas");
-  drawFramedQr(hdCanvas, currentUrl, 500);
+  drawFramedQr(hdCanvas, currentUrl, 1000);
   const link = document.createElement("a");
   const nama = (currentData.o || "Warkah").replace(/[^a-z0-9]/gi, "_");
   link.download = `NurNona_Warkah_${nama}.png`;
