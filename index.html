@@ -3,166 +3,294 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d121d">
-<title>Tempahan Warkah · Nur Nona</title>
+<meta name="theme-color" content="#070a10">
+<title>Tempahan Warkah Rahsia · Nur Nona</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
+
+<script defer src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
+
 <style>
   :root{
-    --bg:#0d121d;--card:#161d2e;--gold:#cfa866;--gold-line:rgba(207,168,102,.45);
-    --text:#f4f0e8;--muted:#9aa4bc;
+    --bg:#070a10;--card:#0e131f;--gold:#d8b26a;--gold-bright:#f6dfa4;--gold-line:rgba(216,178,106,.48);
+    --text:#f5efe2;--muted:#a89f8d;--paper:#f6ead2;--ink:#26180a;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
     min-height:100vh;display:grid;place-items:center;
-    background:radial-gradient(circle at top,#1c263b 0%,var(--bg) 75%);
-    color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;padding:20px;
+    background:radial-gradient(circle at top,#162036 0%,var(--bg) 78%);
+    color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;padding:20px;overflow-x:hidden;
+    position:relative;
   }
+
+  /* Aura mistik bergerak */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-20%;
+    pointer-events:none;
+    z-index:0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(216,178,106,.10) 0%, transparent 35%),
+      radial-gradient(circle at 80% 70%, rgba(246,223,164,.08) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(120,90,255,.05) 0%, transparent 55%);
+    filter:blur(40px);
+    animation:auraDrift 18s ease-in-out infinite alternate;
+  }
+  @keyframes auraDrift{
+    0%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(-30px,20px) scale(1.08)}
+    100%{transform:translate(25px,-15px) scale(1.04)}
+  }
+
   .card{
-    width:100%;max-width:410px;background:var(--card);
-    border:1.5px solid var(--gold-line);border-radius:18px;padding:28px 24px;
-    box-shadow:0 24px 60px rgba(0,0,0,.6);
+    position:relative;z-index:2;width:100%;max-width:410px;
+    background:linear-gradient(165deg,#131928 0%,#0b0f19 100%);
+    border:1.5px solid var(--gold);border-radius:18px;padding:28px 24px;
+    box-shadow:0 24px 60px rgba(0,0,0,.75), 0 0 0 4px rgba(216,178,106,.08);
+    overflow:hidden;
   }
-  .brand-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-  .kicker{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-  h1{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;line-height:1.15;color:#fff;margin-bottom:8px}
-  .sub{font-size:13px;line-height:1.55;color:var(--muted);margin-bottom:20px}
+  .card::before{
+    content:"☽  ✦  ☾";
+    position:absolute;top:10px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--gold);letter-spacing:.4em;opacity:.7;
+  }
+
+  /* Sudut ukiran halus */
+  .card .corner{
+    position:absolute;width:26px;height:26px;border:1.5px solid var(--gold);opacity:.5;pointer-events:none;z-index:1;
+  }
+  .card .corner.tl{top:8px;left:8px;border-right:none;border-bottom:none;border-top-left-radius:8px}
+  .card .corner.tr{top:8px;right:8px;border-left:none;border-bottom:none;border-top-right-radius:8px}
+  .card .corner.bl{bottom:8px;left:8px;border-right:none;border-top:none;border-bottom-left-radius:8px}
+  .card .corner.br{bottom:8px;right:8px;border-left:none;border-top:none;border-bottom-right-radius:8px}
+
+  .brand-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;margin-top:6px;position:relative;z-index:2}
+  .kicker{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:'Cinzel Decorative','Cormorant Garamond',serif;font-size:25px;font-weight:700;line-height:1.25;color:var(--gold-bright);margin-bottom:8px;position:relative;z-index:2}
+  .sub{font-size:13px;line-height:1.55;color:var(--muted);margin-bottom:20px;position:relative;z-index:2}
+
   select,input,textarea{
-    width:100%;padding:12px 14px;margin-bottom:12px;background:#101624;
-    border:1px solid rgba(207,168,102,.28);border-radius:10px;color:var(--text);
-    font:inherit;font-size:14px;outline:none;
+    width:100%;padding:12px 14px;margin-bottom:12px;background:#090d16;
+    border:1px solid rgba(216,178,106,.32);border-radius:10px;color:var(--text);
+    font:inherit;font-size:14px;outline:none;position:relative;z-index:2;
   }
-  select:focus,input:focus,textarea:focus{border-color:var(--gold)}
-  textarea{min-height:105px;resize:vertical;line-height:1.5;margin-bottom:4px}
-  .char-count{text-align:right;font-size:11px;color:var(--muted);margin-bottom:12px}
+  select:focus,input:focus,textarea:focus{border-color:var(--gold-bright)}
+  input[type="datetime-local"]{color-scheme:dark}
+  textarea{min-height:100px;resize:vertical;line-height:1.5;margin-bottom:4px}
+  .char-count{text-align:right;font-size:11px;color:var(--muted);margin-bottom:12px;position:relative;z-index:2}
+
   .magic-box{
-    background:#101624;border:1px dashed var(--gold-line);border-radius:10px;
-    padding:12px;margin-bottom:14px;font-size:12px;color:var(--muted);
+    background:rgba(9,13,22,.85);border:1px dashed var(--gold-line);border-radius:12px;
+    padding:12px;margin-bottom:14px;font-size:12px;color:var(--muted);position:relative;z-index:2;
   }
-  .magic-label{color:var(--gold);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+  .magic-label{color:var(--gold-bright);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+
   #sigPad,#sigPad2{
-    width:100%;height:95px;background:#0b0f19;border-radius:8px;
-    border:1px solid rgba(207,168,102,.2);cursor:crosshair;touch-action:none;display:block;
+    width:100%;height:90px;background:#060910;border-radius:8px;
+    border:1px solid rgba(216,178,106,.28);cursor:crosshair;touch-action:none;display:block;
   }
-  .mini-link{background:none;border:none;color:var(--gold);font-size:11px;cursor:pointer;text-decoration:underline}
+  .mini-link{background:none;border:none;color:var(--gold-bright);font-size:11.5px;cursor:pointer;text-decoration:underline}
+
+  /* Kotak Warkah Kedua (Combo) */
+  #secondLetter{
+    background:rgba(216,178,106,.05);
+    border:1.5px solid var(--gold-line);
+    border-radius:14px;
+    padding:16px;
+    margin-top:16px;
+    position:relative;
+    z-index:2;
+  }
+  #secondLetter::before{
+    content:"☽ ✦ ☾";
+    display:block;text-align:center;color:var(--gold);
+    font-size:11px;letter-spacing:.35em;margin-bottom:8px;opacity:.75;
+  }
+  #firstLetterHeading{
+    font-family:'Cinzel Decorative','Cormorant Garamond',serif;
+    font-size:18px;color:var(--gold-bright);margin:6px 0 10px;
+    letter-spacing:.04em;
+  }
+  #secondLetter h2{
+    font-family:'Cinzel Decorative','Cormorant Garamond',serif !important;
+    font-size:18px !important;color:var(--gold-bright) !important;margin-bottom:12px !important;
+    text-align:center;letter-spacing:.04em;
+  }
+  #secondLetter .magic-box{
+    background:#090d16;
+    margin-bottom:12px;
+  }
+
   .price-tag{
-    background:rgba(207,168,102,.12);border:1px solid var(--gold-line);
-    border-radius:10px;padding:12px;margin:14px 0;text-align:center;font-size:13px;
+    background:rgba(216,178,106,.10);
+    border:1px solid var(--gold-line);
+    border-radius:12px;
+    padding:14px;
+    margin:14px 0;
+    text-align:center;
+    font-size:13px;
+    position:relative;
+    overflow:hidden;
+    z-index:2;
+    line-height:1.7;
   }
+  .price-tag::before{
+    content:"☽ ✦ ☾";
+    display:block;
+    color:var(--gold);
+    font-size:12px;
+    letter-spacing:.4em;
+    margin-bottom:6px;
+    opacity:.8;
+  }
+  .price-tag b{
+    color:var(--gold-bright);
+    font-size:18px;
+    font-family:'Cinzel Decorative','Cormorant Garamond',serif;
+    letter-spacing:.04em;
+  }
+  .price-tag span{display:block;font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}
+
   .btn{
-    width:100%;padding:14px;border:none;border-radius:10px;
-    background:linear-gradient(135deg,#d8b473,#b58942);color:#14110b;
-    font-weight:600;font-size:14px;cursor:pointer;transition:transform .15s;
+    width:100%;padding:14px;margin-top:6px;border:1px solid var(--gold-bright);border-radius:10px;
+    background:linear-gradient(135deg,#e6c47e 0%,#b8893d 60%,#966a25 100%);color:#140e05;
+    font-weight:700;font-size:13.5px;cursor:pointer;transition:transform .15s;
+    position:relative;z-index:2;overflow:hidden;
+    animation:btnBreath 2.6s ease-in-out infinite;
   }
   .btn:active{transform:scale(.98)}
+  @keyframes btnBreath{
+    0%,100%{box-shadow:0 0 0 rgba(246,223,164,0)}
+    50%{box-shadow:0 0 18px rgba(246,223,164,.55)}
+  }
+
+  /* Percikan emas bila tekan butang */
+  .spark{
+    position:fixed;
+    width:6px;height:6px;border-radius:50%;
+    background:#f6dfa4;
+    box-shadow:0 0 8px rgba(246,223,164,.95);
+    pointer-events:none;
+    z-index:999;
+    animation:sparkFly .9s ease-out forwards;
+  }
+  @keyframes sparkFly{
+    0%{transform:translate(-50%,-50%) scale(1);opacity:1}
+    100%{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);opacity:0}
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="brand-top">
-    <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
-      <circle cx="50" cy="50" r="46" fill="none" stroke="#cfa866" stroke-width="3"/>
-      <polygon points="50,12 60,40 88,50 60,60 50,88 40,60 12,50 40,40" fill="none" stroke="#cfa866" stroke-width="2.5"/>
-      <circle cx="50" cy="50" r="8" fill="#cfa866"/>
-    </svg>
-    <div class="kicker">NUR NONA · WARKAH</div>
-  </div>
-  <h1>Borang Tempahan Warkah</h1>
-  <p class="sub">Lengkapkan butiran di bawah untuk menempah Kod QR Warkah Bermeterai anda.</p>
-
-  <div class="price-tag">
-    1 Warkah: <b style="color:var(--gold);font-size:16px">RM5</b>
-    &nbsp;·&nbsp; Combo 2: <b style="color:var(--gold);font-size:16px">RM9</b><br>
-    <span style="font-size:11px;color:var(--muted)">Pilih pakej dahulu. Combo 2 akan sediakan ruang untuk dua warkah berasingan.</span>
-  </div>
-  <select id="package" aria-label="Pilih pakej">
-    <option value="single">1 Warkah - RM5</option>
-    <option value="combo">Combo 2 - RM9</option>
-  </select>
-
-  <h2 id="firstLetterHeading" style="display:none;font-family:'Cormorant Garamond',serif;font-size:23px;color:#fff;margin-bottom:10px">Warkah Pertama</h2>
-  <select id="type" aria-label="Jenis warkah">
-    <option value="Warkah Isi Hati">💌 Warkah Isi Hati (Tandatangan Emas)</option>
-    <option value="Warkah Permohonan Maaf">🕊️ Warkah Permohonan Maaf (Kunci Teka-Teki)</option>
-    <option value="Warkah Penghargaan">✨ Warkah Penghargaan (Kapsul Masa)</option>
-    <option value="Warkah Perpisahan">🍂 Warkah Perpisahan (Dakwat Terbakar)</option>
-  </select>
-
-  <div class="magic-box">
-    <div id="opt-hati">
-      <div class="magic-label">
-        <span>✍️ Lakarkan Tandatangan Anda (Pilihan)</span>
-        <button type="button" class="mini-link" id="clearSigBtn">Padam</button>
-      </div>
-      <canvas id="sigPad" width="330" height="95" aria-label="Ruang tandatangan"></canvas>
+  <div class="card">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+    
+    <div class="brand-top">
+      <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#d8b26a" stroke-width="3" />
+        <path d="M58,22 A30,30 0 1,0 76,68 A23,23 0 1,1 58,22 Z" fill="#d8b26a" />
+        <circle cx="68" cy="34" r="4" fill="#f6dfa4" />
+      </svg>
+      <div class="kicker">NUR NONA · WARKAH RAHSIA</div>
     </div>
-
-    <div id="opt-maaf" style="display:none">
-      <div class="magic-label">🔐 Kunci Soalan Rahsia (Pilihan)</div>
-      <input id="qText" placeholder="Soalan (Cth: Makanan kegemaran kita?)" style="margin-bottom:8px">
-      <input id="qAns" placeholder="Jawapan tepat (Cth: Mee Rebus)" style="margin-bottom:0">
+    <h1>Tempahan Warkah Rahsia</h1>
+    <p class="sub">Lengkapkan butiran di bawah. Kod QR Warkah Bermeterai anda akan disediakan selepas pengesahan.</p>
+    
+    <div class="price-tag">
+      1 Warkah: <b>RM5</b> &nbsp;·&nbsp; Combo 2: <b>RM9</b>
+      <span>Pilih pakej dahulu. Combo 2 akan sediakan ruang untuk dua warkah berasingan.</span>
     </div>
-
-    <div id="opt-hargai" style="display:none">
-      <div class="magic-label">⏳ Kapsul Masa (Pilihan)</div>
-      <input type="datetime-local" id="unlockTime" style="margin-bottom:8px">
-      <input id="unlockNote" maxlength="100" placeholder="Ucapan kejutan bila kapsul dibuka (Pilihan)" style="margin-bottom:0">
-    </div>
-
-    <div id="opt-pisah" style="display:none">
-      <div class="magic-label">🔥 Mod Warkah Terbakar</div>
-      <p style="line-height:1.45">Penerima boleh menekan butang <b>"Bakar Warkah"</b> selepas membaca—surat akan hangus menjadi abu dan dikunci selamanya.</p>
-    </div>
-  </div>
-
-  <input id="from" placeholder="Daripada (Nama Anda)" autocomplete="name">
-  <input id="to" placeholder="Untuk Siapa (Nama Penerima)">
-  <textarea id="msg" maxlength="380" placeholder="Tulis ucapan istimewa anda di sini..."></textarea>
-  <div class="char-count"><span id="charNum">0</span> / 380 aksara</div>
-
-  <div id="secondLetter" class="magic-box" style="display:none">
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:23px;color:#fff;margin-bottom:10px">Warkah Kedua</h2>
-    <select id="type2" aria-label="Jenis warkah kedua">
+    
+    <select id="package" aria-label="Pilih pakej">
+      <option value="single">1 Warkah - RM5</option>
+      <option value="combo">Combo 2 - RM9</option>
+    </select>
+    
+    <h2 id="firstLetterHeading" style="display:none">☽ Warkah Pertama ☾</h2>
+    <select id="type" aria-label="Jenis warkah">
       <option value="Warkah Isi Hati">💌 Warkah Isi Hati (Tandatangan Emas)</option>
       <option value="Warkah Permohonan Maaf">🕊️ Warkah Permohonan Maaf (Kunci Teka-Teki)</option>
       <option value="Warkah Penghargaan">✨ Warkah Penghargaan (Kapsul Masa)</option>
       <option value="Warkah Perpisahan">🍂 Warkah Perpisahan (Dakwat Terbakar)</option>
     </select>
+    
     <div class="magic-box">
-      <div id="opt-hati2">
+      <div id="opt-hati">
         <div class="magic-label">
           <span>✍️ Lakarkan Tandatangan Anda (Pilihan)</span>
-          <button type="button" class="mini-link" id="clearSigBtn2">Padam</button>
+          <button type="button" class="mini-link" id="clearSigBtn">Padam</button>
         </div>
-        <canvas id="sigPad2" width="330" height="95" aria-label="Ruang tandatangan warkah kedua"></canvas>
+        <canvas id="sigPad" width="330" height="95" aria-label="Ruang tandatangan"></canvas>
       </div>
-      <div id="opt-maaf2" style="display:none">
+      
+      <div id="opt-maaf" style="display:none">
         <div class="magic-label">🔐 Kunci Soalan Rahsia (Pilihan)</div>
-        <input id="qText2" placeholder="Soalan (Pilihan)" style="margin-bottom:8px">
-        <input id="qAns2" placeholder="Jawapan tepat (Pilihan)" style="margin-bottom:0">
+        <input id="qText" placeholder="Soalan (Cth: Makanan kegemaran kita?)" style="margin-bottom:8px">
+        <input id="qAns" placeholder="Jawapan tepat (Cth: Mee Rebus)" style="margin-bottom:0">
       </div>
-      <div id="opt-hargai2" style="display:none">
+      
+      <div id="opt-hargai" style="display:none">
         <div class="magic-label">⏳ Kapsul Masa (Pilihan)</div>
-        <input type="datetime-local" id="unlockTime2" style="margin-bottom:8px">
-        <input id="unlockNote2" maxlength="100" placeholder="Ucapan kejutan bila kapsul dibuka (Pilihan)" style="margin-bottom:0">
+        <input type="datetime-local" id="unlockTime" style="margin-bottom:8px">
+        <input id="unlockNote" maxlength="100" placeholder="Ucapan kejutan bila kapsul dibuka (Pilihan)" style="margin-bottom:0">
       </div>
-      <div id="opt-pisah2" style="display:none">
+      
+      <div id="opt-pisah" style="display:none">
         <div class="magic-label">🔥 Mod Warkah Terbakar</div>
-        <p style="line-height:1.45">Penerima boleh memilih untuk membakar warkah selepas membacanya.</p>
+        <p style="line-height:1.45">Penerima boleh menekan butang <b>"Bakar Warkah"</b> selepas membaca—surat akan hangus menjadi abu dan dikunci selamanya.</p>
       </div>
     </div>
-    <input id="from2" placeholder="Daripada (Nama Anda)" autocomplete="name">
-    <input id="to2" placeholder="Untuk Siapa (Nama Penerima)">
-    <textarea id="msg2" maxlength="380" placeholder="Tulis ucapan untuk warkah kedua..." style="margin-bottom:4px"></textarea>
-    <div class="char-count"><span id="charNum2">0</span> / 380 aksara</div>
+    
+    <input id="from" placeholder="Daripada (Nama Anda)" autocomplete="name">
+    <input id="to" placeholder="Untuk Siapa (Nama Penerima)">
+    <textarea id="msg" maxlength="380" placeholder="Tulis ucapan istimewa anda di sini..."></textarea>
+    <div class="char-count"><span id="charNum">0</span> / 380 aksara</div>
+    
+    <div id="secondLetter" style="display:none">
+      <h2>☽ Warkah Kedua ☾</h2>
+      <select id="type2" aria-label="Jenis warkah kedua">
+        <option value="Warkah Isi Hati">💌 Warkah Isi Hati (Tandatangan Emas)</option>
+        <option value="Warkah Permohonan Maaf">🕊️ Warkah Permohonan Maaf (Kunci Teka-Teki)</option>
+        <option value="Warkah Penghargaan">✨ Warkah Penghargaan (Kapsul Masa)</option>
+        <option value="Warkah Perpisahan">🍂 Warkah Perpisahan (Dakwat Terbakar)</option>
+      </select>
+      <div class="magic-box">
+        <div id="opt-hati2">
+          <div class="magic-label">
+            <span>✍️ Lakarkan Tandatangan Anda (Pilihan)</span>
+            <button type="button" class="mini-link" id="clearSigBtn2">Padam</button>
+          </div>
+          <canvas id="sigPad2" width="330" height="95" aria-label="Ruang tandatangan warkah kedua"></canvas>
+        </div>
+        <div id="opt-maaf2" style="display:none">
+          <div class="magic-label">🔐 Kunci Soalan Rahsia (Pilihan)</div>
+          <input id="qText2" placeholder="Soalan (Pilihan)" style="margin-bottom:8px">
+          <input id="qAns2" placeholder="Jawapan tepat (Pilihan)" style="margin-bottom:0">
+        </div>
+        <div id="opt-hargai2" style="display:none">
+          <div class="magic-label">⏳ Kapsul Masa (Pilihan)</div>
+          <input type="datetime-local" id="unlockTime2" style="margin-bottom:8px">
+          <input id="unlockNote2" maxlength="100" placeholder="Ucapan kejutan bila kapsul dibuka (Pilihan)" style="margin-bottom:0">
+        </div>
+        <div id="opt-pisah2" style="display:none">
+          <div class="magic-label">🔥 Mod Warkah Terbakar</div>
+          <p style="line-height:1.45">Penerima boleh memilih untuk membakar warkah selepas membacanya.</p>
+        </div>
+      </div>
+      <input id="from2" placeholder="Daripada (Nama Anda)" autocomplete="name">
+      <input id="to2" placeholder="Untuk Siapa (Nama Penerima)">
+      <textarea id="msg2" maxlength="380" placeholder="Tulis ucapan untuk warkah kedua..." style="margin-bottom:4px"></textarea>
+      <div class="char-count"><span id="charNum2">0</span> / 380 aksara</div>
+    </div>
+    
+    <button class="btn" id="sendOrderBtn">📲 Hantar Tempahan ke WhatsApp</button>
   </div>
-
-  <button class="btn" id="sendOrderBtn">📲 Hantar Tempahan ke WhatsApp</button>
-</div>
-
-<script>
+  <script>
 const PHONE_PARTS = [
   String.fromCharCode(54, 48, 49, 49),
   String.fromCharCode(51, 57, 53, 49),
@@ -170,7 +298,17 @@ const PHONE_PARTS = [
 ];
 const NO_WASAP = PHONE_PARTS.join("");
 const $ = id => document.getElementById(id);
+
 const signatureStrokes = { "": [], "2": [] };
+const sigPads = {};
+const sigContexts = {};
+
+function clearSignature(suffix) {
+  const pad = sigPads[suffix];
+  const context = sigContexts[suffix];
+  if (pad && context) context.clearRect(0, 0, pad.width, pad.height);
+  signatureStrokes[suffix] = [];
+}
 
 function setupLetterFields(suffix) {
   const type = $(`type${suffix}`);
@@ -180,6 +318,10 @@ function setupLetterFields(suffix) {
     $("opt-maaf" + suffix).style.display = selected === "Warkah Permohonan Maaf" ? "block" : "none";
     $("opt-hargai" + suffix).style.display = selected === "Warkah Penghargaan" ? "block" : "none";
     $("opt-pisah" + suffix).style.display = selected === "Warkah Perpisahan" ? "block" : "none";
+
+    if (selected !== "Warkah Isi Hati") {
+      clearSignature(suffix);
+    }
   };
   type.onchange();
   $(`msg${suffix}`).oninput = () => $(`charNum${suffix}`).textContent = $(`msg${suffix}`).value.length;
@@ -188,7 +330,10 @@ function setupLetterFields(suffix) {
 function setupSignaturePad(suffix) {
   const pad = $(`sigPad${suffix}`);
   const context = pad.getContext("2d");
-  context.strokeStyle = "#cfa866";
+  sigPads[suffix] = pad;
+  sigContexts[suffix] = context;
+
+  context.strokeStyle = "#d8b26a";
   context.lineWidth = 2.5;
   context.lineCap = "round";
   let drawing = false;
@@ -209,6 +354,7 @@ function setupSignaturePad(suffix) {
     context.beginPath();
     context.moveTo(x, y);
   };
+
   pad.onpointermove = event => {
     if (!drawing) return;
     const [x, y] = getPosition(event);
@@ -218,87 +364,141 @@ function setupSignaturePad(suffix) {
     context.lineTo(x, y);
     context.stroke();
   };
+
   const finishStroke = () => {
-    if (drawing && currentStroke.length > 1) signatureStrokes[suffix].push(currentStroke);
+    if (drawing && currentStroke.length > 1) {
+      signatureStrokes[suffix].push(currentStroke);
+    }
     drawing = false;
   };
   window.addEventListener("pointerup", finishStroke);
   window.addEventListener("pointercancel", finishStroke);
-  $(`clearSigBtn${suffix}`).onclick = () => {
-    context.clearRect(0, 0, pad.width, pad.height);
-    signatureStrokes[suffix] = [];
-  };
+
+  $(`clearSigBtn${suffix}`).onclick = () => clearSignature(suffix);
 }
 
-setupLetterFields("");
-setupLetterFields("2");
 setupSignaturePad("");
 setupSignaturePad("2");
+setupLetterFields("");
+setupLetterFields("2");
+
 $("package").onchange = () => {
   const isCombo = $("package").value === "combo";
   $("firstLetterHeading").style.display = isCombo ? "block" : "none";
   $("secondLetter").style.display = isCombo ? "block" : "none";
 };
 
-function collectLetter(suffix, number) {
+function collectLetter(suffix, label) {
   const type = $(`type${suffix}`).value;
   const message = $(`msg${suffix}`).value.trim();
   if (!message) {
-    alert(`Sila tulis isi ucapan untuk Warkah ${number} terlebih dahulu.`);
+    alert(`Sila tulis isi ucapan untuk Warkah ${label} terlebih dahulu.`);
     return null;
   }
 
   const question = $(`qText${suffix}`).value.trim();
   const answer = $(`qAns${suffix}`).value.trim();
   if (type === "Warkah Permohonan Maaf" && Boolean(question) !== Boolean(answer)) {
-    alert(`Lengkapkan kedua-dua soalan dan jawapan rahsia untuk Warkah ${number}, atau kosongkan kedua-duanya.`);
+    alert(`Lengkapkan kedua-dua soalan dan jawapan rahsia untuk Warkah ${label}, atau kosongkan kedua-duanya.`);
     return null;
   }
+
   const unlockTime = $(`unlockTime${suffix}`).value;
   const surpriseNote = $(`unlockNote${suffix}`).value.trim();
   if (type === "Warkah Penghargaan" && surpriseNote && !unlockTime) {
-    alert(`Tetapkan tarikh dan masa kapsul dibuka untuk Warkah ${number}.`);
+    alert(`Tetapkan tarikh dan masa kapsul dibuka untuk Warkah ${label}.`);
     return null;
   }
 
   const data = {
     t: type,
     f: $(`from${suffix}`).value.trim(),
-    o: $(`to${suffix}`).value.trim(),
+    to: $(`to${suffix}`).value.trim(),
     m: message
   };
-  if (type === "Warkah Isi Hati" && signatureStrokes[suffix].length) data.s = signatureStrokes[suffix];
+
+  if (type === "Warkah Isi Hati" && signatureStrokes[suffix].length) {
+    data.s = signatureStrokes[suffix];
+  }
   if (type === "Warkah Permohonan Maaf" && question && answer) {
     data.q = question;
     data.a = answer;
   }
-  if (type === "Warkah Penghargaan" && unlockTime) data.u = unlockTime;
-  if (type === "Warkah Penghargaan" && surpriseNote) data.n = surpriseNote;
+  if (type === "Warkah Penghargaan" && unlockTime) {
+    data.u = unlockTime;
+  }
+  if (type === "Warkah Penghargaan" && surpriseNote) {
+    data.note = surpriseNote;
+  }
+
   return data;
 }
 
-$("sendOrderBtn").onclick = () => {
+$("sendOrderBtn").onclick = (e) => {
   if (!window.LZString) {
     alert("Komponen borang belum berjaya dimuatkan. Semak sambungan internet dan cuba lagi.");
     return;
   }
+
   const isCombo = $("package").value === "combo";
-  const letters = [collectLetter("", "pertama")];
-  if (!letters[0]) return;
+  const first = collectLetter("", "Pertama");
+  if (!first) return;
+
+  const letters = [first];
   if (isCombo) {
-    const secondLetter = collectLetter("2", "kedua");
-    if (!secondLetter) return;
-    letters.push(secondLetter);
+    const second = collectLetter("2", "Kedua");
+    if (!second) return;
+    letters.push(second);
   }
 
+  // Percikan emas bila tekan butang
+  const rect = e.currentTarget.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  for (let i = 0; i < 14; i++) {
+    const spark = document.createElement("span");
+    spark.className = "spark";
+    const angle = (Math.PI * 2 * i) / 14;
+    const dist = 60 + Math.random() * 70;
+    spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+    spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+    spark.style.left = cx + "px";
+    spark.style.top = cy + "px";
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 900);
+  }
+
+  const pakej = isCombo ? "Combo 2 Warkah" : "1 Warkah";
+  const jumlah = isCombo ? "RM9.00" : "RM5.00";
+
   const orderLines = letters.map((data, index) => {
-    const number = letters.length > 1 ? ` ${index + 1}` : "";
+    const num = letters.length > 1 ? ` ${index + 1}` : "";
     const kod = LZString.compressToEncodedURIComponent(JSON.stringify(data));
-    return `• *Kod Tempahan${number}:* #w=${kod}\n• *Jenis Warkah${number}:* ${data.t}`;
-  }).join("\n");
-  const pakej = isCombo ? "Combo 2 - RM9" : "1 Warkah - RM5";
-  const bilangan = isCombo ? "dua buah warkah bermeterai" : "sebuah warkah bermeterai";
-  const teks = `Salam Nur Nona, saya ingin menempah ${bilangan}. 📜✨\n${orderLines}\n• *Pakej:* ${pakej}\n\nBoleh kongsikan butiran pembayaran untuk pengaktifan Kod QR saya? Terima kasih!`;
+    return (
+      `🔖 *Warkah${num}:* ${data.t}\n` +
+      `• Untuk: ${data.to || "-"}\n` +
+      `• Kod: #w=${kod}`
+    );
+  }).join("\n\n");
+
+  const teks =
+    `Assalamualaikum Nur Nona, saya ingin menempah Warkah Rahsia. 🕯️✨\n\n` +
+    `☽ ─────────────── ☾\n` +
+    `📜 *RESIT TEMPAHAN WARKAH RAHSIA*\n` +
+    `☾ ─────────────── ☽\n\n` +
+    `• *Pakej:* ${pakej}\n` +
+    `• *Jumlah:* *${jumlah}*\n` +
+    `• *Status:* ⏳ Menunggu Arahan Bayaran\n\n` +
+    `📌 *Butiran Warkah (Jangan ubah kod):*\n\n` +
+    `${orderLines}\n\n` +
+    `☽ ─────────────── ☾\n` +
+    `💳 *Pembayaran (TnG Business):*\n` +
+    `1️⃣ Mohon kongsikan QR / butiran TnG Business untuk bayaran *${jumlah}*.\n` +
+    `2️⃣ Saya akan hantar *screenshot resit + ID transaksi* selepas bayar.\n` +
+    `3️⃣ Kod QR Warkah akan disediakan selepas pengesahan. ✨\n` +
+    `☾ ─────────────── ☾\n\n` +
+    `Terima kasih! 🙏`;
+
   window.open(`https://wa.me/${NO_WASAP}?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
 };
 </script>
