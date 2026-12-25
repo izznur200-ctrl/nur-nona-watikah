@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070a10">
-<title>Studio Warkah Rahsia · Nur Nona</title>
+<title>Studio Warkah Rahsia · Cahaya Izzati</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,7 +113,6 @@
     perspective:1000px;
     position:relative;
     z-index:2;
-    /* Turunkan skrol ke optical center sikit */
     padding-top:9vh;
   }
 
@@ -234,7 +233,7 @@
   .firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#f6dfa4;box-shadow:0 0 10px 2px rgba(246,223,164,.8);pointer-events:none;animation:fireflyFloat var(--dur,7s) ease-in-out infinite alternate}
   @keyframes fireflyFloat{ 0%{transform:translate(0,0);opacity:.2} 50%{opacity:.95} 100%{transform:translate(var(--fx,30px), var(--fy,-40px));opacity:.25} }
 
-  /* ===== SKROL MISTIK NUSANTARA ===== */
+  /* ===== SKROL MISTIK ===== */
   #letterPaper{
     display:none;
     background:
@@ -333,20 +332,14 @@
   .surprise-note{display:none;margin-top:14px;padding:12px 14px;border:1px solid rgba(153,112,48,.45);border-radius:10px;background:rgba(216,178,106,.16);color:#5c4116;text-align:center;font-size:16px;line-height:1.55}
   .surprise-note.visible{display:block}
 
-  /* ===== BAKAR DARI BAWAH NAIK (BARA & ARANG) ===== */
+  /* ===== BAKAR DARI BAWAH NAIK ===== */
   #letterPaper.burning{
     position:relative;
     pointer-events:none;
     animation:burnPaperUp 3.8s cubic-bezier(.35,.05,.55,.95) forwards !important;
   }
-
   #letterPaper .burn-front{
-    display:none;
-    position:absolute;
-    inset:0;
-    pointer-events:none;
-    z-index:9;
-    border-radius:2px;
+    display:none;position:absolute;inset:0;pointer-events:none;z-index:9;border-radius:2px;
     background:
       radial-gradient(ellipse at 25% 100%, rgba(255,245,170,.98) 0%, rgba(255,130,0,.9) 16%, transparent 42%),
       radial-gradient(ellipse at 75% 100%, rgba(255,235,150,.98) 0%, rgba(255,90,0,.9) 16%, transparent 42%),
@@ -363,13 +356,11 @@
     animation:burnFrontMove 3.8s cubic-bezier(.35,.05,.55,.95) forwards;
   }
   #letterPaper.burning .burn-front{ display:block; }
-
   @keyframes burnFrontMove{
     0%{ transform:translateY(0%); opacity:1; }
     85%{ opacity:1; }
     100%{ transform:translateY(-100%); opacity:0; }
   }
-
   @keyframes burnPaperUp{
     0%{
       -webkit-clip-path:polygon(-5% -10%,105% -10%,105% 112%,92% 109%,80% 113%,68% 110%,56% 114%,44% 111%,32% 114%,20% 110%,8% 113%,-5% 111%);
@@ -399,20 +390,17 @@
     96%{
       -webkit-clip-path:polygon(-5% -10%,105% -10%,105% 3%,92% -2%,80% 6%,68% 0%,56% 8%,44% 1%,32% 9%,20% -1%,8% 6%,-5% 1%);
       clip-path:polygon(-5% -10%,105% -10%,105% 3%,92% -2%,80% 6%,68% 0%,56% 8%,44% 1%,32% 9%,20% -1%,8% 6%,-5% 1%);
-      opacity:.95;
-      filter:sepia(.8) contrast(1.25) brightness(.45);
+      opacity:.95; filter:sepia(.8) contrast(1.25) brightness(.45);
     }
     100%{
       -webkit-clip-path:polygon(-5% -10%,105% -10%,105% -10%,-5% -10%);
       clip-path:polygon(-5% -10%,105% -10%,105% -10%,-5% -10%);
-      opacity:0;
-      filter:brightness(.2);
+      opacity:0; filter:brightness(.2);
     }
   }
 
   .ember-fly{
-    position:fixed;
-    width:6px;height:6px;border-radius:50%;
+    position:fixed;width:6px;height:6px;border-radius:50%;
     background:radial-gradient(circle, #fff6b0 0%, #ff9d00 45%, #ff2a00 80%, transparent 100%);
     box-shadow:0 0 10px #ff7b00, 0 0 18px rgba(255,69,0,.8);
     pointer-events:none;z-index:1500;
@@ -423,11 +411,9 @@
     100%{ transform:translate(calc(-50% + var(--ex, 0px)), calc(-50% + var(--ey, -160px))) scale(.15); opacity:0; }
   }
   .smoke-puff{
-    position:fixed;
-    width:40px;height:40px;border-radius:50%;
+    position:fixed;width:40px;height:40px;border-radius:50%;
     background:radial-gradient(circle, rgba(80,70,65,.45) 0%, rgba(40,35,35,.2) 50%, transparent 70%);
-    filter:blur(6px);
-    pointer-events:none;z-index:1400;
+    filter:blur(6px);pointer-events:none;z-index:1400;
     animation:smokeRise var(--dur, 2.2s) ease-out forwards;
   }
   @keyframes smokeRise{
@@ -457,6 +443,73 @@
   }
   .l-from{margin-top:6px;text-align:right;font-style:italic;font-size:21px;color:#6b3f10;font-weight:700;position:relative;z-index:2}
   .l-footer{margin-top:18px;padding-top:10px;border-top:1px dashed rgba(138,100,40,.4);text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#7a5a2c;text-transform:uppercase;position:relative;z-index:2}
+
+  /* ===== JEJAK CAHAYA IZZATI ===== */
+  .l-serial{
+    margin-top:14px;
+    text-align:center;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.28em;
+    color:#7a5a2c;
+    text-transform:uppercase;
+    position:relative;
+    z-index:2;
+    opacity:.85;
+  }
+  .l-motif{
+    margin-top:6px;
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:13px;
+    color:#6b3f10;
+    position:relative;
+    z-index:2;
+    letter-spacing:.02em;
+  }
+  .about-link{
+    display:block;
+    text-align:center;
+    margin-top:10px;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:9px;
+    font-weight:700;
+    color:#7a5a2c;
+    text-decoration:none;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    position:relative;
+    z-index:2;
+    border-top:1px dashed rgba(138,100,40,.35);
+    padding-top:10px;
+  }
+  .about-link:hover{ color:#5a360c; }
+
+  .easter-msg{
+    position:fixed;
+    left:50%;
+    bottom:34px;
+    transform:translateX(-50%) translateY(20px);
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--gold-bright);
+    text-shadow:0 0 14px rgba(246,223,164,.75);
+    padding:10px 20px;
+    border-radius:20px;
+    background:rgba(11,15,25,.88);
+    border:1px solid var(--gold-line);
+    white-space:nowrap;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .7s ease, transform .7s ease;
+    z-index:300;
+    letter-spacing:.02em;
+    box-shadow:0 8px 24px rgba(0,0,0,.6);
+  }
+  .easter-msg.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
   #letterPaper .mini-link{color:#6b3f10;font-weight:700;position:relative;z-index:2}
   #letterPaper .btn.ghost{background:rgba(107,63,16,.08);border-color:rgba(107,63,16,.45);color:#5a360c;position:relative;z-index:2}
@@ -501,15 +554,12 @@
   .envelope.open .env-flap{opacity:0 !important}
   .envelope.open .env-back{transform:scaleX(1.3) scaleY(.85) !important;transition:transform .9s ease, opacity .9s ease !important}
 
-  /* Butang kembali jangan terlalu rapat bawah masa roll kecil */
-  #backBtn{
-    margin-top:22px !important;
-  }
+  #backBtn{margin-top:22px !important}
 
   @media print{
     body{background:#fff}
     #fxCanvas,#nightSky,#pinGate,#backBtn,#toggleMusicBtn,#burnBtn,#saveLetterBtn,#closeScrollBtn,
-    #orderLink,#orderHint,.paper-seal,.l-footer,.scroll-mist,.burn-front{display:none !important}
+    #orderLink,#orderHint,.paper-seal,.l-footer,.scroll-mist,.burn-front,.about-link,.easter-msg{display:none !important}
     #letterPaper{box-shadow:none;margin:0;border-radius:0}
   }
 </style>
@@ -521,7 +571,7 @@
   <!-- SKRIN PIN PENJUAL -->
   <div id="pinGate">
     <div class="lock-icon">🔐</div>
-    <h2>Studio Nur Nona</h2>
+    <h2>Studio Cahaya Izzati</h2>
     <p>Masukkan PIN Rahsia untuk membuka bilik penyusunan warkah.</p>
     <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
     <button class="btn" id="unlockPinBtn">✦ Buka Studio</button>
@@ -531,12 +581,12 @@
   <!-- 1. PANEL PENJUAL (NUR NONA) -->
   <div class="card" id="writerCard" style="display:none">
     <div class="brand-top">
-      <svg width="26" height="26" viewBox="0 0 100 100">
+      <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
         <circle cx="50" cy="50" r="46" fill="none" stroke="#d8b26a" stroke-width="3" />
         <path d="M58,22 A30,30 0 1,0 76,68 A23,23 0 1,1 58,22 Z" fill="#d8b26a" />
         <circle cx="68" cy="34" r="4" fill="#f6dfa4" />
       </svg>
-      <div class="kicker">NUR NONA · STUDIO WARKAH RAHSIA</div>
+      <div class="kicker">NUR NONA · CAHAYA IZZATI</div>
     </div>
     <h1>Titipkan Sampul Rahsia</h1>
     <p class="sub">Isi butiran pelanggan untuk menjana Kod QR eksklusif sedia dicetak atau dihantar.</p>
@@ -547,12 +597,12 @@
       <button type="button" class="btn" id="cookOrderBtn" style="padding:10px">🔥 Masak Terus Jadi Kod QR</button>
     </div>
     
-  <select id="type">
-    <option value="Warkah Isi Hati">💌 Ucapan Kasih / Hari Jadi (Tandatangan Emas)</option>
-    <option value="Warkah Permohonan Maaf">🕊️ Ucapan Maaf / Rindu (Kunci Teka-Teki)</option>
-    <option value="Warkah Penghargaan">✨ Ucapan Terima Kasih / Kapsul Masa</option>
-    <option value="Warkah Perpisahan">🍂 Ucapan Perpisahan (Bakar Selepas Baca)</option>
-  </select>
+    <select id="type">
+      <option value="Warkah Isi Hati">💌 Ucapan Kasih / Hari Jadi (Tandatangan Emas)</option>
+      <option value="Warkah Permohonan Maaf">🕊️ Ucapan Maaf / Rindu (Kunci Teka-Teki)</option>
+      <option value="Warkah Penghargaan">✨ Ucapan Terima Kasih / Kapsul Masa</option>
+      <option value="Warkah Perpisahan">🍂 Ucapan Perpisahan (Bakar Selepas Baca)</option>
+    </select>
     
     <div class="magic-box" id="magicBox">
       <div id="opt-hati">
@@ -605,7 +655,7 @@
       <div class="envelope" id="envelopeBox" role="button" tabindex="0" aria-label="Tekan dan tahan mohor untuk membuka warkah">
         <div class="env-back"></div>
         <div class="env-peek">
-          <div class="l-type" style="margin-top:6px">Warkah Rahsia · Nur Nona</div>
+          <div class="l-type" style="margin-top:6px">Warkah Rahsia · Cahaya Izzati</div>
           <div id="peekTitle" style="font-size:19px;font-weight:600;margin-top:6px">Warkah Isi Hati</div>
         </div>
         <div class="env-pocket"></div>
@@ -630,7 +680,7 @@
             <circle cx="100" cy="100" r="70" fill="none" stroke="#cfa866" stroke-width="1.5" stroke-opacity=".5" />
             <circle cx="100" cy="100" r="65" fill="none" stroke="#f4e3c1" stroke-width="1.5" stroke-dasharray="3 4" />
             <text font-family="'Plus Jakarta Sans',sans-serif" font-size="11.5" font-weight="600" fill="#f4e3c1" letter-spacing="2.2">
-              <textPath href="#sealArc" startOffset="50%" text-anchor="middle">NUR NONA • RAHSIA</textPath>
+              <textPath href="#sealArc" startOffset="50%" text-anchor="middle">NUR NONA • IZZATI</textPath>
             </text>
             <circle cx="100" cy="100" r="42" fill="none" stroke="#cfa866" stroke-width="2.5" />
             <circle cx="100" cy="100" r="37" fill="none" stroke="#cfa866" stroke-width="1" />
@@ -657,7 +707,7 @@
       </div>
     </div>
     
-    <!-- KERTAS SKROL MISTIK NUSANTARA -->
+    <!-- KERTAS SKROL MISTIK -->
     <div id="letterPaper">
       <div class="scroll-mist"></div>
       <span class="theme-motif" id="themeMotif" aria-hidden="true"></span>
@@ -690,7 +740,12 @@
       </div>
       
       <div class="l-from" id="outFrom">— Nona</div>
-      <div class="l-footer">Dimeterai oleh Nur Nona · Warkah Rahsia</div>
+      
+      <!-- JEJAK CAHAYA IZZATI -->
+      <div class="l-serial" id="outSerial">CI-2026-0001</div>
+      <div class="l-motif">Setiap warkah, satu doa.</div>
+      <div class="l-footer">Dimeterai oleh Nur Nona · Cahaya Izzati</div>
+      <a class="about-link" href="tentang.html" target="_blank" rel="noopener">✦ Kenali Cahaya Izzati</a>
       
       <button class="btn danger" id="burnBtn" style="display:none">🔥 Bakar Warkah Ini Selepas Dibaca</button>
       <button class="btn ghost" id="saveLetterBtn" style="display:none;margin-top:10px">💾 Simpan sebagai Kenangan</button>
@@ -707,10 +762,13 @@
     
     <button class="btn ghost" id="backBtn" style="display:none;margin-top:18px">← Kembali ke Studio</button>
   </div>
-<script>
+  
+  <!-- Bekas mesej easter egg -->
+  <div class="easter-msg" id="easterMsg" aria-live="polite"></div>
+  <script>
 const $ = id => document.getElementById(id);
 
-// 🔐 PIN & kunci rahsia (PIN sebenar = 2000, disembunyikan guna charCode)
+// 🔐 PIN & kunci rahsia (PIN sebenar = 2000, disembunyikan)
 const SELLER_PIN = String.fromCharCode(50, 48, 48, 48);
 const SECRET_KEY = "NUR_NONA_RAHSIA_2000";
 
@@ -725,7 +783,7 @@ let holdRAF = null, holdStart = 0, isHolding = false, holdCompleted = false;
 const HOLD_DURATION = 1200;
 const RING_CIRCUMFERENCE = 289;
 
-// --- DECODE KOD TEMPAHAN (#o=) DENGAN FALLBACK ---
+// --- DECODE KOD TEMPAHAN (#o=) ---
 function xorCipher(str, key) {
   let out = "";
   for (let i = 0; i < str.length; i++) {
@@ -756,7 +814,7 @@ window.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  // Pastikan debu/langit belakang tak aktif
+  // Matikan kesan belakang yang tak digunakan
   const fx = $("fxCanvas");
   if (fx) {
     fx.getContext("2d").clearRect(0, 0, fx.width, fx.height);
@@ -795,7 +853,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Kalau buka terus dengan #w= (QR penerima) → terus ke reader tanpa PIN
+  // Kalau buka terus dengan #w= (QR penerima) → terus reader tanpa PIN
   if (location.hash.startsWith("#w=")) {
     try {
       const d = JSON.parse(LZString.decompressFromEncodedURIComponent(location.hash.slice(3)));
@@ -960,7 +1018,57 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function startParticles() {}
 
-  // --- 4. SKROL DIRAJA + HOLD-TO-CRACK ---
+  // --- 4. NOMBOR SIRI CAHAYA IZZATI ---
+  function nextSerial() {
+    const year = new Date().getFullYear();
+    let counter = 0;
+    try {
+      counter = parseInt(localStorage.getItem("ci_serial_counter") || "0", 10) || 0;
+    } catch(e) { counter = 0; }
+    counter += 1;
+    try { localStorage.setItem("ci_serial_counter", String(counter)); } catch(e) {}
+    return `CI-${year}-${String(counter).padStart(4, "0")}`;
+  }
+
+  // --- 5. SINKRON BORANG STUDIO DENGAN KOD #o= ---
+  function syncStudioFormWithData(data) {
+    if (!data) return;
+    const typeSel = $("type");
+    if (data.t && [...typeSel.options].some(o => o.value === data.t)) {
+      typeSel.value = data.t;
+    } else {
+      typeSel.value = "Warkah Isi Hati";
+    }
+    typeSel.onchange();
+
+    $("from").value = data.f || "";
+    $("to").value = data.to || "";
+    $("msg").value = data.m || "";
+    $("charNum").textContent = $("msg").value.length;
+
+    if (data.q) $("qText").value = data.q;
+    if (data.a) $("qAns").value = data.a;
+    if (data.u) $("unlockTime").value = data.u;
+    if (data.note) $("unlockNote").value = data.note;
+
+    if (pctx && pad) {
+      pctx.clearRect(0, 0, pad.width, pad.height);
+      if (data.s && data.s.length) {
+        data.s.forEach(stroke => {
+          if (!stroke || stroke.length < 2) return;
+          pctx.beginPath();
+          stroke.forEach((pt, i) => {
+            if (i === 0) pctx.moveTo(pt[0], pt[1]);
+            else pctx.lineTo(pt[0], pt[1]);
+          });
+          pctx.stroke();
+        });
+      }
+    }
+    sigStrokes = data.s ? data.s : [];
+  }
+
+  // --- 6. SKROL DIRAJA + HOLD-TO-CRACK ---
   const envelopeElement = $("envelopeBox");
   const envWrapper = $("envWrapper");
   const ringFg = document.querySelector(".hold-ring .ring-fg");
@@ -1093,7 +1201,56 @@ window.addEventListener("DOMContentLoaded", () => {
     }, 3100);
   }
 
-  // --- 5. SKROL & BULU AYAM ---
+  // --- 7. PASANG KUNCI TEKA-TEKI / KAPSUL MASA ---
+  function applyEnvelopeLock(data) {
+    clearInterval(timerInterval);
+    $("riddleGate").style.display = "none";
+    $("timeGate").style.display = "none";
+    envelopeElement.classList.remove("locked");
+    $("sealHint").style.display = "block";
+
+    if (data.q && data.a) {
+      envelopeElement.classList.add("locked");
+      $("sealHint").textContent = "Mohor dikunci dengan teka-teki";
+      $("riddleGate").style.display = "block";
+      $("gateQuestion").textContent = data.q;
+      $("unlockRiddleBtn").onclick = () => {
+        if ($("gateInput").value.trim().toLowerCase() === data.a.trim().toLowerCase()) {
+          envelopeElement.classList.remove("locked");
+          $("riddleGate").style.display = "none";
+          $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
+        } else {
+          triggerEnvelopeShake();
+          $("riddleNote").style.display = "block";
+          $("riddleNote").textContent = "Jawapan kurang tepat...";
+        }
+      };
+    } else if (data.u && new Date(data.u).getTime() > Date.now()) {
+      envelopeElement.classList.add("locked");
+      $("sealHint").textContent = "Kapsul masa belum tiba waktunya";
+      $("timeGate").style.display = "block";
+      const target = new Date(data.u).getTime();
+      const tick = () => {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          clearInterval(timerInterval);
+          envelopeElement.classList.remove("locked");
+          $("timeGate").style.display = "none";
+          $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
+          return;
+        }
+        const d = Math.floor(diff/86400000), h = Math.floor((diff%86400000)/3600000);
+        const m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
+        $("countdownText").textContent = `${String(d).padStart(2,"0")}h : ${String(h).padStart(2,"0")}j : ${String(m).padStart(2,"0")}m : ${String(s).padStart(2,"0")}s`;
+      };
+      tick();
+      timerInterval = setInterval(tick, 1000);
+    } else {
+      $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
+    }
+  }
+
+  // --- 8. SKROL & BULU AYAM ---
   function typeMessage(text) {
     clearInterval(typewriterInterval);
     const output = $("outMsg");
@@ -1169,6 +1326,46 @@ window.addEventListener("DOMContentLoaded", () => {
     drawNext();
   }
 
+  // --- 9. EASTER EGG: TEKAN LAMA SKROL ---
+  let eggTimer = null, eggStartX = 0, eggStartY = 0;
+  function showEasterMsg(text) {
+    const el = $("easterMsg");
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add("show");
+    clearTimeout(el._hideTimer);
+    el._hideTimer = setTimeout(() => el.classList.remove("show"), 4200);
+  }
+  const paperEl = $("letterPaper");
+  if (paperEl) {
+    paperEl.addEventListener("pointerdown", e => {
+      if (paperEl.style.display !== "block") return;
+      if (paperEl.classList.contains("burning")) return;
+      eggStartX = e.clientX;
+      eggStartY = e.clientY;
+      clearTimeout(eggTimer);
+      eggTimer = setTimeout(() => {
+        showEasterMsg("🕯️ Jika satu hari nanti kau lupa — ingatlah, cahaya ini pernah singgah.");
+      }, 1800);
+    });
+    const cancelEgg = e => {
+      if (e && e.clientX !== undefined) {
+        const dx = Math.abs(e.clientX - eggStartX);
+        const dy = Math.abs(e.clientY - eggStartY);
+        if (dx > 12 || dy > 12) { clearTimeout(eggTimer); return; }
+      }
+      clearTimeout(eggTimer);
+    };
+    paperEl.addEventListener("pointerup", cancelEgg);
+    paperEl.addEventListener("pointercancel", cancelEgg);
+    paperEl.addEventListener("pointermove", e => {
+      if (Math.abs(e.clientX - eggStartX) > 12 || Math.abs(e.clientY - eggStartY) > 12) {
+        clearTimeout(eggTimer);
+      }
+    }, { passive: true });
+  }
+
+  // --- 10. RENDER KERTAS ---
   function renderLetterPaper() {
     const paper = $("letterPaper");
     paper.style.display = "block";
@@ -1183,6 +1380,17 @@ window.addEventListener("DOMContentLoaded", () => {
     $("outType").textContent = t;
     $("outTo").textContent = currentData.to ? `Buat ${currentData.to},` : "Buat insan yang dimuliakan,";
     $("outFrom").textContent = currentData.f ? `— ${currentData.f}` : "— Nona";
+
+    // Nombor siri
+    if (!$("outSerial").textContent || $("outSerial").textContent === "CI-2026-0001") {
+      // sudah ada nilai? guna semula jika currentData.serial
+    }
+    if (currentData.serial) {
+      $("outSerial").textContent = currentData.serial;
+    } else {
+      currentData.serial = nextSerial();
+      $("outSerial").textContent = currentData.serial;
+    }
 
     if (t.includes("Isi Hati")) { paper.classList.add("theme-hati"); $("themeMotif").textContent = "💌"; }
     else if (t.includes("Maaf")) { paper.classList.add("theme-maaf"); $("themeMotif").textContent = "🕊️"; }
@@ -1208,7 +1416,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (musicEnabled) startMusicLoop();
   }
 
-  // --- 6. MUZIK, BAKAR 2.0 (BARA NAIK), TUTUP & QR TAJAM ---
+  // --- 11. MUZIK, BAKAR 2.0, TUTUP & QR ---
   $("toggleMusicBtn").onclick = () => {
     musicEnabled = !musicEnabled;
     $("toggleMusicBtn").textContent = musicEnabled ? "🔊 Matikan muzik" : "🔇 Hidupkan muzik";
@@ -1307,13 +1515,20 @@ window.addEventListener("DOMContentLoaded", () => {
       clearInterval(typewriterInterval);
       paper.classList.remove("closing");
       paper.style.display = "none";
-      $("envWrapper").style.display = "flex";
+
+      $("envWrapper").style.display = "block";
       envelopeElement.className = "envelope";
       resetTilt();
       resetHoldUI();
       holdCompleted = false;
-      $("sealHint").style.display = "block";
-      $("sealHint").textContent = "Warkah telah digulung semula. Tekan & tahan mohor...";
+
+      $("envToText").textContent = currentData.to ? `Untuk ${currentData.to}` : "Untukmu";
+      $("peekTitle").textContent = currentData.t || "Warkah Isi Hati";
+
+      applyEnvelopeLock(currentData);
+      if (!envelopeElement.classList.contains("locked")) {
+        $("sealHint").textContent = "Warkah telah digulung semula. Tekan & tahan mohor...";
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }, 1100);
   };
@@ -1351,7 +1566,6 @@ window.addEventListener("DOMContentLoaded", () => {
       padding: 0
     });
 
-    // Kesan sempadan modul QR gelap untuk auto-crop
     const tctx = tempCanvas.getContext("2d");
     let minX = qrBoxSize, minY = qrBoxSize, maxX = 0, maxY = 0, found = false;
     try {
@@ -1388,9 +1602,9 @@ window.addEventListener("DOMContentLoaded", () => {
     ctx.fillText("☽", 42, 42); ctx.fillText("☾", W - 42, 42); ctx.fillText("✦", 42, H - 42); ctx.fillText("✦", W - 42, H - 42);
 
     ctx.fillStyle = "#d8b26a"; ctx.font = "700 16.5px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText("☽  ✦  NUR NONA · WARKAH RAHSIA  ✦  ☾", W / 2, 82);
+    ctx.fillText("☽  ✦  NUR NONA · CAHAYA IZZATI  ✦  ☾", W / 2, 82);
     ctx.fillStyle = "#f6dfa4"; ctx.font = "italic 600 32px 'Cormorant Garamond', Georgia, serif";
-    ctx.fillText("Warkah Rahsia Nusantara", W / 2, 126);
+    ctx.fillText("Warkah Rahsia", W / 2, 126);
 
     const qrX = (W - qrBoxSize) / 2, qrY = 170;
     ctx.fillStyle = "#f7ecd5";
@@ -1398,7 +1612,6 @@ window.addEventListener("DOMContentLoaded", () => {
     ctx.strokeStyle = "#d8b26a"; ctx.lineWidth = 3;
     ctx.strokeRect(qrX - 16, qrY - 16, qrBoxSize + 32, qrBoxSize + 32);
 
-    // Lukis QR tepat di tengah dengan quiet zone sekata
     const quiet = 32;
     const drawSize = qrBoxSize - quiet * 2;
     const drawX = qrX + quiet;
@@ -1439,17 +1652,18 @@ window.addEventListener("DOMContentLoaded", () => {
     const matchW = raw.match(/#w=([^\s&#]+)/);
 
     try {
+      let parsed = null;
       if (matchO) {
-        const p = decodeOrder(matchO[1]);
-        if (!p) throw 0;
-        generateQRFromData(p);
+        parsed = decodeOrder(matchO[1]);
       } else if (matchW) {
-        const p = JSON.parse(LZString.decompressFromEncodedURIComponent(matchW[1]));
-        if (!p) throw 0;
-        generateQRFromData(p);
+        parsed = JSON.parse(LZString.decompressFromEncodedURIComponent(matchW[1]));
       } else {
         return alert("Kod #o=... tidak sah.");
       }
+      if (!parsed) throw 0;
+
+      syncStudioFormWithData(parsed);
+      generateQRFromData(parsed);
     } catch {
       alert("Gagal membaca kod tempahan. Pastikan kod #o=... disalin penuh.");
     }
@@ -1457,7 +1671,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   $("downloadQrBtn").onclick = () => {
     const a = document.createElement("a");
-    a.download = `Warkah-Rahsia-NurNona-${Date.now()}.png`;
+    a.download = `Warkah-Rahsia-CahayaIzzati-${Date.now()}.png`;
     a.href = $("qrCanvas").toDataURL("image/png");
     a.click();
   };
@@ -1483,7 +1697,6 @@ window.addEventListener("DOMContentLoaded", () => {
     $("envWrapper").style.display = "block";
     $("letterPaper").style.display = "none";
     $("burnedScreen").style.display = "none";
-    $("sealHint").style.display = "block";
     envelopeElement.className = "envelope";
     resetTilt();
     resetHoldUI();
@@ -1491,48 +1704,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
     $("envToText").textContent = data.to ? `Untuk ${data.to}` : "Untukmu";
     $("peekTitle").textContent = data.t || "Warkah Isi Hati";
-    $("riddleGate").style.display = "none";
-    $("timeGate").style.display = "none";
-    clearInterval(timerInterval);
 
-    if (data.q && data.a) {
-      envelopeElement.classList.add("locked");
-      $("sealHint").textContent = "Mohor dikunci dengan teka-teki";
-      $("riddleGate").style.display = "block";
-      $("gateQuestion").textContent = data.q;
-      $("unlockRiddleBtn").onclick = () => {
-        if ($("gateInput").value.trim().toLowerCase() === data.a.trim().toLowerCase()) {
-          envelopeElement.classList.remove("locked");
-          $("riddleGate").style.display = "none";
-          $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
-        } else {
-          triggerEnvelopeShake();
-          $("riddleNote").style.display = "block";
-          $("riddleNote").textContent = "Jawapan kurang tepat...";
-        }
-      };
-    } else if (data.u && new Date(data.u).getTime() > Date.now()) {
-      envelopeElement.classList.add("locked");
-      $("sealHint").textContent = "Kapsul masa belum tiba waktunya";
-      $("timeGate").style.display = "block";
-      const target = new Date(data.u).getTime();
-      const tick = () => {
-        const diff = target - Date.now();
-        if (diff <= 0) {
-          clearInterval(timerInterval);
-          envelopeElement.classList.remove("locked");
-          $("timeGate").style.display = "none";
-          $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
-          return;
-        }
-        const d = Math.floor(diff/86400000), h = Math.floor((diff%86400000)/3600000);
-        const m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
-        $("countdownText").textContent = `${String(d).padStart(2,"0")}h : ${String(h).padStart(2,"0")}j : ${String(m).padStart(2,"0")}m : ${String(s).padStart(2,"0")}s`;
-      };
-      tick(); timerInterval = setInterval(tick, 1000);
-    } else {
-      $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
-    }
+    applyEnvelopeLock(data);
   }
 
   function exitReaderStage() {
