@@ -755,7 +755,7 @@
       <p class="surprise-note" id="surpriseNote"></p>
       
       <button class="mini-link" id="toggleMusicBtn" type="button" aria-pressed="true" style="display:none;margin-top:12px">🔊 Matikan muzik</button>
-      <a class="btn order-link" id="orderLink" href="index.html" target="_blank" rel="noopener noreferrer" style="display:none">🪶 Hantar Warkah Balas</a>
+      <a class="btn order-link" id="orderLink" href="index.html" target="_blank" rel="noopener noreferrer" style="display:none">🪶 Hantar Warkah Balas (Hanya RM5)</a>
       <p id="orderHint">✦ Bukan sekadar baca — titipkan balasan rahsiamu pula ✦</p>
       
       <div class="l-sig-wrap" id="sigDisplayWrap" style="display:none">
@@ -789,7 +789,7 @@
   
   <!-- Bekas mesej easter egg -->
   <div class="easter-msg" id="easterMsg" aria-live="polite"></div>
-  <script>
+<script>
 const $ = id => document.getElementById(id);
 
 // 🔐 PIN & kunci rahsia (PIN sebenar = 2000, disembunyikan)
@@ -884,20 +884,7 @@ window.addEventListener("DOMContentLoaded", () => {
       tryUnlockStudio();
     }
   });
-
-  // Kalau buka terus dengan #w= (QR penerima) → terus reader tanpa PIN
-  if (location.hash.startsWith("#w=")) {
-    try {
-      const d = JSON.parse(LZString.decompressFromEncodedURIComponent(location.hash.slice(3)));
-      if (d) {
-        $("pinGate").style.display = "none";
-        $("writerCard").style.display = "none";
-        openReaderStage(d, false);
-        return;
-      }
-    } catch {}
-  }
-
+  // === TAMAT PART 1 ===
   // --- 1. PENGIRA AKSARA & PILIHAN KATEGORI ---
   $("msg").oninput = () => $("charNum").textContent = $("msg").value.length;
 
@@ -1094,7 +1081,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
     if (data.q) $("qText").value = data.q;
     if (data.a) $("qAns").value = data.a;
-    // ✅ BARU: sync hint
     if (data.hint) $("qHint").value = data.hint;
     if (data.u) $("unlockTime").value = data.u;
     if (data.note) $("unlockNote").value = data.note;
@@ -1115,7 +1101,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     sigStrokes = data.s ? data.s : [];
   }
-
+  // === TAMAT PART 2 ===
   // --- 6. SKROL DIRAJA + HOLD-TO-CRACK ---
   const envelopeElement = $("envelopeBox");
   const envWrapper = $("envWrapper");
@@ -1250,7 +1236,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   // --- 7. PASANG KUNCI TEKA-TEKI / KAPSUL MASA + TANDA TELAH TIBA ---
-    function markTimeCapsuleArrived(data) {
+  function markTimeCapsuleArrived(data) {
     const gate = $("timeGate");
     gate.style.display = "block";
     gate.classList.add("arrived");
@@ -1265,7 +1251,7 @@ window.addEventListener("DOMContentLoaded", () => {
     noteEl.style.display = "block";
   }
 
-    function applyEnvelopeLock(data) {
+  function applyEnvelopeLock(data) {
     clearInterval(timerInterval);
     timerInterval = null;
 
@@ -1278,11 +1264,15 @@ window.addEventListener("DOMContentLoaded", () => {
     $("timeNote").style.display = "none";
     $("gateHint").style.display = "none";
     $("gateHint").textContent = "";
+    if ($("riddleNote")) {
+      $("riddleNote").style.display = "none";
+      $("riddleNote").textContent = "";
+    }
 
     envelopeElement.classList.remove("locked");
     $("sealHint").style.display = "block";
 
-    if (data.q && data.a) {
+    if (data?.q && data?.a) {
       envelopeElement.classList.add("locked");
       $("sealHint").textContent = "Mohor dikunci dengan teka-teki";
       $("riddleGate").style.display = "block";
@@ -1302,10 +1292,10 @@ window.addEventListener("DOMContentLoaded", () => {
           $("riddleNote").textContent = "Jawapan kurang tepat...";
         }
       };
-    } else if (data.u) {
+    } else if (data?.u) {
       const target = new Date(data.u).getTime();
 
-      if (target > Date.now()) {
+      if (!isNaN(target) && target > Date.now()) {
         envelopeElement.classList.add("locked");
         $("sealHint").textContent = "Kapsul masa belum tiba waktunya";
         $("timeGate").style.display = "block";
@@ -1334,6 +1324,7 @@ window.addEventListener("DOMContentLoaded", () => {
       $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
     }
   }
+  // === TAMAT PART 3 ===
   // --- 8. SKROL & BULU AYAM ---
   function typeMessage(text) {
     clearInterval(typewriterInterval);
@@ -1493,7 +1484,7 @@ window.addEventListener("DOMContentLoaded", () => {
     $("toggleMusicBtn").style.display = "inline-block";
     if (musicEnabled) startMusicLoop();
   }
-
+  // === TAMAT PART 4 ===
   // --- 11. MUZIK, BAKAR 2.0, TUTUP & QR ---
   $("toggleMusicBtn").onclick = () => {
     musicEnabled = !musicEnabled;
@@ -1620,20 +1611,19 @@ window.addEventListener("DOMContentLoaded", () => {
       s: $("type").value === "Warkah Isi Hati" ? sigStrokes : [],
       q: $("type").value === "Warkah Permohonan Maaf" ? $("qText").value.trim() : "",
       a: $("type").value === "Warkah Permohonan Maaf" ? $("qAns").value.trim() : "",
-      // ✅ BARU: masukkan hint
       hint: $("type").value === "Warkah Permohonan Maaf" ? $("qHint").value.trim() : "",
       u: $("type").value === "Warkah Penghargaan" ? $("unlockTime").value : "",
       note: $("type").value === "Warkah Penghargaan" ? $("unlockNote").value.trim() : ""
     };
   }
-
+  // === TAMAT PART 5 ===
   // --- QR TAJAM + AUTO-CROP + TEPAT TENGAH ---
   function generateQRFromData(data) {
     currentData = data;
     const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(data));
     const base = location.origin && location.origin !== "null"
       ? location.origin + location.pathname
-      : "https://nurnona-warkah.vercel.app/studio.html";
+      : "https://vercel.app";
     currentUrl = `${base}#w=${compressed}`;
 
     if (currentUrl.length > 2000) {
@@ -1732,7 +1722,6 @@ window.addEventListener("DOMContentLoaded", () => {
     if (pctx) { pctx.clearRect(0, 0, pad.width, pad.height); sigStrokes = []; }
   };
 
-  // ✅ FIX: Handle multiple #o= (combo) + amaran tarikh kapsul lepas
   $("cookOrderBtn").onclick = () => {
     const raw = $("pasteOrder").value.trim();
     const matchesO = [...raw.matchAll(/#o=([A-Za-z0-9_-]+)/g)];
@@ -1750,7 +1739,6 @@ window.addEventListener("DOMContentLoaded", () => {
         if (!parsed) return alert("Kod pertama tak sah.");
         syncStudioFormWithData(parsed);
 
-        // ✅ BARU: amaran tarikh kapsul lepas
         if (parsed.u && new Date(parsed.u).getTime() <= Date.now()) {
           alert(`⚠️ Tarikh kapsul untuk warkah ini dah lepas (${parsed.u}). Penerima akan nampak "Masa telah tiba" terus.`);
         }
@@ -1772,7 +1760,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
       syncStudioFormWithData(parsed);
 
-      // ✅ BARU: amaran tarikh kapsul lepas
       if (parsed.u && new Date(parsed.u).getTime() <= Date.now()) {
         alert(`⚠️ Tarikh kapsul untuk warkah ini dah lepas (${parsed.u}). Penerima akan nampak "Masa telah tiba" terus.`);
       }
@@ -1794,7 +1781,6 @@ window.addEventListener("DOMContentLoaded", () => {
     currentData = data;
     $("pinGate").style.display = "none";
     $("writerCard").style.display = "none";
-    $("readerStage").style.display = "block";
     $("backBtn").style.display = isPreview ? "block" : "none";
 
     document.body.classList.add("reading");
@@ -1803,6 +1789,7 @@ window.addEventListener("DOMContentLoaded", () => {
     let isBurned = false;
     try { isBurned = data.id && localStorage.getItem("burned_" + data.id); } catch(e) {}
     if (isBurned && !isPreview) {
+      $("readerStage").style.display = "block";
       $("envWrapper").style.display = "none";
       $("burnedScreen").style.display = "block";
       return;
@@ -1820,6 +1807,7 @@ window.addEventListener("DOMContentLoaded", () => {
     $("peekTitle").textContent = data.t || "Warkah Isi Hati";
 
     applyEnvelopeLock(data);
+    $("readerStage").style.display = "block";
   }
 
   function exitReaderStage() {
@@ -1853,6 +1841,17 @@ window.addEventListener("DOMContentLoaded", () => {
       exitReaderStage();
     }
   };
+
+  if (location.hash.startsWith("#w=")) {
+    try {
+      const d = JSON.parse(LZString.decompressFromEncodedURIComponent(location.hash.slice(3)));
+      if (d) {
+        $("pinGate").style.display = "none";
+        $("writerCard").style.display = "none";
+        openReaderStage(d, false);
+      }
+    } catch {}
+  }
 });
 </script>
 </body>
