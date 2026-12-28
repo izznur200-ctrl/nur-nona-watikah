@@ -4,219 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#070a10">
-<title>Studio Warkah Rahsia · Cahaya Izzati</title>
+<title>Kenali Cahaya Izzati · Nur Nona</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet">
 
-<script defer src="https://cdn.jsdelivr.net/npm/lz-string@1.5.0/libs/lz-string.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
-
 <style>
   :root{
     --bg:#070a10;--card:#0e131f;--gold:#d8b26a;--gold-bright:#f6dfa4;--gold-line:rgba(216,178,106,.48);
-    --text:#f5efe2;--muted:#a89f8d;--paper:#f6ead2;--ink:#26180a;
+    --text:#f5efe2;--muted:#a89f8d;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    min-height:100vh;
-    display:grid;place-items:center;
+    min-height:100vh;display:grid;place-items:center;
     background:radial-gradient(circle at top,#162036 0%,var(--bg) 78%);
     color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;padding:20px;overflow-x:hidden;
-  }
-  @supports (height: 100dvh){ body{ min-height:100dvh; } }
-  body.reading{ place-items:start center !important; align-content:start !important; }
-
-  #fxCanvas{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity 1s}
-  #fxCanvas.active{opacity:1}
-
-  .card{
-    position:relative;z-index:2;width:100%;max-width:410px;
-    background:linear-gradient(165deg,#131928 0%,#0b0f19 100%);
-    border:1.5px solid var(--gold);border-radius:18px;padding:28px 24px;
-    box-shadow:0 24px 60px rgba(0,0,0,.75);
-  }
-  .brand-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-  .kicker{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-  h1{font-family:'Cinzel Decorative','Cormorant Garamond',serif;font-size:25px;font-weight:700;line-height:1.25;color:var(--gold-bright);margin-bottom:8px}
-  .sub{font-size:13px;line-height:1.55;color:var(--muted);margin-bottom:20px}
-
-  select,input,textarea{
-    width:100%;padding:12px 14px;margin-bottom:12px;background:#090d16;
-    border:1px solid rgba(216,178,106,.32);border-radius:10px;color:var(--text);
-    font:inherit;font-size:14px;outline:none;
-  }
-  select:focus,input:focus,textarea:focus{border-color:var(--gold-bright)}
-  input[type="datetime-local"]{color-scheme:dark}
-  textarea{min-height:100px;resize:vertical;line-height:1.5;margin-bottom:4px}
-  .char-count{text-align:right;font-size:11px;color:var(--muted);margin-bottom:12px}
-
-  .magic-box{
-    background:rgba(9,13,22,.85);border:1px dashed var(--gold-line);border-radius:12px;
-    padding:12px;margin-bottom:14px;font-size:12px;color:var(--muted);
-  }
-  .magic-label{color:var(--gold-bright);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-  #sigPad{
-    width:100%;height:90px;background:#060910;border-radius:8px;
-    border:1px solid rgba(216,178,106,.28);cursor:crosshair;touch-action:none;display:block;
-  }
-  .mini-link{background:none;border:none;color:var(--gold-bright);font-size:11.5px;cursor:pointer;text-decoration:underline}
-
-  .btn{
-    width:100%;padding:13px;margin-top:4px;border:1px solid var(--gold-bright);border-radius:10px;
-    background:linear-gradient(135deg,#e6c47e 0%,#b8893d 60%,#966a25 100%);color:#140e05;
-    font-weight:700;font-size:13.5px;cursor:pointer;transition:transform .15s;
-  }
-  .btn:active{transform:scale(.98)}
-  .btn.ghost{background:rgba(216,178,106,.06);border:1px solid var(--gold-line);color:var(--gold-bright);margin-top:10px}
-  .btn.danger{background:linear-gradient(135deg,#99241f,#590f0c);color:#f9ebd2;border:1px solid var(--gold);margin-top:16px}
-
-  #qrResult{display:none;text-align:center;margin-top:18px;padding-top:18px;border-top:1px dashed var(--gold-line)}
-  #qrCanvas{
-    display:block;
-    width:min(100%,340px);
-    height:auto;
-    margin:0 auto 10px;
-    border-radius:14px;
-  }
-
-  /* ===== PIN GATE ===== */
-  #pinGate{
-    position:relative;z-index:2;width:100%;max-width:410px;
-    background:linear-gradient(165deg,#131928 0%,#0b0f19 100%);
-    border:1.5px solid var(--gold);border-radius:18px;padding:30px 24px;
-    box-shadow:0 24px 60px rgba(0,0,0,.75);
-    text-align:center;
-  }
-  #pinGate .lock-icon{font-size:34px;margin-bottom:8px}
-  #pinGate h2{
-    font-family:'Cinzel Decorative','Cormorant Garamond',serif;
-    color:var(--gold-bright);font-size:20px;margin-bottom:8px;
-  }
-  #pinGate p{font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:16px}
-  #pinInput{
-    text-align:center;font-size:20px;letter-spacing:.35em;
-    font-weight:700;color:var(--gold-bright);margin-bottom:12px;
-  }
-  #pinError{color:#ff8f7a;font-size:12px;margin-top:8px;display:none}
-  .shake-pin{animation:pinShake .45s ease}
-  @keyframes pinShake{
-    0%,100%{transform:translateX(0)}
-    25%{transform:translateX(-7px)}
-    75%{transform:translateX(7px)}
-  }
-
-  /* ===== PENTAS SKROL DIRAJA ===== */
-  #readerStage{display:none;width:100%;max-width:410px;z-index:2;text-align:center;position:relative}
-  #envWrapper{
-    perspective:1000px;
     position:relative;
-    z-index:2;
-    padding-top:9vh;
   }
-
-  .envelope{
-    position:relative;width:100%;height:245px;margin:22px auto;cursor:pointer;user-select:none;z-index:2;
-    transform-style:preserve-3d;will-change:transform;
-    transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
-    animation:envLevitate 4.2s ease-in-out infinite;
-  }
-  @keyframes envLevitate{ 0%,100%{translate:0 0} 50%{translate:0 -10px} }
-  .envelope.holding{ animation:envLevitate 4.2s ease-in-out infinite, envTremble .28s linear infinite; }
-  @keyframes envTremble{ 0%,100%{translate:0 0} 25%{translate:-1.5px -2px} 75%{translate:1.5px -2px} }
-
-  .env-back{position:absolute;inset:0;background:#151c2e;border-radius:12px;border:1.5px solid var(--gold);box-shadow:0 20px 50px rgba(0,0,0,.75)}
-  .env-peek{
-    position:absolute;left:18px;right:18px;bottom:14px;height:210px;background:var(--paper);
-    border-radius:8px;padding:20px;color:var(--ink);font-family:'Cormorant Garamond',serif;
-    border:1px solid #b58942;z-index:2;transition:transform 1.2s cubic-bezier(.22,1,.36,1);
-  }
-  .env-pocket{position:absolute;inset:0;z-index:3;pointer-events:none}
-  .env-pocket::before{
-    content:"";position:absolute;inset:0;border-radius:12px;
-    background:linear-gradient(135deg,#1b243b 50%,transparent 50%),linear-gradient(225deg,#1b243b 50%,transparent 50%);
-  }
-  .env-pocket::after{
-    content:"";position:absolute;inset:0;border-radius:0 0 12px 12px;
-    background:linear-gradient(to top,#121829 52%,transparent 52%);
-    clip-path:polygon(0 100%,50% 48%,100% 100%);border-top:1.5px solid var(--gold);
-  }
-  .env-flap{
-    position:absolute;top:0;left:0;right:0;height:138px;
-    background:linear-gradient(180deg,#25314f,#141c30);
-    clip-path:polygon(0 0,100% 0,50% 100%);
-    transform-origin:top;transition:transform 1.1s cubic-bezier(.22,1,.36,1);z-index:4;
-  }
-
-  .env-seal{
-    position:absolute;top:92px;left:50%;transform:translateX(-50%);
-    width:84px;height:84px;display:grid;place-items:center;
-    z-index:5;transition:all .7s ease;
-    filter:drop-shadow(0 0 10px rgba(216,178,106,.35));
-    animation:sealPulse 2.4s ease-in-out infinite;
-  }
-  @keyframes sealPulse{
-    0%,100%{filter:drop-shadow(0 0 8px rgba(216,178,106,.25))}
-    50%{filter:drop-shadow(0 0 16px rgba(246,223,164,.55))}
-  }
-
-  .hold-ring{
-    position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);
-    pointer-events:none;transform:rotate(-90deg);opacity:0;transition:opacity .2s;
-  }
-  .envelope.holding .hold-ring{opacity:1}
-  .hold-ring circle{fill:none;stroke-width:3;stroke-linecap:round}
-  .hold-ring .ring-bg{stroke:rgba(216,178,106,.22)}
-  .hold-ring .ring-fg{stroke:#f6dfa4;stroke-dasharray:289;stroke-dashoffset:289;filter:drop-shadow(0 0 6px #f6dfa4)}
-
-  .envelope.cracking .env-seal{ animation:sealCrack 1.1s ease-out forwards, sealSpin 2.2s linear infinite; }
-  @keyframes sealCrack{
-    35%{transform:translateX(-50%) scale(1.12) rotate(-5deg)}
-    65%{transform:translateX(-50%) scale(1.08) rotate(4deg)}
-    100%{transform:translateX(-50%) scale(.82) rotate(-2deg)}
-  }
-  @keyframes sealSpin{ from{filter:hue-rotate(0deg)} to{filter:hue-rotate(360deg)} }
-  .envelope.locked .env-seal{filter:grayscale(1) brightness(.65);animation:none}
-  .envelope.locked{cursor:not-allowed}
-
-  .envelope.seal-open .env-seal,
-  .envelope.open .env-seal{opacity:0;transform:translateX(-50%) scale(.4)}
-  .envelope.seal-open .env-flap{transform:rotateX(160deg)}
-  .envelope.seal-open .env-peek{transform:translateY(-70px);z-index:5}
-  .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
-  .envelope.open .env-peek{transform:translateY(-240px) rotate(-2deg);z-index:5}
-
-  .seal-spark{
-    position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;
-    background:#f6dfa4;box-shadow:0 0 8px rgba(246,223,164,.9);
-    pointer-events:none;z-index:6;animation:sparkBurst .9s ease-out forwards;
-  }
-  @keyframes sparkBurst{
-    0%{transform:translate(-50%,-50%) scale(1);opacity:1}
-    100%{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);opacity:0}
-  }
-
-  @keyframes shake{
-    0%,100%{transform:translateX(-50%)}
-    25%{transform:translateX(calc(-50% - 8px))}
-    75%{transform:translateX(calc(-50% + 8px))}
-  }
-  .shake{animation:shake .6s ease}
-  @keyframes envShake{ 0%,100%{translate:0 0} 25%{translate:-5px 0} 75%{translate:5px 0} }
-  .envelope.shake{ animation:envShake .5s ease !important; }
-
-  .gate-box{background:rgba(11,15,25,.92);border:1px solid var(--gold);border-radius:12px;padding:16px;margin-top:12px;position:relative;z-index:2}
-  .gate-note{display:none;color:var(--gold-bright);font-size:13px;line-height:1.55;margin-top:10px}
-  .countdown{font-family:'Cinzel Decorative','Cormorant Garamond',serif;font-size:22px;color:var(--gold-bright);font-weight:700;margin-top:4px}
-
-  #readerStage::before{
+  body::before{
     content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;
     background:
       radial-gradient(circle at 20% 30%, rgba(216,178,106,.10) 0%, transparent 35%),
       radial-gradient(circle at 80% 70%, rgba(246,223,164,.08) 0%, transparent 40%),
       radial-gradient(circle at 50% 50%, rgba(120,90,255,.05) 0%, transparent 55%);
-    filter:blur(40px);animation:auraDrift 18s ease-in-out infinite alternate;
+    filter:blur(40px);
+    animation:auraDrift 18s ease-in-out infinite alternate;
   }
   @keyframes auraDrift{
     0%{transform:translate(0,0) scale(1)}
@@ -224,1636 +37,246 @@
     100%{transform:translate(25px,-15px) scale(1.04)}
   }
 
-  #nightSky{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;display:none}
-  #nightSky.active{display:block}
-  .sky-star{position:absolute;border-radius:50%;background:#f6dfa4;box-shadow:0 0 6px rgba(246,223,164,.85);animation:twinkle var(--dur,3s) ease-in-out infinite alternate}
-  @keyframes twinkle{ from{opacity:.15;transform:scale(.7)} to{opacity:.95;transform:scale(1.15)} }
-  .shooting-star{position:absolute;width:110px;height:1.5px;background:linear-gradient(90deg, rgba(246,223,164,0), #f6dfa4);box-shadow:0 0 8px #f6dfa4;border-radius:2px;opacity:0;transform:rotate(-35deg);animation:shoot 1.4s ease-out forwards}
-  @keyframes shoot{ 0%{opacity:0;translate:0 0} 15%{opacity:1} 100%{opacity:0;translate:260px 180px} }
-  .firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#f6dfa4;box-shadow:0 0 10px 2px rgba(246,223,164,.8);pointer-events:none;animation:fireflyFloat var(--dur,7s) ease-in-out infinite alternate}
-  @keyframes fireflyFloat{ 0%{transform:translate(0,0);opacity:.2} 50%{opacity:.95} 100%{transform:translate(var(--fx,30px), var(--fy,-40px));opacity:.25} }
+  .card{
+    position:relative;z-index:2;width:100%;max-width:440px;
+    background:linear-gradient(165deg,#131928 0%,#0b0f19 100%);
+    border:1.5px solid var(--gold);border-radius:18px;padding:32px 24px;
+    box-shadow:0 24px 60px rgba(0,0,0,.75), 0 0 0 4px rgba(216,178,106,.08);
+    overflow:hidden;
+  }
+  .card::before{
+    content:"☽  ✦  ☾";
+    position:absolute;top:10px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--gold);letter-spacing:.4em;opacity:.7;
+  }
+  .corner{
+    position:absolute;width:26px;height:26px;border:1.5px solid var(--gold);opacity:.5;pointer-events:none;
+  }
+  .corner.tl{top:8px;left:8px;border-right:none;border-bottom:none;border-top-left-radius:8px}
+  .corner.tr{top:8px;right:8px;border-left:none;border-bottom:none;border-top-right-radius:8px}
+  .corner.bl{bottom:8px;left:8px;border-right:none;border-top:none;border-bottom-left-radius:8px}
+  .corner.br{bottom:8px;right:8px;border-left:none;border-top:none;border-bottom-right-radius:8px}
 
-  /* ===== SKROL MISTIK ===== */
-  #letterPaper{
-    display:none;
-    background:
-      repeating-linear-gradient(90deg, rgba(120,80,30,.05) 0 1px, transparent 1px 5px),
-      repeating-linear-gradient(0deg, rgba(120,80,30,.03) 0 1px, transparent 1px 7px),
-      radial-gradient(ellipse at 50% 30%, rgba(255,246,220,.65) 0%, transparent 55%),
-      linear-gradient(180deg, #d9b97a 0%, #f7ead0 12%, #efdcb8 50%, #f7ead0 88%, #cfa966 100%);
-    color:#2a1a08;border-radius:2px;padding:52px 26px 56px;margin:28px 14px 34px;
-    text-align:left;font-family:'Cormorant Garamond',serif;
-    border:2px solid #8a6428;border-left:1px solid rgba(138,100,40,.5);border-right:1px solid rgba(138,100,40,.5);
-    box-shadow:0 22px 50px rgba(0,0,0,.8),0 0 0 4px rgba(216,178,106,.12),inset 0 0 60px rgba(110,70,20,.28),inset 0 0 8px rgba(60,35,10,.35);
-    animation:skrollUnfurl 1.4s ease-out forwards;position:relative;overflow:visible;
-    transition:opacity 2.5s ease, transform 2.5s ease;z-index:2;
+  .brand-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;margin-top:8px}
+  .kicker{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  h1{
+    font-family:'Cinzel Decorative','Cormorant Garamond',serif;
+    font-size:26px;line-height:1.25;color:var(--gold-bright);margin-bottom:6px;
   }
-  #letterPaper::before{
-    content:"";position:absolute;inset:14px 10px;border:1px solid rgba(138,100,40,.55);
-    outline:1px dashed rgba(138,100,40,.35);outline-offset:4px;pointer-events:none;border-radius:2px;z-index:2;
-  }
-  #letterPaper::after{
-    content:"";position:absolute;top:-20px;left:-18px;right:-18px;height:28px;border-radius:14px;
-    background:
-      repeating-linear-gradient(90deg, transparent 0 18px, rgba(255,235,180,.18) 18px 19px),
-      linear-gradient(180deg,#4a2f10 0%,#8a5f24 20%,#e8c987 48%,#8a5f24 78%,#3d2509 100%);
-    z-index:6;animation:rollerGlow 4s ease-in-out infinite alternate;
-  }
-  @keyframes rollerGlow{
-    from{box-shadow:0 5px 12px rgba(0,0,0,.6), inset 0 1px 2px rgba(255,240,200,.6)}
-    to{box-shadow:0 5px 18px rgba(216,178,106,.55), inset 0 1px 3px rgba(255,250,220,.85)}
-  }
-  #letterPaper .scroll-roller-bottom{
-    position:absolute;bottom:-20px;left:-18px;right:-18px;height:28px;border-radius:14px;
-    background:
-      repeating-linear-gradient(90deg, transparent 0 18px, rgba(255,235,180,.18) 18px 19px),
-      linear-gradient(180deg,#3d2509 0%,#8a5f24 22%,#e8c987 50%,#8a5f24 78%,#4a2f10 100%);
-    box-shadow:0 8px 16px rgba(0,0,0,.65),inset 0 1px 2px rgba(255,240,200,.55),inset 0 -2px 4px rgba(40,22,5,.7);
-    z-index:6;
-  }
-  #letterPaper .scroll-roller-bottom::before,
-  #letterPaper .scroll-roller-bottom::after{
-    content:"";position:absolute;top:50%;width:16px;height:38px;border-radius:8px;transform:translateY(-50%);
-    background:linear-gradient(180deg,#4a2f10,#d8b26a 45%,#6b4a1e);
-    box-shadow:inset 0 1px 2px rgba(255,240,200,.5), 0 2px 6px rgba(0,0,0,.5);
-  }
-  #letterPaper .scroll-roller-bottom::before{left:-10px}
-  #letterPaper .scroll-roller-bottom::after{right:-10px}
-
-  #letterPaper .scroll-mist{
-    position:absolute;inset:0;pointer-events:none;z-index:1;border-radius:2px;
-    background:
-      radial-gradient(circle at 30% 40%, rgba(255,240,200,.18) 0%, transparent 45%),
-      radial-gradient(circle at 70% 60%, rgba(216,178,106,.14) 0%, transparent 50%);
-    filter:blur(18px);animation:mistDrift 12s ease-in-out infinite alternate;
-  }
-  @keyframes mistDrift{
-    0%{transform:translate(0,0) scale(1);opacity:.7}
-    50%{transform:translate(-15px,10px) scale(1.05);opacity:1}
-    100%{transform:translate(12px,-8px) scale(1.02);opacity:.8}
+  .tagline{
+    font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:15.5px;color:var(--muted);margin-bottom:20px;
   }
 
-  #letterPaper .scroll-corner{position:absolute;width:34px;height:34px;border:2px solid #8a6428;z-index:3;pointer-events:none;opacity:.75}
-  #letterPaper .scroll-corner.tl{top:10px;left:10px;border-right:none;border-bottom:none;border-top-left-radius:10px}
-  #letterPaper .scroll-corner.tr{top:10px;right:10px;border-left:none;border-bottom:none;border-top-right-radius:10px}
-  #letterPaper .scroll-corner.bl{bottom:10px;left:10px;border-right:none;border-top:none;border-bottom-left-radius:10px}
-  #letterPaper .scroll-corner.br{bottom:10px;right:10px;border-left:none;border-top:none;border-bottom-right-radius:10px}
-
-  @keyframes skrollUnfurl{ from{opacity:0;transform:scaleY(.12)} to{opacity:1;transform:scaleY(1)} }
-
-  #letterPaper.theme-hati{
-    background:
-      repeating-linear-gradient(90deg, rgba(120,80,30,.05) 0 1px, transparent 1px 5px),
-      radial-gradient(ellipse at 50% 30%, rgba(255,240,215,.7) 0%, transparent 55%),
-      linear-gradient(180deg,#d9b97a 0%,#fff3dc 14%,#f2ddb5 86%,#cfa966 100%);
+  .section-title{
+    font-family:'Cinzel Decorative','Cormorant Garamond',serif;
+    font-size:14px;color:var(--gold-bright);
+    letter-spacing:.08em;margin:22px 0 10px;
+    display:flex;align-items:center;gap:8px;
   }
-  #letterPaper.theme-maaf{
-    background:
-      repeating-linear-gradient(90deg, rgba(60,80,110,.05) 0 1px, transparent 1px 5px),
-      radial-gradient(ellipse at 50% 30%, rgba(230,240,255,.7) 0%, transparent 55%),
-      linear-gradient(180deg,#9fb3cc 0%,#eef4fb 14%,#dbe6f3 86%,#9fb3cc 100%);
-    border-color:#5d7496;
-  }
-  #letterPaper.theme-hargai{
-    background:
-      repeating-linear-gradient(90deg, rgba(120,90,20,.05) 0 1px, transparent 1px 5px),
-      radial-gradient(ellipse at 50% 30%, rgba(255,250,220,.75) 0%, transparent 55%),
-      linear-gradient(180deg,#e2c27f 0%,#fffbe8 14%,#f4e5bb 86%,#d4b273 100%);
-  }
-  #letterPaper.theme-pisah{
-    background:
-      repeating-linear-gradient(90deg, rgba(90,50,20,.06) 0 1px, transparent 1px 5px),
-      radial-gradient(ellipse at 50% 30%, rgba(240,210,170,.6) 0%, transparent 55%),
-      linear-gradient(180deg,#b98a54 0%,#e8cba2 14%,#d8b589 86%,#a9793f 100%);
-    border-color:#6b3b1c;
+  .section-title::after{
+    content:"";flex:1;height:1px;
+    background:linear-gradient(90deg, var(--gold-line), transparent);
   }
 
-  .theme-motif{position:absolute;top:16px;right:20px;font-size:20px;line-height:1;z-index:2;pointer-events:none}
-  .surprise-note{display:none;margin-top:14px;padding:12px 14px;border:1px solid rgba(153,112,48,.45);border-radius:10px;background:rgba(216,178,106,.16);color:#5c4116;text-align:center;font-size:16px;line-height:1.55}
-  .surprise-note.visible{display:block}
-
-  /* ===== BAKAR DARI BAWAH NAIK ===== */
-  #letterPaper.burning{
-    position:relative;
-    pointer-events:none;
-    animation:burnPaperUp 3.8s cubic-bezier(.35,.05,.55,.95) forwards !important;
-  }
-  #letterPaper .burn-front{
-    display:none;position:absolute;inset:0;pointer-events:none;z-index:9;border-radius:2px;
-    background:
-      radial-gradient(ellipse at 25% 100%, rgba(255,245,170,.98) 0%, rgba(255,130,0,.9) 16%, transparent 42%),
-      radial-gradient(ellipse at 75% 100%, rgba(255,235,150,.98) 0%, rgba(255,90,0,.9) 16%, transparent 42%),
-      linear-gradient(to top,
-        rgba(255,215,100,.98) 0%,
-        rgba(255,130,0,.96) 2.5%,
-        rgba(230,45,0,.95) 5%,
-        rgba(90,25,5,.96) 9%,
-        rgba(28,12,6,.95) 15%,
-        rgba(18,9,5,.82) 24%,
-        rgba(18,9,5,.38) 38%,
-        transparent 60%);
-    filter:blur(1px);
-    animation:burnFrontMove 3.8s cubic-bezier(.35,.05,.55,.95) forwards;
-  }
-  #letterPaper.burning .burn-front{ display:block; }
-  @keyframes burnFrontMove{
-    0%{ transform:translateY(0%); opacity:1; }
-    85%{ opacity:1; }
-    100%{ transform:translateY(-100%); opacity:0; }
-  }
-  @keyframes burnPaperUp{
-    0%{
-      -webkit-clip-path:polygon(-5% -10%,105% -10%,105% 112%,92% 109%,80% 113%,68% 110%,56% 114%,44% 111%,32% 114%,20% 110%,8% 113%,-5% 111%);
-      clip-path:polygon(-5% -10%,105% -10%,105% 112%,92% 109%,80% 113%,68% 110%,56% 114%,44% 111%,32% 114%,20% 110%,8% 113%,-5% 111%);
-      filter:sepia(0) contrast(1) brightness(1);
-    }
-    20%{
-      -webkit-clip-path:polygon(-5% -10%,105% -10%,105% 88%,92% 84%,80% 91%,68% 86%,56% 93%,44% 87%,32% 94%,20% 85%,8% 91%,-5% 86%);
-      clip-path:polygon(-5% -10%,105% -10%,105% 88%,92% 84%,80% 91%,68% 86%,56% 93%,44% 87%,32% 94%,20% 85%,8% 91%,-5% 86%);
-      filter:sepia(.2) contrast(1.05) brightness(.94);
-    }
-    40%{
-      -webkit-clip-path:polygon(-5% -10%,105% -10%,105% 68%,92% 63%,80% 71%,68% 66%,56% 73%,44% 67%,32% 75%,20% 65%,8% 72%,-5% 66%);
-      clip-path:polygon(-5% -10%,105% -10%,105% 68%,92% 63%,80% 71%,68% 66%,56% 73%,44% 67%,32% 75%,20% 65%,8% 72%,-5% 66%);
-      filter:sepia(.35) contrast(1.1) brightness(.86);
-    }
-    60%{
-      -webkit-clip-path:polygon(-5% -10%,105% -10%,105% 47%,92% 42%,80% 51%,68% 45%,56% 53%,44% 46%,32% 54%,20% 44%,8% 51%,-5% 45%);
-      clip-path:polygon(-5% -10%,105% -10%,105% 47%,92% 42%,80% 51%,68% 45%,56% 53%,44% 46%,32% 54%,20% 44%,8% 51%,-5% 45%);
-      filter:sepia(.5) contrast(1.15) brightness(.76);
-    }
-    80%{
-      -webkit-clip-path:polygon(-5% -10%,105% -10%,105% 26%,92% 20%,80% 30%,68% 23%,56% 32%,44% 25%,32% 34%,20% 22%,8% 30%,-5% 24%);
-      clip-path:polygon(-5% -10%,105% -10%,105% 26%,92% 20%,80% 30%,68% 23%,56% 32%,44% 25%,32% 34%,20% 22%,8% 30%,-5% 24%);
-      filter:sepia(.65) contrast(1.2) brightness(.62);
-    }
-    96%{
-      -webkit-clip-path:polygon(-5% -10%,105% -10%,105% 3%,92% -2%,80% 6%,68% 0%,56% 8%,44% 1%,32% 9%,20% -1%,8% 6%,-5% 1%);
-      clip-path:polygon(-5% -10%,105% -10%,105% 3%,92% -2%,80% 6%,68% 0%,56% 8%,44% 1%,32% 9%,20% -1%,8% 6%,-5% 1%);
-      opacity:.95; filter:sepia(.8) contrast(1.25) brightness(.45);
-    }
-    100%{
-      -webkit-clip-path:polygon(-5% -10%,105% -10%,105% -10%,-5% -10%);
-      clip-path:polygon(-5% -10%,105% -10%,105% -10%,-5% -10%);
-      opacity:0; filter:brightness(.2);
-    }
+  .divider{
+    text-align:center;color:var(--gold);font-size:12px;letter-spacing:.4em;
+    margin:20px 0;opacity:.75;
   }
 
-  .ember-fly{
-    position:fixed;width:6px;height:6px;border-radius:50%;
-    background:radial-gradient(circle, #fff6b0 0%, #ff9d00 45%, #ff2a00 80%, transparent 100%);
-    box-shadow:0 0 10px #ff7b00, 0 0 18px rgba(255,69,0,.8);
-    pointer-events:none;z-index:1500;
-    animation:emberRise var(--dur, 1.6s) ease-out forwards;
-  }
-  @keyframes emberRise{
-    0%{ transform:translate(-50%,-50%) scale(1); opacity:1; }
-    100%{ transform:translate(calc(-50% + var(--ex, 0px)), calc(-50% + var(--ey, -160px))) scale(.15); opacity:0; }
-  }
-  .smoke-puff{
-    position:fixed;width:40px;height:40px;border-radius:50%;
-    background:radial-gradient(circle, rgba(80,70,65,.45) 0%, rgba(40,35,35,.2) 50%, transparent 70%);
-    filter:blur(6px);pointer-events:none;z-index:1400;
-    animation:smokeRise var(--dur, 2.2s) ease-out forwards;
-  }
-  @keyframes smokeRise{
-    0%{ transform:translate(-50%,-50%) scale(.6); opacity:.55; }
-    100%{ transform:translate(calc(-50% + var(--sx, 20px)), calc(-50% + var(--sy, -220px))) scale(2.2); opacity:0; }
-  }
-
-  #letterPaper.closing{animation:skrollRollUp 1.1s cubic-bezier(.6,0,.4,1) forwards}
-  @keyframes skrollRollUp{ from{opacity:1;transform:scaleY(1)} to{opacity:0;transform:scaleY(.05)} }
-
-  .paper-seal{width:46px;height:46px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:#131928;border:1.5px solid var(--gold);position:relative;z-index:2}
-  .l-type{font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#7a4f16;text-align:center;position:relative;z-index:2}
-  .l-to{font-family:'Cinzel Decorative','Cormorant Garamond',serif;font-size:19px;font-weight:700;text-align:center;margin:8px 0 16px;padding-bottom:12px;border-bottom:1px solid rgba(138,100,40,.4);color:#2a1505;position:relative;z-index:2}
-  .l-body{white-space:pre-wrap;font-size:18.5px;line-height:1.78;color:#241405;min-height:230px;font-weight:600;position:relative;z-index:2}
-  .l-body.typing{text-shadow:0 0 6px rgba(216,178,106,.35)}
-  .l-body.typing::after{content:"▍";display:inline-block;color:#855d21;animation:caretBlink .8s steps(2,start) infinite}
-  @keyframes caretBlink{to{visibility:hidden}}
-  .order-link{display:block;text-align:center;text-decoration:none;margin-top:12px;position:relative;z-index:2}
-  #orderHint{display:none;text-align:center;font-size:11px;color:#7a5a2c;margin-top:6px;letter-spacing:.05em;position:relative;z-index:2}
-  .l-sig-wrap{margin-top:16px;text-align:right;min-height:55px;position:relative;z-index:2}
-  #outSig{display:block;width:min(100%,170px);height:55px;margin-left:auto;overflow:visible}
-  #signaturePen{position:absolute;z-index:5;left:0;top:0;width:28px;height:28px;opacity:0;pointer-events:none;filter:drop-shadow(0 0 6px rgba(246,223,164,.85))}
-  #signaturePen.writing{animation:penGlow .6s ease-in-out infinite alternate}
-  @keyframes penGlow{
-    from{filter:drop-shadow(0 0 4px rgba(246,223,164,.6))}
-    to{filter:drop-shadow(0 0 10px rgba(246,223,164,1))}
-  }
-  .l-from{margin-top:6px;text-align:right;font-style:italic;font-size:21px;color:#6b3f10;font-weight:700;position:relative;z-index:2}
-  .l-footer{margin-top:18px;padding-top:10px;border-top:1px dashed rgba(138,100,40,.4);text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.16em;color:#7a5a2c;text-transform:uppercase;position:relative;z-index:2}
-
-  /* ===== JEJAK CAHAYA IZZATI ===== */
-  .l-serial{
-    margin-top:14px;
-    text-align:center;
-    font-family:'Plus Jakarta Sans',sans-serif;
-    font-size:9px;
-    font-weight:700;
-    letter-spacing:.28em;
-    color:#7a5a2c;
-    text-transform:uppercase;
-    position:relative;
-    z-index:2;
-    opacity:.85;
-  }
-  .l-motif{
-    margin-top:6px;
-    text-align:center;
+  .story{
     font-family:'Cormorant Garamond',serif;
-    font-style:italic;
-    font-size:13px;
-    color:#6b3f10;
-    position:relative;
-    z-index:2;
-    letter-spacing:.02em;
+    font-size:17px;line-height:1.8;color:#e9dfc8;
   }
-  .about-link{
-    display:block;
-    text-align:center;
-    margin-top:10px;
-    font-family:'Plus Jakarta Sans',sans-serif;
-    font-size:9px;
-    font-weight:700;
-    color:#7a5a2c;
-    text-decoration:none;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    position:relative;
-    z-index:2;
-    border-top:1px dashed rgba(138,100,40,.35);
-    padding-top:10px;
-  }
-  .about-link:hover{ color:#5a360c; }
+  .story p{margin-bottom:14px}
+  .story strong{color:var(--gold-bright);font-weight:700}
 
-  .easter-msg{
-    position:fixed;
-    left:50%;
-    bottom:34px;
-    transform:translateX(-50%) translateY(20px);
-    font-family:'Cormorant Garamond',serif;
+  .quote{
+    margin:18px 0;
+    padding:14px 16px;
+    border-left:2px solid var(--gold);
+    background:rgba(216,178,106,.08);
+    border-radius:0 10px 10px 0;
     font-style:italic;
-    font-size:14px;
     color:var(--gold-bright);
-    text-shadow:0 0 14px rgba(246,223,164,.75);
-    padding:10px 20px;
-    border-radius:20px;
-    background:rgba(11,15,25,.88);
-    border:1px solid var(--gold-line);
-    white-space:nowrap;
-    opacity:0;
-    pointer-events:none;
-    transition:opacity .7s ease, transform .7s ease;
-    z-index:300;
-    letter-spacing:.02em;
-    box-shadow:0 8px 24px rgba(0,0,0,.6);
-  }
-  .easter-msg.show{ opacity:1; transform:translateX(-50%) translateY(0); }
-
-  /* ===== TANDA KAPSUL MASA TELAH TIBA ===== */
-  #timeGate.arrived{
-    border-color:var(--gold-bright);
-    background:linear-gradient(165deg, rgba(25,34,54,.96), rgba(14,18,28,.96));
-    box-shadow:0 0 24px rgba(246,223,164,.25), inset 0 0 18px rgba(216,178,106,.15);
-  }
-   #timeGate.arrived #timeHeading {
-    color: var(--gold-bright);
-    letter-spacing: .16em;
-    font-size: 12px;
-  }
-  #timeGate.arrived .countdown{
     font-size:17px;
-    letter-spacing:.04em;
-    color:var(--gold-bright);
-    text-shadow:0 0 12px rgba(246,223,164,.45);
+    line-height:1.65;
   }
-  #timeGate.arrived .gate-note{
+
+  .meaning-grid{
+    display:flex;flex-direction:column;gap:10px;margin:14px 0;
+  }
+  .meaning-item{
+    background:rgba(9,13,22,.85);
+    border:1px dashed var(--gold-line);
+    border-radius:12px;
+    padding:12px 14px;
+  }
+  .meaning-item b{
     display:block;
-    margin-top:8px;
+    font-family:'Cinzel Decorative',serif;
+    font-size:13px;color:var(--gold-bright);margin-bottom:4px;letter-spacing:.05em;
+  }
+  .meaning-item span{
+    font-size:13px;color:var(--muted);line-height:1.5;
   }
 
-  #letterPaper .mini-link{color:#6b3f10;font-weight:700;position:relative;z-index:2}
-  #letterPaper .btn.ghost{background:rgba(107,63,16,.08);border-color:rgba(107,63,16,.45);color:#5a360c;position:relative;z-index:2}
-  #letterPaper .btn.danger{position:relative;z-index:2}
+  .philosophy-box{
+    background:rgba(9,13,22,.7);
+    border:1px solid rgba(216,178,106,.25);
+    border-radius:12px;
+    padding:16px;
+    margin:14px 0;
+    font-family:'Cormorant Garamond',serif;
+    font-size:16.5px;
+    line-height:1.75;
+    color:#e9dfc8;
+  }
+  .philosophy-box b{
+    color:var(--gold-bright);
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:6px;
+  }
 
-  /* ===== SKROL DIRAJA DIGULUNG + RIBEN EMAS ===== */
-  .envelope{width:118px !important;height:238px !important;margin:22px auto 28px !important;border-radius:16px !important}
-  .env-back{
-    inset:0 !important;border-radius:16px !important;border:2px solid #8a6428 !important;
+  .founder-warkah{
+    margin-top:18px;
+    padding:18px 16px;
+    border-radius:12px;
     background:
-      repeating-linear-gradient(0deg, rgba(120,80,30,.12) 0 2px, transparent 2px 9px),
-      linear-gradient(90deg,#8a6428 0%,#cfa866 12%,#fbf0d6 32%,#fff8e7 50%,#fbf0d6 68%,#cfa866 88%,#8a6428 100%) !important;
-    box-shadow:0 22px 45px rgba(0,0,0,.82),0 0 22px rgba(216,178,106,.28),inset 0 0 18px rgba(110,70,20,.45) !important;
+      repeating-linear-gradient(90deg, rgba(120,80,30,.05) 0 1px, transparent 1px 5px),
+      linear-gradient(180deg,#d9b97a 0%,#f7ead0 20%,#efdcb8 80%,#cfa966 100%);
+    color:#2a1a08;
+    font-family:'Cormorant Garamond',serif;
+    border:1.5px solid #8a6428;
+    box-shadow:inset 0 0 26px rgba(110,70,20,.28);
+    position:relative;
   }
-  .envelope::before,.envelope::after{
-    content:"" !important;position:absolute !important;left:-12px !important;right:-12px !important;height:18px !important;border-radius:9px !important;
-    background:linear-gradient(180deg,#3d2509 0%,#8a5f24 25%,#f6dfa4 50%,#8a5f24 75%,#2b1808 100%) !important;
-    box-shadow:0 4px 10px rgba(0,0,0,.65),inset 0 1px 2px rgba(255,245,210,.7) !important;
-    z-index:6 !important;transform:none !important;font-size:0 !important;
+  .founder-warkah .fw-label{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:9px;font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:#7a4f16;text-align:center;
+    margin-bottom:10px;
   }
-  .envelope::before{top:-9px !important}
-  .envelope::after{bottom:-9px !important}
-  .env-peek{display:none !important}
-  .env-pocket::before,.env-pocket::after{display:none !important}
-  .env-flap{
-    top:50% !important;left:-6px !important;right:-6px !important;height:28px !important;
-    transform:translateY(-50%) !important;clip-path:none !important;border-radius:4px !important;
-    background:linear-gradient(180deg,#6b4418 0%,#d8b26a 30%,#fff0c4 50%,#d8b26a 70%,#6b4418 100%) !important;
-    border:1px solid #8a6428 !important;box-shadow:0 4px 12px rgba(0,0,0,.6) !important;
-    z-index:4 !important;transition:opacity .6s ease, transform .9s ease !important;
+  .founder-warkah p{
+    font-size:16px;line-height:1.7;margin-bottom:10px;font-weight:600;
   }
-  .env-flap::before,.env-flap::after{
-    content:"";position:absolute;top:100%;width:12px;height:34px;
-    background:linear-gradient(180deg,#d8b26a,#8a6428);
-    clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);z-index:4;opacity:.9;
+  .founder-warkah .fw-sign{
+    text-align:right;font-style:italic;font-weight:700;color:#6b3f10;margin-top:8px;
   }
-  .env-flap::before{left:calc(50% - 18px);transform:rotate(12deg);transform-origin:top}
-  .env-flap::after{left:calc(50% + 6px);transform:rotate(-12deg);transform-origin:top}
-  .env-seal{top:78px !important;width:84px !important;height:84px !important}
-  .envelope.seal-open .env-flap{transform:translateY(-50%) scaleX(1.25) !important;opacity:0 !important}
-  .envelope.seal-open .env-back{transform:scaleX(1.15) !important;transition:transform .9s ease !important}
-  .envelope.open .env-flap{opacity:0 !important}
-  .envelope.open .env-back{transform:scaleX(1.3) scaleY(.85) !important;transition:transform .9s ease, opacity .9s ease !important}
 
-  #backBtn{margin-top:22px !important}
+  .signature{
+    margin-top:22px;
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:16px;
+    color:var(--gold-bright);
+  }
+  .signature small{
+    display:block;
+    margin-top:6px;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-style:normal;
+    font-size:9px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
 
-  @media print{
-    body{background:#fff}
-    #fxCanvas,#nightSky,#pinGate,#backBtn,#toggleMusicBtn,#burnBtn,#saveLetterBtn,#closeScrollBtn,
-    #orderLink,#orderHint,.paper-seal,.l-footer,.scroll-mist,.burn-front,.about-link,.easter-msg{display:none !important}
-    #letterPaper{box-shadow:none;margin:0;border-radius:0}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+  .btn{
+    display:block;width:100%;padding:14px;text-align:center;text-decoration:none;
+    border:1px solid var(--gold-bright);border-radius:10px;
+    background:linear-gradient(135deg,#e6c47e 0%,#b8893d 60%,#966a25 100%);
+    color:#140e05;font-weight:700;font-size:13.5px;cursor:pointer;transition:transform .15s;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{
+    background:rgba(216,178,106,.06);
+    border:1px solid var(--gold-line);
+    color:var(--gold-bright);
   }
 </style>
 </head>
 <body>
-  <canvas id="fxCanvas"></canvas>
-  <div id="nightSky" aria-hidden="true"></div>
-  
-  <!-- SKRIN PIN PENJUAL -->
-  <div id="pinGate">
-    <div class="lock-icon">🔐</div>
-    <h2>Studio Cahaya Izzati</h2>
-    <p>Masukkan PIN Rahsia untuk membuka bilik penyusunan warkah.</p>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
-    <button class="btn" id="unlockPinBtn">✦ Buka Studio</button>
-    <p id="pinError">PIN kurang tepat...</p>
+<div class="card">
+  <span class="corner tl"></span>
+  <span class="corner tr"></span>
+  <span class="corner bl"></span>
+  <span class="corner br"></span>
+
+  <div class="brand-top">
+    <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#d8b26a" stroke-width="3"/>
+      <path d="M58,22 A30,30 0 1,0 76,68 A23,23 0 1,1 58,22 Z" fill="#d8b26a"/>
+      <circle cx="68" cy="34" r="4" fill="#f6dfa4"/>
+    </svg>
+    <div class="kicker">NUR NONA · CAHAYA IZZATI</div>
   </div>
-  
-  <!-- 1. PANEL PENJUAL (NUR NONA) -->
-  <div class="card" id="writerCard" style="display:none">
-    <div class="brand-top">
-      <svg width="26" height="26" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="46" fill="none" stroke="#d8b26a" stroke-width="3" />
-        <path d="M58,22 A30,30 0 1,0 76,68 A23,23 0 1,1 58,22 Z" fill="#d8b26a" />
-        <circle cx="68" cy="34" r="4" fill="#f6dfa4" />
-      </svg>
-      <div class="kicker">NUR NONA · CAHAYA IZZATI</div>
-    </div>
-    <h1>Titipkan Sampul Rahsia</h1>
-    <p class="sub">Isi butiran pelanggan untuk menjana Kod QR eksklusif sedia dicetak atau dihantar.</p>
-    
-    <div class="magic-box" style="border-style:solid;background:rgba(216,178,106,.08)">
-      <div class="magic-label"><span>⚡ Tampal Kod Tempahan Pelanggan</span></div>
-      <input id="pasteOrder" placeholder="Tampal kod #o=... dari WhatsApp di sini" style="margin-bottom:8px">
-      <button type="button" class="btn" id="cookOrderBtn" style="padding:10px">🔥 Masak Terus Jadi Kod QR</button>
-    </div>
-    
-    <select id="type">
-      <option value="Warkah Isi Hati">💌 Ucapan Kasih / Hari Jadi (Tandatangan Emas)</option>
-      <option value="Warkah Permohonan Maaf">🕊️ Ucapan Maaf / Rindu (Kunci Teka-Teki)</option>
-      <option value="Warkah Penghargaan">✨ Ucapan Terima Kasih / Kapsul Masa</option>
-      <option value="Warkah Perpisahan">🍂 Ucapan Perpisahan (Bakar Selepas Baca)</option>
-    </select>
-    
-    <div class="magic-box" id="magicBox">
-      <div id="opt-hati">
-        <div class="magic-label">
-          <span>✍️ Lakarkan Tandatangan Emas</span>
-          <button type="button" class="mini-link" id="clearSigBtn">Padam</button>
-        </div>
-        <canvas id="sigPad" width="330" height="90"></canvas>
+
+  <h1>Kenali Cahaya Izzati</h1>
+  <p class="tagline">Daripada gelap, terbit cahaya. Daripada diam, terbit doa.</p>
+
+  <div class="story">
+    <p>Setiap warkah yang dimeterai di sini bukan sekadar kertas dan dakwat digital. Ia datang dari satu nama yang dibawa dengan doa — <strong>Nurul Izzati</strong>.</p>
+
+    <div class="meaning-grid">
+      <div class="meaning-item">
+        <b>NUR</b>
+        <span>Cahaya — yang menerangi, menunjuk jalan, dan tidak pernah memaksa.</span>
       </div>
-      
-      <div id="opt-maaf" style="display:none">
-        <div class="magic-label">🔐 Kunci Soalan Rahsia (Pilihan)</div>
-        <input id="qText" placeholder="Soalan (Cth: Makanan kegemaran kita?)" style="margin-bottom:8px">
-        <input id="qAns" placeholder="Jawapan tepat (Cth: Mee Rebus)" style="margin-bottom:8px">
-        <input id="qHint" maxlength="80" placeholder="💡 Petunjuk (Pilihan — Cth: Makanan berkuah)" style="margin-bottom:0">
+      <div class="meaning-item">
+        <b>IZZATI</b>
+        <span>Kemuliaan dan kehormatan — harga diri yang dijaga dengan lembut.</span>
       </div>
-      
-      <div id="opt-hargai" style="display:none">
-        <div class="magic-label">⏳ Kapsul Masa (Pilihan)</div>
-        <input type="datetime-local" id="unlockTime" style="margin-bottom:8px">
-        <input id="unlockNote" maxlength="100" placeholder="Ucapan kejutan bila kapsul dibuka (Pilihan)" style="margin-bottom:0">
+      <div class="meaning-item">
+        <b>NUR NONA</b>
+        <span>Nama pena kecil untuk menjaga rahsia, sementara cahayanya tetap milik Tuannya.</span>
       </div>
-      
-      <div id="opt-pisah" style="display:none">
-        <div class="magic-label">🔥 Mod Warkah Terbakar</div>
-        <p style="line-height:1.45">Penerima boleh menekan butang <b>"Bakar Warkah"</b> selepas membaca—surat akan hangus menjadi abu dan dikunci selamanya.</p>
-      </div>
-    </div>
-    
-    <input id="from" placeholder="Daripada (Contoh: Nona)">
-    <input id="to" placeholder="Untuk Siapa (Contoh: Sahabatku)">
-    <textarea id="msg" maxlength="380" placeholder="Tulis ucapan rahsia pelanggan di sini..."></textarea>
-    <div class="char-count"><span id="charNum">0</span> / 380 aksara (Optimum untuk QR tajam)</div>
-    
-    <button class="btn" id="createBtn">✦ Meterai Sampul & Jana QR</button>
-    
-    <div id="qrResult">
-      <canvas id="qrCanvas"></canvas>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:8px">Kod QR siap untuk diimbas oleh penerima!</p>
-      <button class="btn" id="downloadQrBtn">⬇️ Muat Turun Gambar QR (PNG)</button>
-      <button class="btn ghost" id="previewSealBtn">👁️ Uji Animasi Buka Sampul</button>
     </div>
   </div>
-  
-  <!-- 2. PENTAS ANIMASI SAMPUL & KERTAS SURAT -->
-  <div id="readerStage">
-    <div id="envWrapper">
-      <div class="kicker">WARKAH BERMETERAI</div>
-      <h2 id="envToText" style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:500;margin-top:4px">Untukmu</h2>
-      
-      <div class="envelope" id="envelopeBox" role="button" tabindex="0" aria-label="Tekan dan tahan mohor untuk membuka warkah">
-        <div class="env-back"></div>
-        <div class="env-peek">
-          <div class="l-type" style="margin-top:6px">Warkah Rahsia · Cahaya Izzati</div>
-          <div id="peekTitle" style="font-size:19px;font-weight:600;margin-top:6px">Warkah Isi Hati</div>
-        </div>
-        <div class="env-pocket"></div>
-        <div class="env-flap"></div>
-        
-        <div class="env-seal" id="sealIcon">
-          <svg class="hold-ring" viewBox="0 0 100 100" aria-hidden="true">
-            <circle class="ring-bg" cx="50" cy="50" r="46" />
-            <circle class="ring-fg" cx="50" cy="50" r="46" />
-          </svg>
-          
-          <svg width="84" height="84" viewBox="0 0 200 200">
-            <defs>
-              <radialGradient id="waxGrad" cx="40%" cy="35%" r="65%">
-                <stop offset="0%" stop-color="#9e2a25" />
-                <stop offset="70%" stop-color="#6e1714" />
-                <stop offset="100%" stop-color="#4a0d0b" />
-              </radialGradient>
-              <path id="sealArc" d="M 38,100 A 62,62 0 1,1 162,100" />
-            </defs>
-            <path d="M100,12 C122,10 138,24 156,34 C174,44 188,64 186,88 C184,108 192,126 180,146 C168,166 146,174 126,184 C106,194 84,190 64,180 C44,170 24,158 18,136 C12,114 16,92 22,70 C28,48 44,32 64,22 C78,15 88,13 100,12 Z" fill="url(#waxGrad)" stroke="#3d0908" stroke-width="3" />
-            <circle cx="100" cy="100" r="70" fill="none" stroke="#cfa866" stroke-width="1.5" stroke-opacity=".5" />
-            <circle cx="100" cy="100" r="65" fill="none" stroke="#f4e3c1" stroke-width="1.5" stroke-dasharray="3 4" />
-            <text font-family="'Plus Jakarta Sans',sans-serif" font-size="11.5" font-weight="600" fill="#f4e3c1" letter-spacing="2.2">
-              <textPath href="#sealArc" startOffset="50%" text-anchor="middle">NUR NONA • IZZATI</textPath>
-            </text>
-            <circle cx="100" cy="100" r="42" fill="none" stroke="#cfa866" stroke-width="2.5" />
-            <circle cx="100" cy="100" r="37" fill="none" stroke="#cfa866" stroke-width="1" />
-            <rect x="74" y="86" width="52" height="28" rx="14" fill="#591210" stroke="#cfa866" stroke-width="2.2" />
-            <text x="100" y="106" text-anchor="middle" font-family="'Plus Jakarta Sans',sans-serif" font-size="18" font-weight="700" fill="#f9ebd2" letter-spacing="1.5">NN</text>
-          </svg>
-        </div>
-      </div>
-      
-      <p id="sealHint" style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)">Tekan & tahan mohor untuk membuka</p>
-      
-      <div class="gate-box" id="riddleGate" style="display:none">
-        <p style="font-size:12px;color:var(--gold);margin-bottom:6px">🔐 Jawab soalan rahsia untuk memecahkan mohor:</p>
-        <p id="gateQuestion" style="font-size:14px;font-weight:600;margin-bottom:6px"></p>
-        <p id="gateHint" style="font-size:12px;color:var(--gold-bright);font-style:italic;margin-bottom:10px;display:none"></p>
-        <input id="gateInput" placeholder="Taip jawapan di sini..." style="margin-bottom:8px">
-        <button class="btn" id="unlockRiddleBtn">Buka Mohor</button>
-        <p class="gate-note" id="riddleNote"></p>
-      </div>
-      
-      <div class="gate-box" id="timeGate" style="display:none">
-        <p id="timeHeading" style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">⏳ Kapsul Masa Terkunci Sehingga</p>
-        <div class="countdown" id="countdownText">00h : 00j : 00m : 00s</div>
-        <p class="gate-note" id="timeNote"></p>
-      </div>
+
+  <div class="section-title">☽ Bahasa Diam</div>
+  <div class="story">
+    <p>Ada manusia yang hatinya terlalu penuh, tetapi lidahnya terkunci. Bukan kerana tidak peduli, tetapi kerana kata-kata terasa terlalu cepat untuk sesuatu yang terlalu dalam.</p>
+    <div class="quote">
+      “Jangan ditanya termenung itu isinya apa, jika bahasa diam itu sendiri tidak difahami.”
     </div>
-    
-    <!-- KERTAS SKROL MISTIK -->
-    <div id="letterPaper">
-      <div class="scroll-mist"></div>
-      <span class="theme-motif" id="themeMotif" aria-hidden="true"></span>
-      
-      <span class="scroll-corner tl"></span>
-      <span class="scroll-corner tr"></span>
-      <span class="scroll-corner bl"></span>
-      <span class="scroll-corner br"></span>
-      
-      <div class="paper-seal">
-        <svg width="30" height="30" viewBox="0 0 100 100">
-          <path d="M50,8 A42,42 0 1,0 92,50 A34,34 0 1,1 50,8 Z" fill="#d8b26a" />
-          <circle cx="66" cy="34" r="5" fill="#f6dfa4" />
-          <path d="M20,72 Q30,64 40,72 T60,72" fill="none" stroke="#d8b26a" stroke-width="2.5" stroke-linecap="round" />
-        </svg>
-      </div>
-      
-      <div class="l-type" id="outType">Warkah Isi Hati</div>
-      <div class="l-to" id="outTo">Buat insan yang dimuliakan,</div>
-      <div class="l-body" id="outMsg"></div>
-      <p class="surprise-note" id="surpriseNote"></p>
-      
-      <button class="mini-link" id="toggleMusicBtn" type="button" aria-pressed="true" style="display:none;margin-top:12px">🔊 Matikan muzik</button>
-      <a class="btn order-link" id="orderLink" href="index.html" target="_blank" rel="noopener noreferrer" style="display:none">🪶 Hantar Warkah Balas</a>
-      <p id="orderHint">✦ Bukan sekadar baca — titipkan balasan rahsiamu pula ✦</p>
-      
-      <div class="l-sig-wrap" id="sigDisplayWrap" style="display:none">
-        <span id="signaturePen" aria-hidden="true">🪶</span>
-        <svg id="outSig" viewBox="0 0 330 90"></svg>
-      </div>
-      
-      <div class="l-from" id="outFrom">— Nona</div>
-      
-      <!-- JEJAK CAHAYA IZZATI -->
-      <div class="l-serial" id="outSerial">CI-2026-0001</div>
-      <div class="l-motif">Setiap warkah, satu doa.</div>
-      <div class="l-footer">Dimeterai oleh Nur Nona · Cahaya Izzati</div>
-      <a class="about-link" href="tentang.html" target="_blank" rel="noopener">✦ Kenali Cahaya Izzati</a>
-      
-      <button class="btn danger" id="burnBtn" style="display:none">🔥 Bakar Warkah Ini Selepas Dibaca</button>
-      <button class="btn ghost" id="saveLetterBtn" style="display:none;margin-top:10px">💾 Simpan sebagai Kenangan</button>
-      <button class="btn ghost" id="closeScrollBtn" style="display:none;margin-top:10px">📜 Gulung & Tutup Warkah</button>
-      
-      <div class="scroll-roller-bottom"></div>
-    </div>
-    
-    <div id="burnedScreen" style="display:none;padding:40px 20px">
-      <div style="font-size:42px;margin-bottom:10px">⚱️</div>
-      <h2 style="font-family:'Cinzel Decorative','Cormorant Garamond',serif;font-size:24px;color:var(--gold);margin-bottom:8px">Warkah Telah Menjadi Abu</h2>
-      <p style="font-size:13px;color:var(--muted);line-height:1.6">Segala bait kata dalam sampul ini telah musnah dan dikunci selamanya.</p>
-    </div>
-    
-    <button class="btn ghost" id="backBtn" style="display:none;margin-top:18px">← Kembali ke Studio</button>
+    <p>Warkah Rahsia dilahirkan untuk mereka yang sukar bersuara. Yang lebih tenang menulis daripada bercakap. Yang menyimpan rasa bersalah sendirian kerana takut menyakiti.</p>
   </div>
+
+  <div class="section-title">☾ Falsafah Api & Air</div>
+  <div class="philosophy-box">
+    <b>Api · Air · Pedang</b>
+    Api itu ego, rasa ingin tahu, dan luka yang membakar. Air itu ketenangan dan air mata yang meredakan.
+    <br><br>
+    Pedang yang baik tidak ditempa daripada api sahaja, atau air sahaja — tetapi daripada <strong>api dan air bersama-sama</strong>.
+  </div>
+  <div class="story">
+    <p>Kerana itu setiap skrol diikat dengan riben emas, cop mohor lilin merah, dan api yang menyala perlahan dari bawah — bukan untuk menakutkan, tetapi untuk mengingatkan bahawa setiap luka yang dibakar akan menjadi abu, dan setiap abu boleh menyuburkan cahaya baru.</p>
+  </div>
+
+  <div class="section-title">✦ Warkah Pengasas</div>
+  <div class="founder-warkah">
+    <div class="fw-label">Kapsul Masa · Untuk Diri & Sesiapa Yang Membaca</div>
+    <p>Kepada kau yang sedang membaca ini — sama ada kau pencipta di sebalik Cahaya Izzati, atau penerima warkah yang tersesat sampai ke sini:</p>
+    <p>Maafkan dirimu yang masih belajar. Maafkan bahasa diam yang kadang tidak difahami. Kau tidak perlu sempurna untuk layak membawa cahaya.</p>
+    <p>Jangan mudah goyah pada sindiran. Redakan api dengan air ketenangan. Teruskan melangkah walaupun langkahmu perlahan.</p>
+    <p>Semoga kau sentiasa <strong>sihat, kaya raya, dan bahagia</strong> — di luar dan di dalam.</p>
+    <div class="fw-sign">— Nur Nona · Cahaya Izzati 🕯️</div>
+  </div>
+
+  <div class="divider">☽ ✦ ☾</div>
   
-  <!-- Bekas mesej easter egg -->
-  <div class="easter-msg" id="easterMsg" aria-live="polite"></div>
-  <script>
-const $ = id => document.getElementById(id);
-
-// 🔐 PIN & kunci rahsia (PIN sebenar = 2000, disembunyikan)
-const SELLER_PIN = String.fromCharCode(50, 48, 48, 48);
-const SECRET_KEY = "NUR_NONA_RAHSIA_2000";
-
-let currentUrl = "", currentData = {}, sigStrokes = [], timerInterval = null;
-let audioContext = null, musicGain = null, musicInterval = null, typewriterInterval = null;
-let burnFxInterval = null;
-let musicEnabled = true;
-let pad, pctx, drawing = false, curStroke = [];
-let sellerUnlocked = false;
-
-let holdRAF = null, holdStart = 0, isHolding = false, holdCompleted = false;
-const HOLD_DURATION = 1200;
-const RING_CIRCUMFERENCE = 289;
-
-// --- DECODE KOD TEMPAHAN (#o=) ---
-function xorCipher(str, key) {
-  let out = "";
-  for (let i = 0; i < str.length; i++) {
-    out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
-  }
-  return out;
-}
-
-function decodeOrder(code) {
-  let b64 = code.replace(/-/g, "+").replace(/_/g, "/");
-  while (b64.length % 4) b64 += "=";
-
-  let xored;
-  try {
-    xored = atob(b64);
-  } catch {
-    return null;
-  }
-
-  const keysToTry = [SECRET_KEY, "NUR_NONA_RAHSIA_0617"];
-  for (const k of keysToTry) {
-    try {
-      const rev = xorCipher(xored, k);
-      const compressed = rev.split("").reverse().join("");
-      const parsed = JSON.parse(LZString.decompressFromEncodedURIComponent(compressed));
-      if (parsed && parsed.m) return parsed;
-    } catch {}
-  }
-  return null;
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-
-  if (typeof LZString === "undefined" || typeof QRious === "undefined") {
-    alert("Pustaka QR/LZString gagal dimuat. Semak sambungan internet.");
-    return;
-  }
-
-  // Matikan kesan belakang yang tak digunakan
-  const fx = $("fxCanvas");
-  if (fx) {
-    fx.getContext("2d").clearRect(0, 0, fx.width, fx.height);
-    fx.classList.remove("active");
-    fx.style.display = "none";
-  }
-  const sky = $("nightSky");
-  if (sky) {
-    sky.innerHTML = "";
-    sky.classList.remove("active");
-    sky.style.display = "none";
-  }
-
-  // --- PIN GATE ---
-  function tryUnlockStudio() {
-    const val = ($("pinInput").value || "").trim();
-    if (val === SELLER_PIN) {
-      sellerUnlocked = true;
-      $("pinGate").style.display = "none";
-      $("writerCard").style.display = "block";
-      $("pinError").style.display = "none";
-      $("pinInput").value = "";
-    } else {
-      $("pinError").style.display = "block";
-      $("pinGate").classList.remove("shake-pin");
-      void $("pinGate").offsetWidth;
-      $("pinGate").classList.add("shake-pin");
-    }
-  }
-
-  $("unlockPinBtn").onclick = tryUnlockStudio;
-  $("pinInput").addEventListener("keydown", e => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      tryUnlockStudio();
-    }
-  });
-
-  // Kalau buka terus dengan #w= (QR penerima) → terus reader tanpa PIN
-  if (location.hash.startsWith("#w=")) {
-    try {
-      const d = JSON.parse(LZString.decompressFromEncodedURIComponent(location.hash.slice(3)));
-      if (d) {
-        $("pinGate").style.display = "none";
-        $("writerCard").style.display = "none";
-        openReaderStage(d, false);
-        return;
-      }
-    } catch {}
-  }
-
-  // --- 1. PENGIRA AKSARA & PILIHAN KATEGORI ---
-  $("msg").oninput = () => $("charNum").textContent = $("msg").value.length;
-
-  $("type").onchange = () => {
-    const v = $("type").value;
-    $("opt-hati").style.display = v === "Warkah Isi Hati" ? "block" : "none";
-    $("opt-maaf").style.display = v === "Warkah Permohonan Maaf" ? "block" : "none";
-    $("opt-hargai").style.display = v === "Warkah Penghargaan" ? "block" : "none";
-    $("opt-pisah").style.display = v === "Warkah Perpisahan" ? "block" : "none";
-    if (v !== "Warkah Isi Hati" && pctx) {
-      pctx.clearRect(0, 0, pad.width, pad.height);
-      sigStrokes = [];
-    }
-  };
-
-  // --- 2. PAD TANDATANGAN EMAS ---
-  pad = $("sigPad");
-  pctx = pad.getContext("2d");
-  pctx.strokeStyle = "#d8b26a"; pctx.lineWidth = 2.5; pctx.lineCap = "round";
-
-  function getPos(e) {
-    const r = pad.getBoundingClientRect();
-    const t = e.touches ? e.touches[0] : e;
-    return [
-      Math.round((t.clientX - r.left) * (pad.width / r.width)),
-      Math.round((t.clientY - r.top) * (pad.height / r.height))
-    ];
-  }
-  pad.onpointerdown = e => {
-    drawing = true; const [x, y] = getPos(e);
-    curStroke = [[x, y]]; pctx.beginPath(); pctx.moveTo(x, y);
-  };
-  pad.onpointermove = e => {
-    if (!drawing) return;
-    const [x, y] = getPos(e);
-    if (curStroke.length > 0) {
-      const [lx, ly] = curStroke[curStroke.length - 1];
-      if (Math.hypot(x - lx, y - ly) < 4) return;
-    }
-    curStroke.push([x, y]); pctx.lineTo(x, y); pctx.stroke();
-  };
-  window.onpointerup = () => {
-    if (drawing && curStroke.length > 1) sigStrokes.push(curStroke);
-    drawing = false;
-  };
-  $("clearSigBtn").onclick = () => {
-    pctx.clearRect(0, 0, pad.width, pad.height); sigStrokes = [];
-  };
-
-  // --- 3. BUNYI & MUZIK ---
-  function getAudioContext() {
-    if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    return audioContext;
-  }
-
-  function playMelody(ctx, startAt = ctx.currentTime, destination = ctx.destination, volume = 0.2) {
-    [523.25, 659.25, 783.99, 987.77, 880, 783.99, 659.25, 523.25].forEach((frequency, i) => {
-      const t = startAt + i * 0.38;
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(frequency, t);
-      g.gain.setValueAtTime(0.001, t);
-      g.gain.linearRampToValueAtTime(volume, t + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
-      o.connect(g); g.connect(destination); o.start(t); o.stop(t + 1.25);
-    });
-  }
-
-  function startMusicLoop() {
-    stopMusicLoop();
-    const ctx = getAudioContext();
-    if (ctx.state === "suspended") ctx.resume().catch(() => {});
-    const gain = ctx.createGain();
-    gain.gain.value = 1.0;
-    gain.connect(ctx.destination);
-    musicGain = gain;
-    playMelody(ctx, ctx.currentTime + 1.05, gain, 0.18);
-    musicInterval = setInterval(() => playMelody(ctx, ctx.currentTime + 0.05, gain, 0.18), 4200);
-  }
-
-  function stopMusicLoop() {
-    clearInterval(musicInterval);
-    musicInterval = null;
-    if (musicGain) {
-      const gain = musicGain;
-      gain.gain.cancelScheduledValues(audioContext.currentTime);
-      gain.gain.setTargetAtTime(0, audioContext.currentTime, 0.2);
-      musicGain = null;
-      setTimeout(() => gain.disconnect(), 1000);
-    }
-  }
-
-  function playSound(mode = "open") {
-    const ctx = getAudioContext();
-    if (ctx.state === "suspended") ctx.resume().catch(() => {});
-    if (mode === "crack") {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sawtooth";
-      o.frequency.setValueAtTime(220, ctx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(55, ctx.currentTime + 0.18);
-      g.gain.setValueAtTime(0.95, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
-      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.22);
-    } else if (mode === "burn") {
-      const buf = ctx.createBuffer(1, ctx.sampleRate * 3.6, ctx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < data.length; i++) {
-        const decay = Math.exp(-i / (ctx.sampleRate * 2.2));
-        const crackle = Math.random() < 0.002 ? (Math.random() * 2 - 1) * 3 : 0;
-        data[i] = ((Math.random() * 2 - 1) + crackle) * decay;
-      }
-      const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      f.type = "lowpass"; f.frequency.setValueAtTime(1400, ctx.currentTime);
-      f.frequency.exponentialRampToValueAtTime(350, ctx.currentTime + 3.2);
-      g.gain.setValueAtTime(0.9, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 3.5);
-      src.buffer = buf; src.connect(f); f.connect(g); g.connect(ctx.destination);
-      src.start();
-    } else if (mode === "tear") {
-      const buf = ctx.createBuffer(1, ctx.sampleRate * 0.14, ctx.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
-      const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      f.type = "bandpass"; f.frequency.value = 1350 + Math.random() * 450; g.gain.value = 0.24;
-      src.buffer = buf; src.connect(f); f.connect(g); g.connect(ctx.destination); src.start();
-    } else if (mode === "gong") {
-      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sine"; o.frequency.setValueAtTime(110, ctx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(65, ctx.currentTime + 2.2);
-      o2.type = "triangle"; o2.frequency.setValueAtTime(220, ctx.currentTime);
-      o2.frequency.exponentialRampToValueAtTime(130, ctx.currentTime + 1.8);
-      g.gain.setValueAtTime(0.001, ctx.currentTime);
-      g.gain.linearRampToValueAtTime(0.55, ctx.currentTime + 0.05);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 2.4);
-      o.connect(g); o2.connect(g); g.connect(ctx.destination);
-      o.start(); o2.start(); o.stop(ctx.currentTime + 2.5); o2.stop(ctx.currentTime + 2.5);
-    } else if (mode === "kecapi") {
-      [392, 440, 523.25, 587.33, 659.25].forEach((f, i) => {
-        const t = ctx.currentTime + i * 0.09;
-        const o = ctx.createOscillator(), g = ctx.createGain();
-        o.type = "triangle"; o.frequency.setValueAtTime(f, t);
-        g.gain.setValueAtTime(0.001, t);
-        g.gain.linearRampToValueAtTime(0.22, t + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
-        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.95);
-      });
-    } else {
-      playMelody(ctx);
-    }
-  }
-
-  function startParticles() {}
-
-  // --- 4. NOMBOR SIRI CAHAYA IZZATI (KEKAL IKUT ID WARKAH) ---
-  function getOrCreateSerial(data) {
-    const year = new Date().getFullYear();
-    const key = data && data.id ? `ci_serial_${data.id}` : null;
-
-    if (key) {
-      try {
-        const existing = localStorage.getItem(key);
-        if (existing) return existing;
-      } catch(e) {}
-    }
-
-    let counter = 0;
-    try {
-      counter = parseInt(localStorage.getItem("ci_serial_counter") || "0", 10) || 0;
-    } catch(e) { counter = 0; }
-    counter += 1;
-    try { localStorage.setItem("ci_serial_counter", String(counter)); } catch(e) {}
-
-    const serial = `CI-${year}-${String(counter).padStart(4, "0")}`;
-    if (key) {
-      try { localStorage.setItem(key, serial); } catch(e) {}
-    }
-    return serial;
-  }
-
-  // --- 5. SINKRON BORANG STUDIO DENGAN KOD #o= ---
-  function syncStudioFormWithData(data) {
-    if (!data) return;
-    const typeSel = $("type");
-    if (data.t && [...typeSel.options].some(o => o.value === data.t)) {
-      typeSel.value = data.t;
-    } else {
-      typeSel.value = "Warkah Isi Hati";
-    }
-    typeSel.onchange();
-
-    $("from").value = data.f || "";
-    $("to").value = data.to || "";
-    $("msg").value = data.m || "";
-    $("charNum").textContent = $("msg").value.length;
-
-    if (data.q) $("qText").value = data.q;
-    if (data.a) $("qAns").value = data.a;
-    // ✅ BARU: sync hint
-    if (data.hint) $("qHint").value = data.hint;
-    if (data.u) $("unlockTime").value = data.u;
-    if (data.note) $("unlockNote").value = data.note;
-
-    if (pctx && pad) {
-      pctx.clearRect(0, 0, pad.width, pad.height);
-      if (data.s && data.s.length) {
-        data.s.forEach(stroke => {
-          if (!stroke || stroke.length < 2) return;
-          pctx.beginPath();
-          stroke.forEach((pt, i) => {
-            if (i === 0) pctx.moveTo(pt[0], pt[1]);
-            else pctx.lineTo(pt[0], pt[1]);
-          });
-          pctx.stroke();
-        });
-      }
-    }
-    sigStrokes = data.s ? data.s : [];
-  }
-
-  // --- 6. SKROL DIRAJA + HOLD-TO-CRACK ---
-  const envelopeElement = $("envelopeBox");
-  const envWrapper = $("envWrapper");
-  const ringFg = document.querySelector(".hold-ring .ring-fg");
-
-  function triggerEnvelopeShake() {
-    envelopeElement.classList.remove("shake");
-    void envelopeElement.offsetWidth;
-    envelopeElement.classList.add("shake");
-    setTimeout(() => envelopeElement.classList.remove("shake"), 600);
-  }
-
-  function resetTilt() {
-    envelopeElement.style.setProperty("--tilt-y", "0deg");
-    envelopeElement.style.setProperty("--tilt-x", "0deg");
-  }
-
-  function resetHoldUI() {
-    isHolding = false;
-    cancelAnimationFrame(holdRAF);
-    holdRAF = null;
-    envelopeElement.classList.remove("holding");
-    if (ringFg) ringFg.style.strokeDashoffset = RING_CIRCUMFERENCE;
-  }
-
-  function startHold(e) {
-    if (envelopeElement.classList.contains("locked")) {
-      triggerEnvelopeShake();
-      return;
-    }
-    if (envelopeElement.classList.contains("cracking") ||
-        envelopeElement.classList.contains("seal-open") ||
-        envelopeElement.classList.contains("open") ||
-        holdCompleted) return;
-
-    e.preventDefault();
-    resetTilt();
-    isHolding = true;
-    holdStart = performance.now();
-    envelopeElement.classList.add("holding");
-    if (ringFg) ringFg.style.strokeDashoffset = RING_CIRCUMFERENCE;
-
-    function step(now) {
-      if (!isHolding) return;
-      const elapsed = now - holdStart;
-      const progress = Math.min(1, elapsed / HOLD_DURATION);
-      if (ringFg) {
-        ringFg.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - progress);
-      }
-      if (progress >= 1) {
-        isHolding = false;
-        holdCompleted = true;
-        envelopeElement.classList.remove("holding");
-        if (ringFg) ringFg.style.strokeDashoffset = 0;
-        openEnvelopeFlow();
-        return;
-      }
-      holdRAF = requestAnimationFrame(step);
-    }
-    holdRAF = requestAnimationFrame(step);
-  }
-
-  function cancelHoldEarly() {
-    if (!isHolding) return;
-    const heldMs = performance.now() - holdStart;
-    resetHoldUI();
-    if (heldMs > 250 && heldMs < HOLD_DURATION - 80) {
-      triggerEnvelopeShake();
-      $("sealHint").textContent = "Tekan & tahan lebih lama untuk pecahkan mohor...";
-    }
-  }
-
-  envelopeElement.style.touchAction = "none";
-  envelopeElement.addEventListener("pointerdown", startHold);
-  window.addEventListener("pointerup", cancelHoldEarly);
-  window.addEventListener("pointercancel", cancelHoldEarly);
-  envelopeElement.addEventListener("pointerleave", () => { if (isHolding) cancelHoldEarly(); });
-
-  envWrapper.addEventListener("pointermove", e => {
-    if (e.pointerType === "touch" || isHolding) return;
-    if (envelopeElement.classList.contains("open")) return;
-    const rect = envelopeElement.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const normX = Math.max(-1, Math.min(1, (e.clientX - cx) / (rect.width / 2)));
-    const normY = Math.max(-1, Math.min(1, (e.clientY - cy) / (rect.height / 2)));
-    envelopeElement.style.setProperty("--tilt-y", (normX * 8).toFixed(1) + "deg");
-    envelopeElement.style.setProperty("--tilt-x", (-normY * 6).toFixed(1) + "deg");
-  }, { passive: true });
-
-  envWrapper.addEventListener("pointerleave", resetTilt);
-
-  function openEnvelopeFlow() {
-    if (envelopeElement.classList.contains("locked") ||
-        envelopeElement.classList.contains("cracking") ||
-        envelopeElement.classList.contains("open")) return;
-
-    resetTilt();
-    envelopeElement.classList.add("cracking");
-    playSound("crack");
-
-    for (let i = 0; i < 16; i++) {
-      const spark = document.createElement("span");
-      spark.className = "seal-spark";
-      const angle = (Math.PI * 2 * i) / 16;
-      const dist = 42 + Math.random() * 56;
-      spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-      spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
-      spark.style.left = "50%";
-      spark.style.top = "50%";
-      $("sealIcon").appendChild(spark);
-      setTimeout(() => spark.remove(), 900);
-    }
-
-    setTimeout(() => {
-      envelopeElement.classList.remove("cracking");
-      envelopeElement.classList.add("seal-open");
-      playSound("tear");
-    }, 900);
-
-    setTimeout(() => {
-      envelopeElement.classList.add("open");
-      $("sealHint").style.display = "none";
-      playSound("kecapi");
-    }, 1900);
-
-    setTimeout(() => {
-      $("envWrapper").style.display = "none";
-      playSound("gong");
-      renderLetterPaper();
-    }, 3100);
-  }
-
-  // --- 7. PASANG KUNCI TEKA-TEKI / KAPSUL MASA + TANDA TELAH TIBA ---
-    function markTimeCapsuleArrived(data) {
-    const gate = $("timeGate");
-    gate.style.display = "block";
-    gate.classList.add("arrived");
-    $("timeHeading").textContent = "✦ Kapsul ini sudah sedia ✦";
-    $("countdownText").textContent = "Kapsul ini kini terbuka untukmu";
-    const noteEl = $("timeNote");
-    if (data && data.note) {
-      noteEl.textContent = `✨ ${data.note}`;
-    } else {
-      noteEl.textContent = "Penantian sudah selesai — perlahan-lahan buka mohornya.";
-    }
-    noteEl.style.display = "block";
-  }
-
-    function applyEnvelopeLock(data) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-
-    $("riddleGate").style.display = "none";
-    $("timeGate").style.display = "none";
-    $("timeGate").classList.remove("arrived");
-    $("timeHeading").textContent = "⏳ Kapsul Masa Terkunci Sehingga";
-    $("countdownText").textContent = "00h : 00j : 00m : 00s";
-    $("timeNote").textContent = "";
-    $("timeNote").style.display = "none";
-    $("gateHint").style.display = "none";
-    $("gateHint").textContent = "";
-
-    envelopeElement.classList.remove("locked");
-    $("sealHint").style.display = "block";
-
-    if (data.q && data.a) {
-      envelopeElement.classList.add("locked");
-      $("sealHint").textContent = "Mohor dikunci dengan teka-teki";
-      $("riddleGate").style.display = "block";
-      $("gateQuestion").textContent = data.q;
-      if (data.hint) {
-        $("gateHint").textContent = `💡 Petunjuk: ${data.hint}`;
-        $("gateHint").style.display = "block";
-      }
-      $("unlockRiddleBtn").onclick = () => {
-        if ($("gateInput").value.trim().toLowerCase() === data.a.trim().toLowerCase()) {
-          envelopeElement.classList.remove("locked");
-          $("riddleGate").style.display = "none";
-          $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
-        } else {
-          triggerEnvelopeShake();
-          $("riddleNote").style.display = "block";
-          $("riddleNote").textContent = "Jawapan kurang tepat...";
-        }
-      };
-    } else if (data.u) {
-      const target = new Date(data.u).getTime();
-
-      if (target > Date.now()) {
-        envelopeElement.classList.add("locked");
-        $("sealHint").textContent = "Kapsul masa belum tiba waktunya";
-        $("timeGate").style.display = "block";
-
-        const tick = () => {
-          const diff = target - Date.now();
-          if (diff <= 0) {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            envelopeElement.classList.remove("locked");
-            markTimeCapsuleArrived(data);
-            $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
-            return;
-          }
-          const d = Math.floor(diff/86400000), h = Math.floor((diff%86400000)/3600000);
-          const m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
-          $("countdownText").textContent = `${String(d).padStart(2,"0")}h : ${String(h).padStart(2,"0")}j : ${String(m).padStart(2,"0")}m : ${String(s).padStart(2,"0")}s`;
-        };
-        tick();
-        timerInterval = setInterval(tick, 1000);
-      } else {
-        markTimeCapsuleArrived(data);
-        $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
-      }
-    } else {
-      $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
-    }
-  }
-  // --- 8. SKROL & BULU AYAM ---
-  function typeMessage(text) {
-    clearInterval(typewriterInterval);
-    const output = $("outMsg");
-    const pen = $("signaturePen");
-    const paper = $("letterPaper");
-    output.textContent = "";
-    if (pen.parentElement !== paper) paper.appendChild(pen);
-    const characters = Array.from(text);
-    let index = 0;
-    output.classList.add("typing");
-    pen.classList.add("writing");
-
-    typewriterInterval = setInterval(() => {
-      index++;
-      const typed = characters.slice(0, index).join("");
-      output.innerHTML = `${typed.replace(/&/g,"&amp;").replace(/</g,"&lt;")}<span id="penCaret"></span>`;
-      const caret = $("penCaret");
-      if (caret) {
-        const cRect = caret.getBoundingClientRect();
-        const pRect = paper.getBoundingClientRect();
-        pen.style.opacity = "1";
-        pen.style.transform = `translate(${cRect.left - pRect.left - 2}px, ${cRect.top - pRect.top - 16}px) rotate(${index % 2 === 0 ? -10 : -18}deg)`;
-      }
-      if (index >= characters.length) {
-        clearInterval(typewriterInterval);
-        typewriterInterval = null;
-        output.textContent = text;
-        output.classList.remove("typing");
-        pen.classList.remove("writing");
-        if (currentData.s && currentData.s.length > 0) {
-          $("sigDisplayWrap").style.display = "block";
-          animateSignature(currentData.s);
-        } else pen.style.opacity = "0";
-      }
-    }, 75);
-  }
-
-  function animateSignature(strokes) {
-    const svg = $("outSig"), pen = $("signaturePen"), paper = $("letterPaper");
-    if (pen.parentElement !== paper) paper.appendChild(pen);
-    svg.innerHTML = "";
-    const paths = [];
-    strokes.forEach(stroke => {
-      if (stroke.length < 2) return;
-      const path = document.createElementNS(svg.namespaceURI, "path");
-      path.setAttribute("d", stroke.map((pt, i) => `${i === 0 ? "M" : "L"}${pt[0]},${pt[1]}`).join(" "));
-      path.setAttribute("fill", "none"); path.setAttribute("stroke", "#855d21");
-      path.setAttribute("stroke-width", "3"); path.setAttribute("stroke-linecap", "round");
-      svg.appendChild(path);
-      const len = path.getTotalLength();
-      path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
-      paths.push({ path, len });
-    });
-    if (!paths.length) { pen.style.opacity = "0"; pen.classList.remove("writing"); return; }
-    let idx = 0;
-    function drawNext() {
-      if (idx >= paths.length) { pen.style.opacity = "0"; pen.classList.remove("writing"); return; }
-      const { path, len } = paths[idx];
-      const dur = Math.max(450, len * 3.5), start = performance.now();
-      pen.style.opacity = "1";
-      pen.classList.add("writing");
-      function step(now) {
-        const p = Math.min(1, (now - start) / dur);
-        path.style.strokeDashoffset = len * (1 - p);
-        const pt = path.getPointAtLength(len * p);
-        const sR = svg.getBoundingClientRect(), pR = paper.getBoundingClientRect();
-        pen.style.transform = `translate(${(sR.left - pR.left) + (pt.x/330)*sR.width - 2}px, ${(sR.top - pR.top) + (pt.y/90)*sR.height - 22}px) rotate(-12deg)`;
-        if (p < 1) requestAnimationFrame(step);
-        else { idx++; setTimeout(drawNext, 140); }
-      }
-      requestAnimationFrame(step);
-    }
-    drawNext();
-  }
-
-  // --- 9. EASTER EGG: TEKAN LAMA SKROL ---
-  let eggTimer = null, eggStartX = 0, eggStartY = 0;
-  function showEasterMsg(text) {
-    const el = $("easterMsg");
-    if (!el) return;
-    el.textContent = text;
-    el.classList.add("show");
-    clearTimeout(el._hideTimer);
-    el._hideTimer = setTimeout(() => el.classList.remove("show"), 4200);
-  }
-  const paperEl = $("letterPaper");
-  if (paperEl) {
-    paperEl.addEventListener("pointerdown", e => {
-      if (paperEl.style.display !== "block") return;
-      if (paperEl.classList.contains("burning")) return;
-      eggStartX = e.clientX;
-      eggStartY = e.clientY;
-      clearTimeout(eggTimer);
-      eggTimer = setTimeout(() => {
-        showEasterMsg("🕯️ Jika satu hari nanti kau lupa — ingatlah, cahaya ini pernah singgah.");
-      }, 1800);
-    });
-    const cancelEgg = e => {
-      if (e && e.clientX !== undefined) {
-        const dx = Math.abs(e.clientX - eggStartX);
-        const dy = Math.abs(e.clientY - eggStartY);
-        if (dx > 12 || dy > 12) { clearTimeout(eggTimer); return; }
-      }
-      clearTimeout(eggTimer);
-    };
-    paperEl.addEventListener("pointerup", cancelEgg);
-    paperEl.addEventListener("pointercancel", cancelEgg);
-    paperEl.addEventListener("pointermove", e => {
-      if (Math.abs(e.clientX - eggStartX) > 12 || Math.abs(e.clientY - eggStartY) > 12) {
-        clearTimeout(eggTimer);
-      }
-    }, { passive: true });
-  }
-
-  // --- 10. RENDER KERTAS ---
-  function renderLetterPaper() {
-    const paper = $("letterPaper");
-    paper.style.display = "block";
-    paper.className = "";
-    $("sigDisplayWrap").style.display = "none";
-    $("burnBtn").style.display = "none";
-
-    const oldFront = paper.querySelector(".burn-front");
-    if (oldFront) oldFront.remove();
-
-    const t = currentData.t || "Warkah Isi Hati";
-    $("outType").textContent = t;
-    $("outTo").textContent = currentData.to ? `Buat ${currentData.to},` : "Buat insan yang dimuliakan,";
-    $("outFrom").textContent = currentData.f ? `— ${currentData.f}` : "— Nona";
-
-    if (!currentData.serial) {
-      currentData.serial = getOrCreateSerial(currentData);
-    }
-    $("outSerial").textContent = currentData.serial;
-
-    if (t.includes("Isi Hati")) { paper.classList.add("theme-hati"); $("themeMotif").textContent = "💌"; }
-    else if (t.includes("Maaf")) { paper.classList.add("theme-maaf"); $("themeMotif").textContent = "🕊️"; }
-    else if (t.includes("Penghargaan")) { paper.classList.add("theme-hargai"); $("themeMotif").textContent = "✨"; }
-    else if (t.includes("Perpisahan")) { paper.classList.add("theme-pisah"); $("themeMotif").textContent = "🍂"; }
-
-    $("outMsg").textContent = "";
-    setTimeout(() => typeMessage(currentData.m || ""), 600);
-
-    if (currentData.note) {
-      $("surpriseNote").textContent = `✨ ${currentData.note}`;
-      $("surpriseNote").classList.add("visible");
-    } else {
-      $("surpriseNote").classList.remove("visible");
-    }
-
-    if (t.includes("Perpisahan")) $("burnBtn").style.display = "block";
-    $("saveLetterBtn").style.display = "block";
-    $("closeScrollBtn").style.display = "block";
-    $("orderLink").style.display = "block";
-    $("orderHint").style.display = "block";
-    $("toggleMusicBtn").style.display = "inline-block";
-    if (musicEnabled) startMusicLoop();
-  }
-
-  // --- 11. MUZIK, BAKAR 2.0, TUTUP & QR ---
-  $("toggleMusicBtn").onclick = () => {
-    musicEnabled = !musicEnabled;
-    $("toggleMusicBtn").textContent = musicEnabled ? "🔊 Matikan muzik" : "🔇 Hidupkan muzik";
-    musicEnabled ? startMusicLoop() : stopMusicLoop();
-  };
-
-  $("burnBtn").onclick = () => {
-    const paper = $("letterPaper");
-    if (paper.classList.contains("burning")) return;
-
-    paper.classList.add("burning");
-    playSound("burn");
-    stopMusicLoop();
-    clearInterval(typewriterInterval);
-
-    if (currentData.id) {
-      try { localStorage.setItem("burned_" + currentData.id, "1"); } catch(e) {}
-    }
-
-    let burnFront = paper.querySelector(".burn-front");
-    if (!burnFront) {
-      burnFront = document.createElement("div");
-      burnFront.className = "burn-front";
-      paper.appendChild(burnFront);
-    }
-
-    clearInterval(burnFxInterval);
-    const startTime = performance.now();
-    const duration = 3700;
-
-    burnFxInterval = setInterval(() => {
-      const elapsed = performance.now() - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      const rect = paper.getBoundingClientRect();
-      const frontY = rect.bottom - progress * rect.height;
-
-      const emberCount = Math.max(1, Math.round(4 - progress * 2));
-      for (let i = 0; i < emberCount; i++) {
-        const ember = document.createElement("span");
-        ember.className = "ember-fly";
-        const x = rect.left + Math.random() * rect.width;
-        const y = frontY + (Math.random() * 16 - 8);
-        ember.style.left = x + "px";
-        ember.style.top = y + "px";
-        ember.style.setProperty("--ex", (Math.random() * 70 - 35) + "px");
-        ember.style.setProperty("--ey", (-Math.random() * 120 - 50) + "px");
-        ember.style.setProperty("--dur", (0.7 + Math.random() * 0.8) + "s");
-        document.body.appendChild(ember);
-        setTimeout(() => ember.remove(), 1700);
-      }
-
-      if (Math.random() < 0.45 && progress < 0.95) {
-        const smoke = document.createElement("span");
-        smoke.className = "smoke-puff";
-        smoke.style.left = (rect.left + rect.width * (0.2 + Math.random() * 0.6)) + "px";
-        smoke.style.top = frontY + "px";
-        smoke.style.setProperty("--sx", (Math.random() * 50 - 25) + "px");
-        smoke.style.setProperty("--sy", (-Math.random() * 150 - 100) + "px");
-        smoke.style.setProperty("--dur", (1.5 + Math.random() * 1.0) + "s");
-        document.body.appendChild(smoke);
-        setTimeout(() => smoke.remove(), 2700);
-      }
-
-      if (progress >= 1) clearInterval(burnFxInterval);
-    }, 70);
-
-    setTimeout(() => {
-      clearInterval(burnFxInterval);
-      burnFxInterval = null;
-      paper.style.display = "none";
-      paper.classList.remove("burning");
-      const f = paper.querySelector(".burn-front");
-      if (f) f.remove();
-      $("burnedScreen").style.display = "block";
-    }, 3900);
-  };
-
-  $("saveLetterBtn").onclick = () => {
-    const paper = $("letterPaper");
-    paper.classList.add("closing");
-    setTimeout(() => {
-      paper.classList.remove("closing");
-      document.body.classList.add("printing");
-      window.print();
-      setTimeout(() => document.body.classList.remove("printing"), 500);
-    }, 1100);
-  };
-
-  $("closeScrollBtn").onclick = () => {
-    const paper = $("letterPaper");
-    playSound("tear");
-    paper.classList.add("closing");
-
-    setTimeout(() => {
-      stopMusicLoop();
-      clearInterval(typewriterInterval);
-      paper.classList.remove("closing");
-      paper.style.display = "none";
-
-      $("envWrapper").style.display = "block";
-      envelopeElement.className = "envelope";
-      resetTilt();
-      resetHoldUI();
-      holdCompleted = false;
-
-      $("envToText").textContent = currentData.to ? `Untuk ${currentData.to}` : "Untukmu";
-      $("peekTitle").textContent = currentData.t || "Warkah Isi Hati";
-
-      applyEnvelopeLock(currentData);
-      if (!envelopeElement.classList.contains("locked")) {
-        if (!$("timeGate").classList.contains("arrived")) {
-          $("sealHint").textContent = "Warkah telah digulung semula. Tekan & tahan mohor...";
-        }
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }, 1100);
-  };
-
-  function buildPayload() {
-    return {
-      id: Date.now().toString(36), t: $("type").value,
-      f: $("from").value.trim(), to: $("to").value.trim(), m: $("msg").value.trim(),
-      s: $("type").value === "Warkah Isi Hati" ? sigStrokes : [],
-      q: $("type").value === "Warkah Permohonan Maaf" ? $("qText").value.trim() : "",
-      a: $("type").value === "Warkah Permohonan Maaf" ? $("qAns").value.trim() : "",
-      // ✅ BARU: masukkan hint
-      hint: $("type").value === "Warkah Permohonan Maaf" ? $("qHint").value.trim() : "",
-      u: $("type").value === "Warkah Penghargaan" ? $("unlockTime").value : "",
-      note: $("type").value === "Warkah Penghargaan" ? $("unlockNote").value.trim() : ""
-    };
-  }
-
-  // --- QR TAJAM + AUTO-CROP + TEPAT TENGAH ---
-  function generateQRFromData(data) {
-    currentData = data;
-    const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(data));
-    const base = location.origin && location.origin !== "null"
-      ? location.origin + location.pathname
-      : "https://nurnona-warkah.vercel.app/studio.html";
-    currentUrl = `${base}#w=${compressed}`;
-
-    if (currentUrl.length > 2000) {
-      console.warn("URL terlalu panjang (" + currentUrl.length + " aksara). QR mungkin sukar diimbas.");
-    }
-
-    const qrBoxSize = 450;
-    const tempCanvas = document.createElement("canvas");
-    new QRious({
-      element: tempCanvas,
-      value: currentUrl,
-      size: qrBoxSize,
-      level: "M",
-      foreground: "#1c130a",
-      background: "#f7ecd5",
-      padding: 0
-    });
-
-    const tctx = tempCanvas.getContext("2d");
-    let minX = qrBoxSize, minY = qrBoxSize, maxX = 0, maxY = 0, found = false;
-    try {
-      const imgData = tctx.getImageData(0, 0, qrBoxSize, qrBoxSize).data;
-      for (let y = 0; y < qrBoxSize; y++) {
-        for (let x = 0; x < qrBoxSize; x++) {
-          const i = (y * qrBoxSize + x) * 4;
-          if (imgData[i + 3] > 0 && imgData[i] < 150 && imgData[i + 1] < 150 && imgData[i + 2] < 150) {
-            found = true;
-            if (x < minX) minX = x;
-            if (x > maxX) maxX = x;
-            if (y < minY) minY = y;
-            if (y > maxY) maxY = y;
-          }
-        }
-      }
-    } catch (err) {
-      found = false;
-    }
-
-    const canvas = $("qrCanvas"), W = 680, H = 880;
-    canvas.width = W; canvas.height = H;
-    const ctx = canvas.getContext("2d");
-    ctx.imageSmoothingEnabled = false;
-
-    const bgGrad = ctx.createRadialGradient(W/2, 170, 40, W/2, H/2, H*0.85);
-    bgGrad.addColorStop(0, "#172038"); bgGrad.addColorStop(0.55, "#0c111f"); bgGrad.addColorStop(1, "#06080f");
-    ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
-
-    ctx.strokeStyle = "#d8b26a"; ctx.lineWidth = 3.5; ctx.strokeRect(24, 24, W - 48, H - 48);
-    ctx.strokeStyle = "rgba(216,178,106,0.42)"; ctx.lineWidth = 1.5; ctx.strokeRect(38, 38, W - 76, H - 76);
-
-    ctx.fillStyle = "#f6dfa4"; ctx.font = "18px serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("☽", 42, 42); ctx.fillText("☾", W - 42, 42); ctx.fillText("✦", 42, H - 42); ctx.fillText("✦", W - 42, H - 42);
-
-    ctx.fillStyle = "#d8b26a"; ctx.font = "700 16.5px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText("☽  ✦  NUR NONA · CAHAYA IZZATI  ✦  ☾", W / 2, 82);
-    ctx.fillStyle = "#f6dfa4"; ctx.font = "italic 600 32px 'Cormorant Garamond', Georgia, serif";
-    ctx.fillText("Warkah Rahsia", W / 2, 126);
-
-    const qrX = (W - qrBoxSize) / 2, qrY = 170;
-    ctx.fillStyle = "#f7ecd5";
-    ctx.fillRect(qrX - 16, qrY - 16, qrBoxSize + 32, qrBoxSize + 32);
-    ctx.strokeStyle = "#d8b26a"; ctx.lineWidth = 3;
-    ctx.strokeRect(qrX - 16, qrY - 16, qrBoxSize + 32, qrBoxSize + 32);
-
-    const quiet = 32;
-    const drawSize = qrBoxSize - quiet * 2;
-    const drawX = qrX + quiet;
-    const drawY = qrY + quiet;
-
-    if (found && maxX >= minX && maxY >= minY) {
-      const cropW = maxX - minX + 1;
-      const cropH = maxY - minY + 1;
-      const side = Math.max(cropW, cropH);
-      const sx = Math.max(0, minX - Math.floor((side - cropW) / 2));
-      const sy = Math.max(0, minY - Math.floor((side - cropH) / 2));
-      const safeSide = Math.min(side, qrBoxSize - sx, qrBoxSize - sy);
-      ctx.drawImage(tempCanvas, sx, sy, safeSide, safeSide, drawX, drawY, drawSize, drawSize);
-    } else {
-      ctx.drawImage(tempCanvas, 0, 0, qrBoxSize, qrBoxSize, drawX, drawY, drawSize, drawSize);
-    }
-
-    const recipient = data.to ? `Buat ${data.to}` : "Buat Insan Yang Dimuliakan";
-    ctx.fillStyle = "#f6dfa4"; ctx.font = "700 34px 'Cormorant Garamond', Georgia, serif";
-    ctx.fillText(recipient, W / 2, 686);
-    ctx.fillStyle = "#d8b26a"; ctx.font = "16px serif"; ctx.fillText("───  ☽ ✦ ☾  ───", W / 2, 722);
-    ctx.fillStyle = "#f5efe2"; ctx.font = "600 15.5px 'Plus Jakarta Sans', sans-serif";
-    ctx.fillText("IMBAS UNTUK MEMBUKA WARKAH RAHSIA", W / 2, 760);
-    ctx.fillStyle = "#a89f8d"; ctx.font = "italic 16px 'Cormorant Garamond', Georgia, serif";
-    ctx.fillText(`~ ${data.t || "Warkah Isi Hati"} ~`, W / 2, 796);
-    $("qrResult").style.display = "block";
-  }
-
-  $("createBtn").onclick = () => {
-    if (!$("msg").value.trim()) return alert("Sila tulis ucapan rahsia dahulu!");
-    generateQRFromData(buildPayload());
-    if (pctx) { pctx.clearRect(0, 0, pad.width, pad.height); sigStrokes = []; }
-  };
-
-  // ✅ FIX: Handle multiple #o= (combo) + amaran tarikh kapsul lepas
-  $("cookOrderBtn").onclick = () => {
-    const raw = $("pasteOrder").value.trim();
-    const matchesO = [...raw.matchAll(/#o=([A-Za-z0-9_-]+)/g)];
-    const matchW = raw.match(/#w=([^\s&#]+)/);
-
-    if (!matchesO.length && !matchW) {
-      return alert("Kod #o=... tidak sah.");
-    }
-
-    try {
-      let parsed = null;
-
-      if (matchesO.length > 1) {
-        parsed = decodeOrder(matchesO[0][1]);
-        if (!parsed) return alert("Kod pertama tak sah.");
-        syncStudioFormWithData(parsed);
-
-        // ✅ BARU: amaran tarikh kapsul lepas
-        if (parsed.u && new Date(parsed.u).getTime() <= Date.now()) {
-          alert(`⚠️ Tarikh kapsul untuk warkah ini dah lepas (${parsed.u}). Penerima akan nampak "Masa telah tiba" terus.`);
-        }
-
-        generateQRFromData(parsed);
-        alert(`Kod pertama dimasak jadi QR. Ada ${matchesO.length - 1} kod lagi — tampal satu-satu untuk warkah seterusnya.`);
-        return;
-      }
-
-      if (matchesO.length) {
-        parsed = decodeOrder(matchesO[0][1]);
-      } else if (matchW) {
-        parsed = JSON.parse(LZString.decompressFromEncodedURIComponent(matchW[1]));
-      } else {
-        return alert("Kod #o=... tidak sah.");
-      }
-
-      if (!parsed) throw 0;
-
-      syncStudioFormWithData(parsed);
-
-      // ✅ BARU: amaran tarikh kapsul lepas
-      if (parsed.u && new Date(parsed.u).getTime() <= Date.now()) {
-        alert(`⚠️ Tarikh kapsul untuk warkah ini dah lepas (${parsed.u}). Penerima akan nampak "Masa telah tiba" terus.`);
-      }
-
-      generateQRFromData(parsed);
-    } catch {
-      alert("Gagal membaca kod tempahan. Pastikan kod #o=... disalin penuh.");
-    }
-  };
-
-  $("downloadQrBtn").onclick = () => {
-    const a = document.createElement("a");
-    a.download = `Warkah-Rahsia-CahayaIzzati-${Date.now()}.png`;
-    a.href = $("qrCanvas").toDataURL("image/png");
-    a.click();
-  };
-
-  function openReaderStage(data, isPreview = false) {
-    currentData = data;
-    $("pinGate").style.display = "none";
-    $("writerCard").style.display = "none";
-    $("readerStage").style.display = "block";
-    $("backBtn").style.display = isPreview ? "block" : "none";
-
-    document.body.classList.add("reading");
-    window.scrollTo({ top: 0, behavior: "instant" });
-
-    let isBurned = false;
-    try { isBurned = data.id && localStorage.getItem("burned_" + data.id); } catch(e) {}
-    if (isBurned && !isPreview) {
-      $("envWrapper").style.display = "none";
-      $("burnedScreen").style.display = "block";
-      return;
-    }
-
-    $("envWrapper").style.display = "block";
-    $("letterPaper").style.display = "none";
-    $("burnedScreen").style.display = "none";
-    envelopeElement.className = "envelope";
-    resetTilt();
-    resetHoldUI();
-    holdCompleted = false;
-
-    $("envToText").textContent = data.to ? `Untuk ${data.to}` : "Untukmu";
-    $("peekTitle").textContent = data.t || "Warkah Isi Hati";
-
-    applyEnvelopeLock(data);
-  }
-
-  function exitReaderStage() {
-    stopMusicLoop();
-    clearInterval(timerInterval);
-    clearInterval(burnFxInterval);
-    document.body.classList.remove("reading");
-    $("readerStage").style.display = "none";
-    if (sellerUnlocked) {
-      $("writerCard").style.display = "block";
-    } else {
-      $("pinGate").style.display = "block";
-    }
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }
-
-  $("previewSealBtn").onclick = () => {
-    if (!currentData.m) return alert("Jana QR dulu sebelum uji animasi!");
-    openReaderStage(currentData, true);
-  };
-
-  $("backBtn").onclick = () => {
-    const paper = $("letterPaper");
-    if (paper.style.display === "block" && !paper.classList.contains("burning")) {
-      paper.classList.add("closing");
-      setTimeout(() => {
-        paper.classList.remove("closing");
-        exitReaderStage();
-      }, 900);
-    } else {
-      exitReaderStage();
-    }
-  };
-});
-</script>
-</body>
-</html>
+  <div class="signature">
+    Setiap warkah, satu doa.
+    <small>Dimeterai oleh Nur Nona · Cahaya Izzati</small>
+  </div>
+  </div>
+  </body>
+  
+  </html>
