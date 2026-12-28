@@ -511,6 +511,28 @@
   }
   .easter-msg.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
+  /* ===== TANDA KAPSUL MASA TELAH TIBA ===== */
+  #timeGate.arrived{
+    border-color:var(--gold-bright);
+    background:linear-gradient(165deg, rgba(25,34,54,.96), rgba(14,18,28,.96));
+    box-shadow:0 0 24px rgba(246,223,164,.25), inset 0 0 18px rgba(216,178,106,.15);
+  }
+   #timeGate.arrived #timeHeading {
+    color: var(--gold-bright);
+    letter-spacing: .16em;
+    font-size: 12px;
+  }
+  #timeGate.arrived .countdown{
+    font-size:17px;
+    letter-spacing:.04em;
+    color:var(--gold-bright);
+    text-shadow:0 0 12px rgba(246,223,164,.45);
+  }
+  #timeGate.arrived .gate-note{
+    display:block;
+    margin-top:8px;
+  }
+
   #letterPaper .mini-link{color:#6b3f10;font-weight:700;position:relative;z-index:2}
   #letterPaper .btn.ghost{background:rgba(107,63,16,.08);border-color:rgba(107,63,16,.45);color:#5a360c;position:relative;z-index:2}
   #letterPaper .btn.danger{position:relative;z-index:2}
@@ -616,7 +638,8 @@
       <div id="opt-maaf" style="display:none">
         <div class="magic-label">🔐 Kunci Soalan Rahsia (Pilihan)</div>
         <input id="qText" placeholder="Soalan (Cth: Makanan kegemaran kita?)" style="margin-bottom:8px">
-        <input id="qAns" placeholder="Jawapan tepat (Cth: Mee Rebus)" style="margin-bottom:0">
+        <input id="qAns" placeholder="Jawapan tepat (Cth: Mee Rebus)" style="margin-bottom:8px">
+        <input id="qHint" maxlength="80" placeholder="💡 Petunjuk (Pilihan — Cth: Makanan berkuah)" style="margin-bottom:0">
       </div>
       
       <div id="opt-hargai" style="display:none">
@@ -694,7 +717,8 @@
       
       <div class="gate-box" id="riddleGate" style="display:none">
         <p style="font-size:12px;color:var(--gold);margin-bottom:6px">🔐 Jawab soalan rahsia untuk memecahkan mohor:</p>
-        <p id="gateQuestion" style="font-size:14px;font-weight:600;margin-bottom:10px"></p>
+        <p id="gateQuestion" style="font-size:14px;font-weight:600;margin-bottom:6px"></p>
+        <p id="gateHint" style="font-size:12px;color:var(--gold-bright);font-style:italic;margin-bottom:10px;display:none"></p>
         <input id="gateInput" placeholder="Taip jawapan di sini..." style="margin-bottom:8px">
         <button class="btn" id="unlockRiddleBtn">Buka Mohor</button>
         <p class="gate-note" id="riddleNote"></p>
@@ -793,9 +817,17 @@ function xorCipher(str, key) {
 }
 
 function decodeOrder(code) {
-  const b64 = code.replace(/-/g, "+").replace(/_/g, "/");
-  const xored = atob(b64);
-  const keysToTry = [SECRET_KEY, "NUR_NONA_RAHSIA_2000", "NUR_NONA_RAHSIA_0617"];
+  let b64 = code.replace(/-/g, "+").replace(/_/g, "/");
+  while (b64.length % 4) b64 += "=";
+
+  let xored;
+  try {
+    xored = atob(b64);
+  } catch {
+    return null;
+  }
+
+  const keysToTry = [SECRET_KEY, "NUR_NONA_RAHSIA_0617"];
   for (const k of keysToTry) {
     try {
       const rev = xorCipher(xored, k);
@@ -1018,16 +1050,30 @@ window.addEventListener("DOMContentLoaded", () => {
 
   function startParticles() {}
 
-  // --- 4. NOMBOR SIRI CAHAYA IZZATI ---
-  function nextSerial() {
+  // --- 4. NOMBOR SIRI CAHAYA IZZATI (KEKAL IKUT ID WARKAH) ---
+  function getOrCreateSerial(data) {
     const year = new Date().getFullYear();
+    const key = data && data.id ? `ci_serial_${data.id}` : null;
+
+    if (key) {
+      try {
+        const existing = localStorage.getItem(key);
+        if (existing) return existing;
+      } catch(e) {}
+    }
+
     let counter = 0;
     try {
       counter = parseInt(localStorage.getItem("ci_serial_counter") || "0", 10) || 0;
     } catch(e) { counter = 0; }
     counter += 1;
     try { localStorage.setItem("ci_serial_counter", String(counter)); } catch(e) {}
-    return `CI-${year}-${String(counter).padStart(4, "0")}`;
+
+    const serial = `CI-${year}-${String(counter).padStart(4, "0")}`;
+    if (key) {
+      try { localStorage.setItem(key, serial); } catch(e) {}
+    }
+    return serial;
   }
 
   // --- 5. SINKRON BORANG STUDIO DENGAN KOD #o= ---
@@ -1048,6 +1094,8 @@ window.addEventListener("DOMContentLoaded", () => {
 
     if (data.q) $("qText").value = data.q;
     if (data.a) $("qAns").value = data.a;
+    // ✅ BARU: sync hint
+    if (data.hint) $("qHint").value = data.hint;
     if (data.u) $("unlockTime").value = data.u;
     if (data.note) $("unlockNote").value = data.note;
 
@@ -1201,11 +1249,36 @@ window.addEventListener("DOMContentLoaded", () => {
     }, 3100);
   }
 
-  // --- 7. PASANG KUNCI TEKA-TEKI / KAPSUL MASA ---
-  function applyEnvelopeLock(data) {
+  // --- 7. PASANG KUNCI TEKA-TEKI / KAPSUL MASA + TANDA TELAH TIBA ---
+    function markTimeCapsuleArrived(data) {
+    const gate = $("timeGate");
+    gate.style.display = "block";
+    gate.classList.add("arrived");
+    $("timeHeading").textContent = "✦ Kapsul ini sudah sedia ✦";
+    $("countdownText").textContent = "Kapsul ini kini terbuka untukmu";
+    const noteEl = $("timeNote");
+    if (data && data.note) {
+      noteEl.textContent = `✨ ${data.note}`;
+    } else {
+      noteEl.textContent = "Penantian sudah selesai — perlahan-lahan buka mohornya.";
+    }
+    noteEl.style.display = "block";
+  }
+
+    function applyEnvelopeLock(data) {
     clearInterval(timerInterval);
+    timerInterval = null;
+
     $("riddleGate").style.display = "none";
     $("timeGate").style.display = "none";
+    $("timeGate").classList.remove("arrived");
+    $("timeHeading").textContent = "⏳ Kapsul Masa Terkunci Sehingga";
+    $("countdownText").textContent = "00h : 00j : 00m : 00s";
+    $("timeNote").textContent = "";
+    $("timeNote").style.display = "none";
+    $("gateHint").style.display = "none";
+    $("gateHint").textContent = "";
+
     envelopeElement.classList.remove("locked");
     $("sealHint").style.display = "block";
 
@@ -1214,6 +1287,10 @@ window.addEventListener("DOMContentLoaded", () => {
       $("sealHint").textContent = "Mohor dikunci dengan teka-teki";
       $("riddleGate").style.display = "block";
       $("gateQuestion").textContent = data.q;
+      if (data.hint) {
+        $("gateHint").textContent = `💡 Petunjuk: ${data.hint}`;
+        $("gateHint").style.display = "block";
+      }
       $("unlockRiddleBtn").onclick = () => {
         if ($("gateInput").value.trim().toLowerCase() === data.a.trim().toLowerCase()) {
           envelopeElement.classList.remove("locked");
@@ -1225,31 +1302,38 @@ window.addEventListener("DOMContentLoaded", () => {
           $("riddleNote").textContent = "Jawapan kurang tepat...";
         }
       };
-    } else if (data.u && new Date(data.u).getTime() > Date.now()) {
-      envelopeElement.classList.add("locked");
-      $("sealHint").textContent = "Kapsul masa belum tiba waktunya";
-      $("timeGate").style.display = "block";
+    } else if (data.u) {
       const target = new Date(data.u).getTime();
-      const tick = () => {
-        const diff = target - Date.now();
-        if (diff <= 0) {
-          clearInterval(timerInterval);
-          envelopeElement.classList.remove("locked");
-          $("timeGate").style.display = "none";
-          $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
-          return;
-        }
-        const d = Math.floor(diff/86400000), h = Math.floor((diff%86400000)/3600000);
-        const m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
-        $("countdownText").textContent = `${String(d).padStart(2,"0")}h : ${String(h).padStart(2,"0")}j : ${String(m).padStart(2,"0")}m : ${String(s).padStart(2,"0")}s`;
-      };
-      tick();
-      timerInterval = setInterval(tick, 1000);
+
+      if (target > Date.now()) {
+        envelopeElement.classList.add("locked");
+        $("sealHint").textContent = "Kapsul masa belum tiba waktunya";
+        $("timeGate").style.display = "block";
+
+        const tick = () => {
+          const diff = target - Date.now();
+          if (diff <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            envelopeElement.classList.remove("locked");
+            markTimeCapsuleArrived(data);
+            $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
+            return;
+          }
+          const d = Math.floor(diff/86400000), h = Math.floor((diff%86400000)/3600000);
+          const m = Math.floor((diff%3600000)/60000), s = Math.floor((diff%60000)/1000);
+          $("countdownText").textContent = `${String(d).padStart(2,"0")}h : ${String(h).padStart(2,"0")}j : ${String(m).padStart(2,"0")}m : ${String(s).padStart(2,"0")}s`;
+        };
+        tick();
+        timerInterval = setInterval(tick, 1000);
+      } else {
+        markTimeCapsuleArrived(data);
+        $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
+      }
     } else {
       $("sealHint").textContent = "Tekan & tahan mohor untuk membuka";
     }
   }
-
   // --- 8. SKROL & BULU AYAM ---
   function typeMessage(text) {
     clearInterval(typewriterInterval);
@@ -1381,16 +1465,10 @@ window.addEventListener("DOMContentLoaded", () => {
     $("outTo").textContent = currentData.to ? `Buat ${currentData.to},` : "Buat insan yang dimuliakan,";
     $("outFrom").textContent = currentData.f ? `— ${currentData.f}` : "— Nona";
 
-    // Nombor siri
-    if (!$("outSerial").textContent || $("outSerial").textContent === "CI-2026-0001") {
-      // sudah ada nilai? guna semula jika currentData.serial
+    if (!currentData.serial) {
+      currentData.serial = getOrCreateSerial(currentData);
     }
-    if (currentData.serial) {
-      $("outSerial").textContent = currentData.serial;
-    } else {
-      currentData.serial = nextSerial();
-      $("outSerial").textContent = currentData.serial;
-    }
+    $("outSerial").textContent = currentData.serial;
 
     if (t.includes("Isi Hati")) { paper.classList.add("theme-hati"); $("themeMotif").textContent = "💌"; }
     else if (t.includes("Maaf")) { paper.classList.add("theme-maaf"); $("themeMotif").textContent = "🕊️"; }
@@ -1527,7 +1605,9 @@ window.addEventListener("DOMContentLoaded", () => {
 
       applyEnvelopeLock(currentData);
       if (!envelopeElement.classList.contains("locked")) {
-        $("sealHint").textContent = "Warkah telah digulung semula. Tekan & tahan mohor...";
+        if (!$("timeGate").classList.contains("arrived")) {
+          $("sealHint").textContent = "Warkah telah digulung semula. Tekan & tahan mohor...";
+        }
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }, 1100);
@@ -1540,6 +1620,8 @@ window.addEventListener("DOMContentLoaded", () => {
       s: $("type").value === "Warkah Isi Hati" ? sigStrokes : [],
       q: $("type").value === "Warkah Permohonan Maaf" ? $("qText").value.trim() : "",
       a: $("type").value === "Warkah Permohonan Maaf" ? $("qAns").value.trim() : "",
+      // ✅ BARU: masukkan hint
+      hint: $("type").value === "Warkah Permohonan Maaf" ? $("qHint").value.trim() : "",
       u: $("type").value === "Warkah Penghargaan" ? $("unlockTime").value : "",
       note: $("type").value === "Warkah Penghargaan" ? $("unlockNote").value.trim() : ""
     };
@@ -1553,6 +1635,10 @@ window.addEventListener("DOMContentLoaded", () => {
       ? location.origin + location.pathname
       : "https://nurnona-warkah.vercel.app/studio.html";
     currentUrl = `${base}#w=${compressed}`;
+
+    if (currentUrl.length > 2000) {
+      console.warn("URL terlalu panjang (" + currentUrl.length + " aksara). QR mungkin sukar diimbas.");
+    }
 
     const qrBoxSize = 450;
     const tempCanvas = document.createElement("canvas");
@@ -1646,23 +1732,51 @@ window.addEventListener("DOMContentLoaded", () => {
     if (pctx) { pctx.clearRect(0, 0, pad.width, pad.height); sigStrokes = []; }
   };
 
+  // ✅ FIX: Handle multiple #o= (combo) + amaran tarikh kapsul lepas
   $("cookOrderBtn").onclick = () => {
     const raw = $("pasteOrder").value.trim();
-    const matchO = raw.match(/#o=([A-Za-z0-9_-]+)/);
+    const matchesO = [...raw.matchAll(/#o=([A-Za-z0-9_-]+)/g)];
     const matchW = raw.match(/#w=([^\s&#]+)/);
+
+    if (!matchesO.length && !matchW) {
+      return alert("Kod #o=... tidak sah.");
+    }
 
     try {
       let parsed = null;
-      if (matchO) {
-        parsed = decodeOrder(matchO[1]);
+
+      if (matchesO.length > 1) {
+        parsed = decodeOrder(matchesO[0][1]);
+        if (!parsed) return alert("Kod pertama tak sah.");
+        syncStudioFormWithData(parsed);
+
+        // ✅ BARU: amaran tarikh kapsul lepas
+        if (parsed.u && new Date(parsed.u).getTime() <= Date.now()) {
+          alert(`⚠️ Tarikh kapsul untuk warkah ini dah lepas (${parsed.u}). Penerima akan nampak "Masa telah tiba" terus.`);
+        }
+
+        generateQRFromData(parsed);
+        alert(`Kod pertama dimasak jadi QR. Ada ${matchesO.length - 1} kod lagi — tampal satu-satu untuk warkah seterusnya.`);
+        return;
+      }
+
+      if (matchesO.length) {
+        parsed = decodeOrder(matchesO[0][1]);
       } else if (matchW) {
         parsed = JSON.parse(LZString.decompressFromEncodedURIComponent(matchW[1]));
       } else {
         return alert("Kod #o=... tidak sah.");
       }
+
       if (!parsed) throw 0;
 
       syncStudioFormWithData(parsed);
+
+      // ✅ BARU: amaran tarikh kapsul lepas
+      if (parsed.u && new Date(parsed.u).getTime() <= Date.now()) {
+        alert(`⚠️ Tarikh kapsul untuk warkah ini dah lepas (${parsed.u}). Penerima akan nampak "Masa telah tiba" terus.`);
+      }
+
       generateQRFromData(parsed);
     } catch {
       alert("Gagal membaca kod tempahan. Pastikan kod #o=... disalin penuh.");
