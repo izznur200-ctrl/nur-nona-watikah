@@ -579,6 +579,7 @@
   #backBtn{margin-top:22px !important}
 
   @media print{
+    #blowBtn{display:none !important}
     body{background:#fff}
     #fxCanvas,#nightSky,#pinGate,#backBtn,#toggleMusicBtn,#burnBtn,#saveLetterBtn,#closeScrollBtn,
     #orderLink,#orderHint,.paper-seal,.l-footer,.scroll-mist,.burn-front,.about-link,.easter-msg{display:none !important}
@@ -620,10 +621,10 @@
     </div>
     
     <select id="type">
-      <option value="Warkah Isi Hati">💌 Ucapan Kasih / Hari Jadi (Tandatangan Emas)</option>
-      <option value="Warkah Permohonan Maaf">🕊️ Ucapan Maaf / Rindu (Kunci Teka-Teki)</option>
-      <option value="Warkah Penghargaan">✨ Ucapan Terima Kasih / Kapsul Masa</option>
-      <option value="Warkah Perpisahan">🍂 Ucapan Perpisahan (Bakar Selepas Baca)</option>
+      <option value="Warkah Utusan Jiwa">💌 Ucapan Kasih / Hari Jadi (Tandatangan Emas)</option>
+      <option value="Warkah Terkunci">🕊️ Ucapan Maaf / Rindu (Kunci Teka-Teki)</option>
+      <option value="Warkah Utusan Masa">✨ Ucapan Terima Kasih / Kapsul Masa</option>
+      <option value="Warkah Bisikan Terakhir">🍂 Ucapan Perpisahan (Bakar Selepas Baca)</option>
     </select>
     
     <div class="magic-box" id="magicBox">
@@ -679,7 +680,7 @@
         <div class="env-back"></div>
         <div class="env-peek">
           <div class="l-type" style="margin-top:6px">Warkah Rahsia · Cahaya Izzati</div>
-          <div id="peekTitle" style="font-size:19px;font-weight:600;margin-top:6px">Warkah Isi Hati</div>
+          <div id="peekTitle" style="font-size:19px;font-weight:600;margin-top:6px">Warkah Utusan Jiwa</div>
         </div>
         <div class="env-pocket"></div>
         <div class="env-flap"></div>
@@ -749,14 +750,14 @@
         </svg>
       </div>
       
-      <div class="l-type" id="outType">Warkah Isi Hati</div>
+      <div class="l-type" id="outType">Warkah Utusan Jiwa</div>
       <div class="l-to" id="outTo">Buat insan yang dimuliakan,</div>
       <div class="l-body" id="outMsg"></div>
       <p class="surprise-note" id="surpriseNote"></p>
       
       <button class="mini-link" id="toggleMusicBtn" type="button" aria-pressed="true" style="display:none;margin-top:12px">🔊 Matikan muzik</button>
-      <a class="btn order-link" id="orderLink" href="index.html" target="_blank" rel="noopener noreferrer" style="display:none">🪶 Hantar Warkah Balas (Hanya RM5)</a>
-      <p id="orderHint">✦ Bukan sekadar baca — titipkan balasan rahsiamu pula ✦</p>
+      <a class="btn order-link" id="orderLink" href="index.html" target="_blank" rel="noopener noreferrer" style="display:none">🪶 Titipkan Balasanmu</a>
+      <p id="orderHint">✦ Balas rahsia dengan rahsia · RM5 ✦</p>
       
       <div class="l-sig-wrap" id="sigDisplayWrap" style="display:none">
         <span id="signaturePen" aria-hidden="true">🪶</span>
@@ -772,6 +773,7 @@
       <a class="about-link" href="tentang.html" target="_blank" rel="noopener">✦ Kenali Cahaya Izzati</a>
       
       <button class="btn danger" id="burnBtn" style="display:none">🔥 Bakar Warkah Ini Selepas Dibaca</button>
+      <button class="btn ghost" id="blowBtn" type="button" style="display:none">🌬️ Atau tiup untuk bakar</button>
       <button class="btn ghost" id="saveLetterBtn" style="display:none;margin-top:10px">💾 Simpan sebagai Kenangan</button>
       <button class="btn ghost" id="closeScrollBtn" style="display:none;margin-top:10px">📜 Gulung & Tutup Warkah</button>
       
@@ -779,8 +781,8 @@
     </div>
     
     <div id="burnedScreen" style="display:none;padding:40px 20px">
-      <div style="font-size:42px;margin-bottom:10px">⚱️</div>
-      <h2 style="font-family:'Cinzel Decorative','Cormorant Garamond',serif;font-size:24px;color:var(--gold);margin-bottom:8px">Warkah Telah Menjadi Abu</h2>
+      <div style="font-size:42px;margin-bottom:10px">🍂</div>
+      <h2 style="font-family:'Cinzel Decorative','Cormorant Garamond',serif;font-size:24px;color:var(--gold);margin-bottom:8px">Warkah Telah Pergi Bersama Angin</h2>
       <p style="font-size:13px;color:var(--muted);line-height:1.6">Segala bait kata dalam sampul ini telah musnah dan dikunci selamanya.</p>
     </div>
     
@@ -806,6 +808,18 @@ let sellerUnlocked = false;
 let holdRAF = null, holdStart = 0, isHolding = false, holdCompleted = false;
 const HOLD_DURATION = 1200;
 const RING_CIRCUMFERENCE = 289;
+
+// --- NAMA LAMA -> NAMA BARU (supaya QR & kod tempahan lama masih jalan) ---
+const OLD_TYPES = {
+  "Warkah Isi Hati": "Warkah Utusan Jiwa",
+  "Warkah Permohonan Maaf": "Warkah Terkunci",
+  "Warkah Penghargaan": "Warkah Utusan Masa",
+  "Warkah Perpisahan": "Warkah Bisikan Terakhir"
+};
+function fixType(data) {
+  if (data && OLD_TYPES[data.t]) data.t = OLD_TYPES[data.t];
+  return data;
+}
 
 // --- DECODE KOD TEMPAHAN (#o=) ---
 function xorCipher(str, key) {
@@ -890,11 +904,11 @@ window.addEventListener("DOMContentLoaded", () => {
 
   $("type").onchange = () => {
     const v = $("type").value;
-    $("opt-hati").style.display = v === "Warkah Isi Hati" ? "block" : "none";
-    $("opt-maaf").style.display = v === "Warkah Permohonan Maaf" ? "block" : "none";
-    $("opt-hargai").style.display = v === "Warkah Penghargaan" ? "block" : "none";
-    $("opt-pisah").style.display = v === "Warkah Perpisahan" ? "block" : "none";
-    if (v !== "Warkah Isi Hati" && pctx) {
+    $("opt-hati").style.display = v === "Warkah Utusan Jiwa" ? "block" : "none";
+    $("opt-maaf").style.display = v === "Warkah Terkunci" ? "block" : "none";
+    $("opt-hargai").style.display = v === "Warkah Utusan Masa" ? "block" : "none";
+    $("opt-pisah").style.display = v === "Warkah Bisikan Terakhir" ? "block" : "none";
+    if (v !== "Warkah Utusan Jiwa" && pctx) {
       pctx.clearRect(0, 0, pad.width, pad.height);
       sigStrokes = [];
     }
@@ -1065,12 +1079,13 @@ window.addEventListener("DOMContentLoaded", () => {
 
   // --- 5. SINKRON BORANG STUDIO DENGAN KOD #o= ---
   function syncStudioFormWithData(data) {
+    fixType(data);
     if (!data) return;
     const typeSel = $("type");
     if (data.t && [...typeSel.options].some(o => o.value === data.t)) {
       typeSel.value = data.t;
     } else {
-      typeSel.value = "Warkah Isi Hati";
+      typeSel.value = "Warkah Utusan Jiwa";
     }
     typeSel.onchange();
 
@@ -1440,6 +1455,42 @@ window.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
   }
 
+  // Tiup untuk bakar (perlu izin mikrofon & https)
+  let micStream = null, micTimer = null;
+  function stopBlow() {
+    clearInterval(micTimer);
+    if (micStream) micStream.getTracks().forEach(t => t.stop());
+    micStream = null;
+    $("blowBtn").disabled = false;
+    $("blowBtn").textContent = "🌬️ Atau tiup untuk bakar";
+  }
+  $("blowBtn").onclick = async () => {
+    $("blowBtn").disabled = true;
+    try {
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: false, autoGainControl: false } });
+    } catch (e) {
+      stopBlow();
+      $("blowBtn").textContent = "Mic tak dibenarkan, guna butang Bakar";
+      return;
+    }
+    stopMusicLoop();
+    const ctx = getAudioContext();
+    await ctx.resume();
+    const an = ctx.createAnalyser();
+    an.fftSize = 1024;
+    ctx.createMediaStreamSource(micStream).connect(an);
+    const buf = new Float32Array(an.fftSize);
+    let loud = 0, ticks = 0;
+    $("blowBtn").textContent = "🌬️ Tiup sekarang...";
+    micTimer = setInterval(() => {
+      an.getFloatTimeDomainData(buf);
+      const rms = Math.sqrt(buf.reduce((t, v) => t + v * v, 0) / buf.length);
+      loud = rms > 0.18 ? loud + 1 : 0;
+      if (loud >= 5) { stopBlow(); $("blowBtn").style.display = "none"; $("burnBtn").click(); }
+      else if (++ticks > 150) stopBlow();
+    }, 100);
+  };
+
   // --- 10. RENDER KERTAS ---
   function renderLetterPaper() {
     const paper = $("letterPaper");
@@ -1451,7 +1502,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const oldFront = paper.querySelector(".burn-front");
     if (oldFront) oldFront.remove();
 
-    const t = currentData.t || "Warkah Isi Hati";
+    const t = currentData.t || "Warkah Utusan Jiwa";
     $("outType").textContent = t;
     $("outTo").textContent = currentData.to ? `Buat ${currentData.to},` : "Buat insan yang dimuliakan,";
     $("outFrom").textContent = currentData.f ? `— ${currentData.f}` : "— Nona";
@@ -1461,12 +1512,14 @@ window.addEventListener("DOMContentLoaded", () => {
     }
     $("outSerial").textContent = currentData.serial;
 
-    if (t.includes("Isi Hati")) { paper.classList.add("theme-hati"); $("themeMotif").textContent = "💌"; }
-    else if (t.includes("Maaf")) { paper.classList.add("theme-maaf"); $("themeMotif").textContent = "🕊️"; }
-    else if (t.includes("Penghargaan")) { paper.classList.add("theme-hargai"); $("themeMotif").textContent = "✨"; }
-    else if (t.includes("Perpisahan")) { paper.classList.add("theme-pisah"); $("themeMotif").textContent = "🍂"; }
+    if (t.includes("Utusan Jiwa")) { paper.classList.add("theme-hati"); $("themeMotif").textContent = "💌"; }
+    else if (t.includes("Terkunci")) { paper.classList.add("theme-maaf"); $("themeMotif").textContent = "🕊️"; }
+    else if (t.includes("Utusan Masa")) { paper.classList.add("theme-hargai"); $("themeMotif").textContent = "✨"; }
+    else if (t.includes("Bisikan Terakhir")) { paper.classList.add("theme-pisah"); $("themeMotif").textContent = "🍂"; }
 
     $("outMsg").textContent = "";
+    stopBlow();
+    $("blowBtn").style.display = t.includes("Bisikan Terakhir") ? "block" : "none";
     setTimeout(() => typeMessage(currentData.m || ""), 600);
 
     if (currentData.note) {
@@ -1476,7 +1529,7 @@ window.addEventListener("DOMContentLoaded", () => {
       $("surpriseNote").classList.remove("visible");
     }
 
-    if (t.includes("Perpisahan")) $("burnBtn").style.display = "block";
+    if (t.includes("Bisikan Terakhir")) $("burnBtn").style.display = "block";
     $("saveLetterBtn").style.display = "block";
     $("closeScrollBtn").style.display = "block";
     $("orderLink").style.display = "block";
@@ -1497,6 +1550,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (paper.classList.contains("burning")) return;
 
     paper.classList.add("burning");
+    stopBlow();
     playSound("burn");
     stopMusicLoop();
     clearInterval(typewriterInterval);
@@ -1576,6 +1630,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
   $("closeScrollBtn").onclick = () => {
     const paper = $("letterPaper");
+    stopBlow();
     playSound("tear");
     paper.classList.add("closing");
 
@@ -1592,7 +1647,7 @@ window.addEventListener("DOMContentLoaded", () => {
       holdCompleted = false;
 
       $("envToText").textContent = currentData.to ? `Untuk ${currentData.to}` : "Untukmu";
-      $("peekTitle").textContent = currentData.t || "Warkah Isi Hati";
+      $("peekTitle").textContent = currentData.t || "Warkah Utusan Jiwa";
 
       applyEnvelopeLock(currentData);
       if (!envelopeElement.classList.contains("locked")) {
@@ -1608,17 +1663,18 @@ window.addEventListener("DOMContentLoaded", () => {
     return {
       id: Date.now().toString(36), t: $("type").value,
       f: $("from").value.trim(), to: $("to").value.trim(), m: $("msg").value.trim(),
-      s: $("type").value === "Warkah Isi Hati" ? sigStrokes : [],
-      q: $("type").value === "Warkah Permohonan Maaf" ? $("qText").value.trim() : "",
-      a: $("type").value === "Warkah Permohonan Maaf" ? $("qAns").value.trim() : "",
-      hint: $("type").value === "Warkah Permohonan Maaf" ? $("qHint").value.trim() : "",
-      u: $("type").value === "Warkah Penghargaan" ? $("unlockTime").value : "",
-      note: $("type").value === "Warkah Penghargaan" ? $("unlockNote").value.trim() : ""
+      s: $("type").value === "Warkah Utusan Jiwa" ? sigStrokes : [],
+      q: $("type").value === "Warkah Terkunci" ? $("qText").value.trim() : "",
+      a: $("type").value === "Warkah Terkunci" ? $("qAns").value.trim() : "",
+      hint: $("type").value === "Warkah Terkunci" ? $("qHint").value.trim() : "",
+      u: $("type").value === "Warkah Utusan Masa" ? $("unlockTime").value : "",
+      note: $("type").value === "Warkah Utusan Masa" ? $("unlockNote").value.trim() : ""
     };
   }
   // === TAMAT PART 5 ===
   // --- QR TAJAM + AUTO-CROP + TEPAT TENGAH ---
   function generateQRFromData(data) {
+    fixType(data);
     currentData = data;
     const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(data));
     const base = location.origin && location.origin !== "null"
@@ -1712,7 +1768,7 @@ window.addEventListener("DOMContentLoaded", () => {
     ctx.fillStyle = "#f5efe2"; ctx.font = "600 15.5px 'Plus Jakarta Sans', sans-serif";
     ctx.fillText("IMBAS UNTUK MEMBUKA WARKAH RAHSIA", W / 2, 760);
     ctx.fillStyle = "#a89f8d"; ctx.font = "italic 16px 'Cormorant Garamond', Georgia, serif";
-    ctx.fillText(`~ ${data.t || "Warkah Isi Hati"} ~`, W / 2, 796);
+    ctx.fillText(`~ ${data.t || "Warkah Utusan Jiwa"} ~`, W / 2, 796);
     $("qrResult").style.display = "block";
   }
 
@@ -1778,6 +1834,7 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 
   function openReaderStage(data, isPreview = false) {
+    fixType(data);
     currentData = data;
     $("pinGate").style.display = "none";
     $("writerCard").style.display = "none";
@@ -1804,13 +1861,14 @@ window.addEventListener("DOMContentLoaded", () => {
     holdCompleted = false;
 
     $("envToText").textContent = data.to ? `Untuk ${data.to}` : "Untukmu";
-    $("peekTitle").textContent = data.t || "Warkah Isi Hati";
+    $("peekTitle").textContent = data.t || "Warkah Utusan Jiwa";
 
     applyEnvelopeLock(data);
     $("readerStage").style.display = "block";
   }
 
   function exitReaderStage() {
+    stopBlow();
     stopMusicLoop();
     clearInterval(timerInterval);
     clearInterval(burnFxInterval);
