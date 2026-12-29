@@ -24,14 +24,8 @@
     color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;padding:20px;overflow-x:hidden;
     position:relative;
   }
-
-  /* Aura mistik bergerak */
   body::before{
-    content:"";
-    position:fixed;
-    inset:-20%;
-    pointer-events:none;
-    z-index:0;
+    content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;
     background:
       radial-gradient(circle at 20% 30%, rgba(216,178,106,.10) 0%, transparent 35%),
       radial-gradient(circle at 80% 70%, rgba(246,223,164,.08) 0%, transparent 40%),
@@ -44,7 +38,6 @@
     50%{transform:translate(-30px,20px) scale(1.08)}
     100%{transform:translate(25px,-15px) scale(1.04)}
   }
-
   .card{
     position:relative;z-index:2;width:100%;max-width:410px;
     background:linear-gradient(165deg,#131928 0%,#0b0f19 100%);
@@ -57,8 +50,6 @@
     position:absolute;top:10px;left:50%;transform:translateX(-50%);
     font-size:11px;color:var(--gold);letter-spacing:.4em;opacity:.7;
   }
-
-  /* Sudut ukiran halus */
   .card .corner{
     position:absolute;width:26px;height:26px;border:1.5px solid var(--gold);opacity:.5;pointer-events:none;z-index:1;
   }
@@ -66,12 +57,10 @@
   .card .corner.tr{top:8px;right:8px;border-left:none;border-bottom:none;border-top-right-radius:8px}
   .card .corner.bl{bottom:8px;left:8px;border-right:none;border-top:none;border-bottom-left-radius:8px}
   .card .corner.br{bottom:8px;right:8px;border-left:none;border-top:none;border-bottom-right-radius:8px}
-
   .brand-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;margin-top:6px;position:relative;z-index:2}
   .kicker{font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
   h1{font-family:'Cinzel Decorative','Cormorant Garamond',serif;font-size:25px;font-weight:700;line-height:1.25;color:var(--gold-bright);margin-bottom:8px;position:relative;z-index:2}
   .sub{font-size:13px;line-height:1.55;color:var(--muted);margin-bottom:20px;position:relative;z-index:2}
-
   select,input,textarea{
     width:100%;padding:12px 14px;margin-bottom:12px;background:#090d16;
     border:1px solid rgba(216,178,106,.32);border-radius:10px;color:var(--text);
@@ -81,20 +70,16 @@
   input[type="datetime-local"]{color-scheme:dark}
   textarea{min-height:100px;resize:vertical;line-height:1.5;margin-bottom:4px}
   .char-count{text-align:right;font-size:11px;color:var(--muted);margin-bottom:12px;position:relative;z-index:2}
-
   .magic-box{
     background:rgba(9,13,22,.85);border:1px dashed var(--gold-line);border-radius:12px;
     padding:12px;margin-bottom:14px;font-size:12px;color:var(--muted);position:relative;z-index:2;
   }
   .magic-label{color:var(--gold-bright);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-
   #sigPad,#sigPad2{
     width:100%;height:90px;background:#060910;border-radius:8px;
     border:1px solid rgba(216,178,106,.28);cursor:crosshair;touch-action:none;display:block;
   }
   .mini-link{background:none;border:none;color:var(--gold-bright);font-size:11.5px;cursor:pointer;text-decoration:underline}
-
-  /* Kotak Warkah Kedua (Combo) */
   #secondLetter{
     background:rgba(216,178,106,.05);
     border:1.5px solid var(--gold-line);
@@ -123,7 +108,6 @@
     background:#090d16;
     margin-bottom:12px;
   }
-
   .price-tag{
     background:rgba(216,178,106,.10);
     border:1px solid var(--gold-line);
@@ -153,7 +137,6 @@
     letter-spacing:.04em;
   }
   .price-tag span{display:block;font-size:11px;color:var(--muted);margin-top:6px;line-height:1.45}
-
   .btn{
     width:100%;padding:14px;margin-top:6px;border:1px solid var(--gold-bright);border-radius:10px;
     background:linear-gradient(135deg,#e6c47e 0%,#b8893d 60%,#966a25 100%);color:#140e05;
@@ -166,8 +149,6 @@
     0%,100%{box-shadow:0 0 0 rgba(246,223,164,0)}
     50%{box-shadow:0 0 18px rgba(246,223,164,.55)}
   }
-
-  /* Percikan emas bila tekan butang */
   .spark{
     position:fixed;
     width:6px;height:6px;border-radius:50%;
@@ -181,8 +162,6 @@
     0%{transform:translate(-50%,-50%) scale(1);opacity:1}
     100%{transform:translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);opacity:0}
   }
-
-  /* Motif borang */
   .form-motif{
     margin-top:18px;
     text-align:center;
@@ -206,8 +185,6 @@
     color:var(--gold);
     opacity:.8;
   }
-
-  /* ===== POP-UP PRATONTON WARKAH ===== */
   #previewModal{
     display:none;
     position:fixed;inset:0;z-index:2000;
@@ -217,8 +194,7 @@
     padding:20px 14px;
     place-items:center;
   }
-  #previewModal.show{display:grid}
-
+  #previewModal.show{display:grid;align-content:start}
   .preview-box{
     width:100%;max-width:410px;
     background:linear-gradient(165deg,#131928,#0b0f19);
@@ -238,13 +214,11 @@
     color:var(--gold-bright);font-size:19px;margin-bottom:4px;
   }
   .preview-head p{font-size:11.5px;color:var(--muted)}
-
   .preview-scroll-list{
     display:flex;flex-direction:column;gap:18px;
     max-height:55vh;overflow-y:auto;
     padding:8px 6px 12px;
   }
-
   .p-scroll{
     position:relative;
     margin:12px 4px;
@@ -277,7 +251,6 @@
   }
   .p-scroll::before{top:-8px}
   .p-scroll::after{bottom:-8px}
-
   .p-kicker{
     font-family:'Plus Jakarta Sans',sans-serif;
     font-size:8.5px;font-weight:700;letter-spacing:.22em;
@@ -306,7 +279,6 @@
     text-align:right;font-style:italic;font-size:16px;
     color:#6b3f10;font-weight:700;margin-top:4px;
   }
-  /* Motif dalam pratonton skrol */
   .p-motif{
     margin-top:10px;
     text-align:center;
@@ -316,7 +288,6 @@
     border-top:1px dashed rgba(138,100,40,.35);
     padding-top:6px;
   }
-
   .preview-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
   .preview-actions .btn{margin-top:0}
   .btn-preview-edit{
@@ -325,6 +296,14 @@
     color:var(--gold-bright) !important;
     animation:none !important;
   }
+  .copy-toast{
+    position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+    background:rgba(11,15,25,.92);border:1px solid var(--gold-line);
+    color:var(--gold-bright);font-size:12px;padding:10px 18px;border-radius:20px;
+    opacity:0;pointer-events:none;transition:opacity .3s, transform .3s;z-index:2200;
+    box-shadow:0 8px 24px rgba(0,0,0,.6);
+  }
+  .copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -357,10 +336,10 @@
     
     <h2 id="firstLetterHeading" style="display:none">☽ Warkah Pertama ☾</h2>
     <select id="type" aria-label="Jenis warkah">
-      <option value="Warkah Isi Hati">💌 Ucapan Kasih / Hari Jadi (Tandatangan Emas)</option>
-      <option value="Warkah Permohonan Maaf">🕊️ Ucapan Maaf / Rindu (Kunci Teka-Teki)</option>
-      <option value="Warkah Penghargaan">✨ Ucapan Terima Kasih / Kapsul Masa</option>
-      <option value="Warkah Perpisahan">🍂 Ucapan Perpisahan (Bakar Selepas Baca)</option>
+      <option value="Warkah Utusan Jiwa">💌 Ucapan Kasih / Hari Jadi (Tandatangan Emas)</option>
+      <option value="Warkah Terkunci">🕊️ Ucapan Maaf / Rindu (Kunci Teka-Teki)</option>
+      <option value="Warkah Utusan Masa">✨ Ucapan Terima Kasih / Kapsul Masa</option>
+      <option value="Warkah Bisikan Terakhir">🍂 Ucapan Perpisahan (Bakar Selepas Baca)</option>
     </select>
     <p style="font-size:11px;color:var(--muted);margin:-6px 0 12px;line-height:1.45;position:relative;z-index:2">
       ✦ Semua kesan khas adalah pilihan. Kalau tak pasti, pilih <b>Ucapan Kasih</b>.
@@ -378,7 +357,8 @@
       <div id="opt-maaf" style="display:none">
         <div class="magic-label">🔐 Kunci Soalan Rahsia (Pilihan)</div>
         <input id="qText" placeholder="Soalan (Cth: Makanan kegemaran kita?)" style="margin-bottom:8px">
-        <input id="qAns" placeholder="Jawapan tepat (Cth: Mee Rebus)" style="margin-bottom:0">
+        <input id="qAns" placeholder="Jawapan tepat (Cth: Mee Rebus)" style="margin-bottom:8px">
+        <input id="qHint" maxlength="80" placeholder="💡 Petunjuk (Pilihan — Cth: Makanan berkuah)" style="margin-bottom:0">
       </div>
       
       <div id="opt-hargai" style="display:none">
@@ -401,10 +381,10 @@
     <div id="secondLetter" style="display:none">
       <h2>☽ Warkah Kedua ☾</h2>
       <select id="type2" aria-label="Jenis warkah kedua">
-        <option value="Warkah Isi Hati">💌 Ucapan Kasih / Hari Jadi (Tandatangan Emas)</option>
-        <option value="Warkah Permohonan Maaf">🕊️ Ucapan Maaf / Rindu (Kunci Teka-Teki)</option>
-        <option value="Warkah Penghargaan">✨ Ucapan Terima Kasih / Kapsul Masa</option>
-        <option value="Warkah Perpisahan">🍂 Ucapan Perpisahan (Bakar Selepas Baca)</option>
+        <option value="Warkah Utusan Jiwa">💌 Ucapan Kasih / Hari Jadi (Tandatangan Emas)</option>
+        <option value="Warkah Terkunci">🕊️ Ucapan Maaf / Rindu (Kunci Teka-Teki)</option>
+        <option value="Warkah Utusan Masa">✨ Ucapan Terima Kasih / Kapsul Masa</option>
+        <option value="Warkah Bisikan Terakhir">🍂 Ucapan Perpisahan (Bakar Selepas Baca)</option>
       </select>
       <p style="font-size:11px;color:var(--muted);margin:-6px 0 12px;line-height:1.45;position:relative;z-index:2">
         ✦ Pilih tema yang sesuai untuk warkah kedua.
@@ -421,7 +401,8 @@
         <div id="opt-maaf2" style="display:none">
           <div class="magic-label">🔐 Kunci Soalan Rahsia (Pilihan)</div>
           <input id="qText2" placeholder="Soalan (Pilihan)" style="margin-bottom:8px">
-          <input id="qAns2" placeholder="Jawapan tepat (Pilihan)" style="margin-bottom:0">
+          <input id="qAns2" placeholder="Jawapan tepat (Pilihan)" style="margin-bottom:8px">
+          <input id="qHint2" maxlength="80" placeholder="💡 Petunjuk (Pilihan)" style="margin-bottom:0">
         </div>
         <div id="opt-hargai2" style="display:none">
           <div class="magic-label">⏳ Kapsul Masa (Pilihan)</div>
@@ -442,14 +423,12 @@
     
     <button class="btn" id="sendOrderBtn">📲 Hantar Tempahan ke WhatsApp</button>
     
-    <!-- JEJAK CAHAYA IZZATI -->
     <div class="form-motif">
       Setiap warkah, satu doa.
       <small>Nur Nona · Cahaya Izzati</small>
     </div>
   </div>
   
-  <!-- MODAL PRATONTON WARKAH RAHSIA -->
   <div id="previewModal" role="dialog" aria-modal="true" aria-label="Pratonton Warkah Rahsia">
     <div class="preview-box">
       <div class="preview-head">
@@ -460,6 +439,7 @@
       <div class="preview-actions">
         <button type="button" class="btn" id="confirmSendBtn">📲 Sahkan & Hantar ke WhatsApp</button>
         <button type="button" class="btn btn-preview-edit" id="editOrderBtn">← Edit Semula</button>
+        <button type="button" class="btn btn-preview-edit" id="copyCodeBtn">📋 Salin Kod Warkah</button>
       </div>
     </div>
   </div>
@@ -503,7 +483,56 @@ function esc(s) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+// --- TOAST & SALIN ---
+function showCopyToast(msg){
+  let t = document.getElementById("copyToast");
+  if(!t){
+    t = document.createElement("div");
+    t.id = "copyToast";
+    t.className = "copy-toast";
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._hide);
+  t._hide = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+async function copyToClipboard(text){
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  }catch(e){}
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try{ ok = document.execCommand("copy"); }catch(e){}
+  ta.remove();
+  return ok;
+}
+
+function generateOrderId(){
+  const d = new Date();
+  const t = d.getFullYear().toString().slice(-2)
+    + String(d.getMonth()+1).padStart(2,"0")
+    + String(d.getDate()).padStart(2,"0");
+  let rand;
+  if (window.crypto && crypto.randomUUID) {
+    rand = crypto.randomUUID().slice(0,4).toUpperCase();
+  } else {
+    rand = Math.random().toString(36).slice(2,6).toUpperCase();
+  }
+  return `NN-${t}-${rand}`;
 }
 
 function clearSignature(suffix) {
@@ -517,11 +546,11 @@ function setupLetterFields(suffix) {
   const type = $(`type${suffix}`);
   type.onchange = () => {
     const selected = type.value;
-    $("opt-hati" + suffix).style.display = selected === "Warkah Isi Hati" ? "block" : "none";
-    $("opt-maaf" + suffix).style.display = selected === "Warkah Permohonan Maaf" ? "block" : "none";
-    $("opt-hargai" + suffix).style.display = selected === "Warkah Penghargaan" ? "block" : "none";
-    $("opt-pisah" + suffix).style.display = selected === "Warkah Perpisahan" ? "block" : "none";
-    if (selected !== "Warkah Isi Hati") clearSignature(suffix);
+    $("opt-hati" + suffix).style.display = selected === "Warkah Utusan Jiwa" ? "block" : "none";
+    $("opt-maaf" + suffix).style.display = selected === "Warkah Terkunci" ? "block" : "none";
+    $("opt-hargai" + suffix).style.display = selected === "Warkah Utusan Masa" ? "block" : "none";
+    $("opt-pisah" + suffix).style.display = selected === "Warkah Bisikan Terakhir" ? "block" : "none";
+    if (selected !== "Warkah Utusan Jiwa") clearSignature(suffix);
   };
   type.onchange();
   $(`msg${suffix}`).oninput = () => $(`charNum${suffix}`).textContent = $(`msg${suffix}`).value.length;
@@ -571,8 +600,8 @@ function setupSignaturePad(suffix) {
     }
     drawing = false;
   };
-  window.addEventListener("pointerup", finishStroke);
-  window.addEventListener("pointercancel", finishStroke);
+  pad.addEventListener("pointerup", finishStroke);
+  pad.addEventListener("pointercancel", finishStroke);
 
   $(`clearSigBtn${suffix}`).onclick = () => clearSignature(suffix);
 }
@@ -598,7 +627,9 @@ function collectLetter(suffix, label) {
 
   const question = $(`qText${suffix}`).value.trim();
   const answer = $(`qAns${suffix}`).value.trim();
-  if (type === "Warkah Permohonan Maaf" && Boolean(question) !== Boolean(answer)) {
+  const hint = $(`qHint${suffix}`).value.trim();
+
+  if (type === "Warkah Terkunci" && Boolean(question) !== Boolean(answer)) {
     alert(`Lengkapkan kedua-dua soalan dan jawapan rahsia untuk Warkah ${label}, atau kosongkan kedua-duanya.`);
     return null;
   }
@@ -606,22 +637,34 @@ function collectLetter(suffix, label) {
   const unlockTime = $(`unlockTime${suffix}`).value;
   const surpriseNote = $(`unlockNote${suffix}`).value.trim();
 
-  if (type === "Warkah Penghargaan" && !unlockTime) {
+  if (type === "Warkah Utusan Masa" && !unlockTime) {
     alert(`Sila tetapkan tarikh & masa kapsul untuk Warkah ${label}.`);
     return null;
   }
 
+  // ✅ FIX: Validasi tarikh kapsul mesti masa hadapan
+  if (type === "Warkah Utusan Masa" && unlockTime) {
+    const target = new Date(unlockTime).getTime();
+    if (isNaN(target) || target <= Date.now()) {
+      alert(`Tarikh kapsul untuk Warkah ${label} mesti pada masa hadapan.`);
+      return null;
+    }
+  }
+
   const data = {
+    id: generateOrderId(),
     t: type,
     f: $(`from${suffix}`).value.trim(),
     to: $(`to${suffix}`).value.trim(),
     m: message
   };
 
-  if (type === "Warkah Isi Hati" && signatureStrokes[suffix].length) data.s = signatureStrokes[suffix];
-  if (type === "Warkah Permohonan Maaf" && question && answer) { data.q = question; data.a = answer; }
-  if (type === "Warkah Penghargaan" && unlockTime) data.u = unlockTime;
-  if (type === "Warkah Penghargaan" && surpriseNote) data.note = surpriseNote;
+  if (type === "Warkah Utusan Jiwa" && signatureStrokes[suffix].length) data.s = signatureStrokes[suffix];
+  if (type === "Warkah Terkunci" && question && answer) { data.q = question; data.a = answer; }
+  // ✅ BARU: masukkan hint jika ada
+  if (type === "Warkah Terkunci" && hint) data.hint = hint;
+  if (type === "Warkah Utusan Masa" && unlockTime) data.u = unlockTime;
+  if (type === "Warkah Utusan Masa" && surpriseNote) data.note = surpriseNote;
 
   return data;
 }
@@ -653,15 +696,18 @@ function renderPreview(letters) {
 
   letters.forEach((data, index) => {
     let themeClass = "p-theme-hati";
-    if (data.t.includes("Maaf")) themeClass = "p-theme-maaf";
-    else if (data.t.includes("Penghargaan")) themeClass = "p-theme-hargai";
-    else if (data.t.includes("Perpisahan")) themeClass = "p-theme-pisah";
+    if (data.t.includes("Terkunci")) themeClass = "p-theme-maaf";
+    else if (data.t.includes("Utusan Masa")) themeClass = "p-theme-hargai";
+    else if (data.t.includes("Bisikan Terakhir")) themeClass = "p-theme-pisah";
 
     const badges = [];
+    if (data.id) badges.push(`🏷️ ${esc(data.id)}`);
     if (data.q && data.a) badges.push("🔐 Kunci Teka-Teki");
+    // ✅ BARU: badge hint jika ada
+    if (data.hint) badges.push(`💡 Petunjuk: ${esc(data.hint)}`);
     if (data.u) badges.push(`⏳ Kapsul: ${esc(formatTarikh(data.u))}`);
     if (data.note) badges.push("✨ Nota Kejutan");
-    if (data.t.includes("Perpisahan")) badges.push("🔥 Mod Bakar");
+    if (data.t.includes("Bisikan Terakhir")) badges.push("🔥 Mod Bakar");
 
     const badgeHTML = badges.length
       ? `<div class="p-extras">${badges.map(b => `<span class="p-badge">${b}</span>`).join("")}</div>`
@@ -707,6 +753,14 @@ $("editOrderBtn").onclick = () => {
   $("previewModal").classList.remove("show");
 };
 
+$("copyCodeBtn").onclick = async () => {
+  if(!pendingOrder) return;
+  const codes = pendingOrder.map(d => encodeOrder(d));
+  const text = codes.join("\n");
+  const ok = await copyToClipboard(text);
+  showCopyToast(ok ? "✅ Kod disalin! Tampal dalam WhatsApp." : "❌ Gagal salin. Copy manual je 😅");
+};
+
 $("confirmSendBtn").onclick = (e) => {
   if (!pendingOrder) return;
   const letters = pendingOrder;
@@ -736,30 +790,19 @@ $("confirmSendBtn").onclick = (e) => {
     const num = letters.length > 1 ? ` ${index + 1}` : "";
     const kod = encodeOrder(data);
     return (
-      `🔖 *Warkah${num}:* ${data.t}\n` +
-      `• Untuk: ${data.to || "-"}\n` +
-      `• Kod: ${kod}`
+      `🔖 *${data.t}${num}*\n` +
+      `ID: ${data.id}\n` +
+      `Untuk: ${data.to || "-"}\n` +
+      `Kod _(jangan ubah)_:\n${kod}`
     );
   }).join("\n\n");
 
   const teks =
-    `Assalamualaikum Nur Nona (Cahaya Izzati), saya ingin menempah Warkah Rahsia. 🕯️✨\n\n` +
-    `☽ ─────────────── ☾\n` +
-    `📜 *RESIT TEMPAHAN WARKAH RAHSIA*\n` +
-    `☾ ─────────────── ☽\n\n` +
-    `• *Pakej:* ${pakej}\n` +
-    `• *Jumlah:* *${jumlah}*\n` +
-    `• *Status:* ⏳ Menunggu Arahan Bayaran\n\n` +
-    `📌 *Butiran Warkah (Jangan ubah kod):*\n\n` +
+    `Assalamualaikum Nur Nona, saya nak tempah Warkah Rahsia 🤍\n\n` +
+    `*Pakej:* ${pakej} (${jumlah})\n\n` +
     `${orderLines}\n\n` +
-    `☽ ─────────────── ☾\n` +
-    `💳 *Pembayaran (DuitNow / TnG Business):*\n` +
-    `1️⃣ Mohon kongsikan QR / butiran TnG Business untuk bayaran *${jumlah}*.\n` +
-    `2️⃣ Saya akan hantar *screenshot resit + ID transaksi* selepas bayar.\n` +
-    `3️⃣ Kod QR Warkah akan disediakan selepas pengesahan. ✨\n` +
-    `☾ ─────────────── ☾\n\n` +
-    `_Setiap warkah, satu doa._ 🤍\n` +
-    `Terima kasih! 🙏`;
+    `Boleh kongsikan QR bayaran TnG/DuitNow? Lepas bayar saya hantar resit ya.\n\n` +
+    `_Setiap warkah, satu doa._ ☽`;
 
   setTimeout(() => {
     window.open(`https://wa.me/${NO_WASAP}?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
