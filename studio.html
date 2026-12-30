@@ -579,7 +579,6 @@
   #backBtn{margin-top:22px !important}
 
   @media print{
-    #blowBtn{display:none !important}
     body{background:#fff}
     #fxCanvas,#nightSky,#pinGate,#backBtn,#toggleMusicBtn,#burnBtn,#saveLetterBtn,#closeScrollBtn,
     #orderLink,#orderHint,.paper-seal,.l-footer,.scroll-mist,.burn-front,.about-link,.easter-msg{display:none !important}
@@ -651,7 +650,7 @@
       
       <div id="opt-pisah" style="display:none">
         <div class="magic-label">🔥 Mod Warkah Terbakar</div>
-        <p style="line-height:1.45">Penerima boleh menekan butang <b>"Bakar Warkah"</b> selepas membaca—surat akan hangus menjadi abu dan dikunci selamanya.</p>
+        <p style="line-height:1.45">Penerima boleh menekan butang <b>"Lepaskan Warkah Ini"</b> selepas membaca—surat akan hangus menjadi abu dan dikunci selamanya.</p>
       </div>
     </div>
     
@@ -772,8 +771,7 @@
       <div class="l-footer">Dimeterai oleh Nur Nona · Cahaya Izzati</div>
       <a class="about-link" href="tentang.html" target="_blank" rel="noopener">✦ Kenali Cahaya Izzati</a>
       
-      <button class="btn danger" id="burnBtn" style="display:none">🔥 Bakar Warkah Ini Selepas Dibaca</button>
-      <button class="btn ghost" id="blowBtn" type="button" style="display:none">🌬️ Atau tiup untuk bakar</button>
+      <button class="btn danger" id="burnBtn" style="display:none">🔥 Lepaskan Warkah Ini</button>
       <button class="btn ghost" id="saveLetterBtn" style="display:none;margin-top:10px">💾 Simpan sebagai Kenangan</button>
       <button class="btn ghost" id="closeScrollBtn" style="display:none;margin-top:10px">📜 Gulung & Tutup Warkah</button>
       
@@ -1455,42 +1453,6 @@ window.addEventListener("DOMContentLoaded", () => {
     }, { passive: true });
   }
 
-  // Tiup untuk bakar (perlu izin mikrofon & https)
-  let micStream = null, micTimer = null;
-  function stopBlow() {
-    clearInterval(micTimer);
-    if (micStream) micStream.getTracks().forEach(t => t.stop());
-    micStream = null;
-    $("blowBtn").disabled = false;
-    $("blowBtn").textContent = "🌬️ Atau tiup untuk bakar";
-  }
-  $("blowBtn").onclick = async () => {
-    $("blowBtn").disabled = true;
-    try {
-      micStream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: false, autoGainControl: false } });
-    } catch (e) {
-      stopBlow();
-      $("blowBtn").textContent = "Mic tak dibenarkan, guna butang Bakar";
-      return;
-    }
-    stopMusicLoop();
-    const ctx = getAudioContext();
-    await ctx.resume();
-    const an = ctx.createAnalyser();
-    an.fftSize = 1024;
-    ctx.createMediaStreamSource(micStream).connect(an);
-    const buf = new Float32Array(an.fftSize);
-    let loud = 0, ticks = 0;
-    $("blowBtn").textContent = "🌬️ Tiup sekarang...";
-    micTimer = setInterval(() => {
-      an.getFloatTimeDomainData(buf);
-      const rms = Math.sqrt(buf.reduce((t, v) => t + v * v, 0) / buf.length);
-      loud = rms > 0.18 ? loud + 1 : 0;
-      if (loud >= 5) { stopBlow(); $("blowBtn").style.display = "none"; $("burnBtn").click(); }
-      else if (++ticks > 150) stopBlow();
-    }, 100);
-  };
-
   // --- 10. RENDER KERTAS ---
   function renderLetterPaper() {
     const paper = $("letterPaper");
@@ -1518,8 +1480,6 @@ window.addEventListener("DOMContentLoaded", () => {
     else if (t.includes("Bisikan Terakhir")) { paper.classList.add("theme-pisah"); $("themeMotif").textContent = "🍂"; }
 
     $("outMsg").textContent = "";
-    stopBlow();
-    $("blowBtn").style.display = t.includes("Bisikan Terakhir") ? "block" : "none";
     setTimeout(() => typeMessage(currentData.m || ""), 600);
 
     if (currentData.note) {
@@ -1550,7 +1510,6 @@ window.addEventListener("DOMContentLoaded", () => {
     if (paper.classList.contains("burning")) return;
 
     paper.classList.add("burning");
-    stopBlow();
     playSound("burn");
     stopMusicLoop();
     clearInterval(typewriterInterval);
@@ -1630,7 +1589,6 @@ window.addEventListener("DOMContentLoaded", () => {
 
   $("closeScrollBtn").onclick = () => {
     const paper = $("letterPaper");
-    stopBlow();
     playSound("tear");
     paper.classList.add("closing");
 
@@ -1876,7 +1834,6 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function exitReaderStage() {
-    stopBlow();
     stopMusicLoop();
     clearInterval(timerInterval);
     clearInterval(burnFxInterval);
