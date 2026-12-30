@@ -1633,6 +1633,15 @@ window.addEventListener("DOMContentLoaded", () => {
   // --- QR TAJAM + AUTO-CROP + TEPAT TENGAH ---
   function generateQRFromData(data) {
     fixType(data);
+    // QR terlalu padat susah diimbas: jarangkan titik tandatangan bila link panjang
+    const size = d => LZString.compressToEncodedURIComponent(JSON.stringify(d)).length;
+    while (data.s && size(data) > 1400 && data.s.some(st => st.length > 6)) {
+      data = { ...data, s: data.s.map(st => st.length > 6
+        ? st.filter((p, i) => i % 2 === 0 || i === st.length - 1) : st) };
+    }
+    if (size(data) > 2200) {
+      return alert("Warkah ni terlalu panjang untuk dijadikan QR. Pendekkan ucapan atau tandatangan.");
+    }
     currentData = data;
     const compressed = LZString.compressToEncodedURIComponent(JSON.stringify(data));
     const base = location.origin && location.origin !== "null"
