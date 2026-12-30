@@ -439,7 +439,6 @@
       <div class="preview-actions">
         <button type="button" class="btn" id="confirmSendBtn">📲 Sahkan & Hantar ke WhatsApp</button>
         <button type="button" class="btn btn-preview-edit" id="editOrderBtn">← Edit Semula</button>
-        <button type="button" class="btn btn-preview-edit" id="copyCodeBtn">📋 Salin Kod Warkah</button>
       </div>
     </div>
   </div>
@@ -485,40 +484,6 @@ function esc(s) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
-}
-
-// --- TOAST & SALIN ---
-function showCopyToast(msg){
-  let t = document.getElementById("copyToast");
-  if(!t){
-    t = document.createElement("div");
-    t.id = "copyToast";
-    t.className = "copy-toast";
-    document.body.appendChild(t);
-  }
-  t.textContent = msg;
-  t.classList.add("show");
-  clearTimeout(t._hide);
-  t._hide = setTimeout(() => t.classList.remove("show"), 2000);
-}
-
-async function copyToClipboard(text){
-  try{
-    if(navigator.clipboard && window.isSecureContext){
-      await navigator.clipboard.writeText(text);
-      return true;
-    }
-  }catch(e){}
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  let ok = false;
-  try{ ok = document.execCommand("copy"); }catch(e){}
-  ta.remove();
-  return ok;
 }
 
 function generateOrderId(){
@@ -753,14 +718,6 @@ $("editOrderBtn").onclick = () => {
   $("previewModal").classList.remove("show");
 };
 
-$("copyCodeBtn").onclick = async () => {
-  if(!pendingOrder) return;
-  const codes = pendingOrder.map(d => encodeOrder(d));
-  const text = codes.join("\n");
-  const ok = await copyToClipboard(text);
-  showCopyToast(ok ? "✅ Kod disalin! Tampal dalam WhatsApp." : "❌ Gagal salin. Copy manual je 😅");
-};
-
 $("confirmSendBtn").onclick = (e) => {
   if (!pendingOrder) return;
   const letters = pendingOrder;
@@ -788,12 +745,10 @@ $("confirmSendBtn").onclick = (e) => {
 
   const orderLines = letters.map((data, index) => {
     const num = letters.length > 1 ? ` ${index + 1}` : "";
-    const kod = encodeOrder(data);
     return (
       `🔖 *${data.t}${num}*\n` +
       `ID: ${data.id}\n` +
-      `Untuk: ${data.to || "-"}\n` +
-      `Kod _(jangan ubah)_:\n${kod}`
+      `Untuk: ${data.to || "-"}`
     );
   }).join("\n\n");
 
@@ -802,7 +757,9 @@ $("confirmSendBtn").onclick = (e) => {
     `*Pakej:* ${pakej} (${jumlah})\n\n` +
     `${orderLines}\n\n` +
     `Boleh kongsikan QR bayaran TnG/DuitNow? Lepas bayar saya hantar resit ya.\n\n` +
-    `_Setiap warkah, satu doa._ ☽`;
+    `_Setiap warkah, satu doa._ ☽\n\n` +
+    `Kod warkah _(jangan ubah)_:\n` +
+    letters.map(encodeOrder).join("\n");
 
   setTimeout(() => {
     window.open(`https://wa.me/${NO_WASAP}?text=${encodeURIComponent(teks)}`, "_blank", "noopener");
