@@ -1778,6 +1778,8 @@ window.addEventListener("DOMContentLoaded", () => {
     if (pctx) { pctx.clearRect(0, 0, pad.width, pad.height); sigStrokes = []; }
   };
 
+  let lastPaste = "", nextCode = 0;
+
   $("cookOrderBtn").onclick = () => {
     const raw = $("pasteOrder").value.trim();
     const matchesO = [...raw.matchAll(/#o=([A-Za-z0-9_-]+)/g)];
@@ -1791,8 +1793,11 @@ window.addEventListener("DOMContentLoaded", () => {
       let parsed = null;
 
       if (matchesO.length > 1) {
-        parsed = decodeOrder(matchesO[0][1]);
-        if (!parsed) return alert("Kod pertama tak sah.");
+        // setiap tekan masak kod seterusnya, ikut susunan dalam mesej
+        if (raw !== lastPaste) { lastPaste = raw; nextCode = 0; }
+        const i = nextCode % matchesO.length;
+        parsed = decodeOrder(matchesO[i][1]);
+        if (!parsed) return alert(`Kod ke-${i + 1} tak sah.`);
         syncStudioFormWithData(parsed);
 
         if (parsed.u && new Date(parsed.u).getTime() <= Date.now()) {
@@ -1800,7 +1805,10 @@ window.addEventListener("DOMContentLoaded", () => {
         }
 
         generateQRFromData(parsed);
-        alert(`Kod pertama dimasak jadi QR. Ada ${matchesO.length - 1} kod lagi — tampal satu-satu untuk warkah seterusnya.`);
+        nextCode = i + 1;
+        alert(nextCode < matchesO.length
+          ? `QR warkah ${nextCode}/${matchesO.length} siap. Muat turun dulu, lepas tu tekan "Masak" sekali lagi.`
+          : `QR warkah ${nextCode}/${matchesO.length} siap. Semua dah masak ✅`);
         return;
       }
 
